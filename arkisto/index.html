@@ -18,6 +18,11 @@ a{color:inherit}
 body{overflow-x:hidden}main{zoom:var(--z,1);max-width:720px;margin:0 auto;padding:max(24px,env(safe-area-inset-top)) 16px 64px}
 h1{font-size:28px;margin:0 0 4px}.paiva{color:var(--muted);margin:0 0 10px}
 .tyokalut{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:18px}
+.tyokalut.jarjestetty{margin-bottom:10px}
+.lisaa-paneeli{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px;background:var(--card);
+border:1px solid var(--line);border-radius:12px;padding:10px;margin:0 0 16px}
+.lisaa-paneeli .nappi{text-align:left}
+#lisaa-napit.aktiivinen::after{content:"•";color:var(--accent);margin-left:4px;font-weight:700}
 .laatikko{background:var(--card);border:1px solid var(--line);border-radius:12px;
 padding:16px 18px;margin-bottom:16px}
 .laatikko h3{font-size:15px;margin:0 0 12px;display:flex;justify-content:space-between;
@@ -154,6 +159,27 @@ padding:5px 11px;font-size:13px;cursor:pointer}
 .chip.fav{background:var(--newbg);color:var(--new);border-color:transparent;font-weight:600}
 .chip.pois{opacity:.55;text-decoration:line-through}
 .chip.on{border-color:var(--accent)}
+body.tiivis article .kuva,body.tiivis article .iso,body.tiivis article .peukku,
+body.tiivis article p.teksti,body.tiivis article .tausta,body.tiivis article .linkit,
+body.tiivis article .aiemmin,body.tiivis article .vs{display:none!important}
+body.tiivis article.auki p.teksti:not([hidden]),body.tiivis article.auki .linkit,body.tiivis article.auki .aiemmin{display:block!important}
+body.tiivis article.auki .linkit{display:flex!important}
+body.tiivis.taustat article.auki .tausta{display:block!important}
+body.tiivis article.auki .vs{display:block!important}
+body.tiivis article{margin-bottom:6px;cursor:pointer}body.tiivis article .sisus{padding:9px 12px}
+body.tiivis article h2,body.tiivis article.paa h2{font-size:15px;margin:0}
+body.tiivis article .meta{margin-bottom:3px;font-size:12px}
+body.tiivis article .ylaosa>div{position:relative;padding-right:18px}
+body.tiivis article .ylaosa>div::after,body.tiivis article.paa .sisus h2::after{content:"▾";position:absolute;right:0;top:0;color:var(--muted)}
+body.tiivis article.paa .sisus h2{position:relative;padding-right:18px}
+body.tiivis article.auki .ylaosa>div::after,body.tiivis article.paa.auki .sisus h2::after{content:"▴"}
+body.tiivis article.paa{border-width:1px}
+.uusi-kooste{position:sticky;top:8px;z-index:20;margin-bottom:10px;text-align:center}
+.uusi-kooste .nappi{box-shadow:0 4px 14px rgba(0,0,0,.18)}
+.muutokset{list-style:none;padding:0;margin:0}.muutokset li{padding:8px 0;border-bottom:1px solid var(--line);font-size:14px}
+.muutokset .ennen{color:var(--muted);text-decoration:line-through;text-decoration-color:var(--warn)}
+.muutokset .jalkeen a{text-decoration:none}
+.selitykset{font-size:13px;color:var(--muted);margin-top:6px}.selitykset ul{margin:6px 0 0;padding-left:18px}
 .pahin{background:var(--warnbg);border-radius:8px;padding:10px 12px;margin-top:14px;font-size:14px}
 .pahin .lbl{display:block;font-size:11px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;
 color:var(--warn);margin-bottom:4px}
