@@ -36,17 +36,63 @@ padding:0;text-decoration:underline}
 select{padding:6px 8px;border:1px solid var(--line);border-radius:8px;background:var(--bg);
 color:var(--ink);font-size:14px;max-width:60%}
 /* sää */
-.saa-nyt{display:flex;align-items:center;gap:14px}
-.saa-ikoni{font-size:40px;line-height:1}
-.saa-lampo{font-size:30px;font-weight:600;line-height:1}
+.saa-nyt{display:flex;align-items:center;gap:14px;margin-bottom:12px}
+.saa-ikoni{font-size:44px;line-height:1}
+.saa-lampo{font-size:34px;font-weight:600;line-height:1}
 .saa-teksti{font-size:14px;color:var(--muted)}
-.saa-paivat{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px;
-font-size:13px;text-align:center}
-.saa-paivat div{background:var(--bg);border-radius:8px;padding:6px 4px}
-.saa-paivat b{display:block;font-size:18px;font-weight:400}
 .saa-lomake{display:flex;gap:6px;flex-wrap:wrap}
 .saa-lomake input{flex:1;min-width:140px;padding:8px 10px;border:1px solid var(--line);
 border-radius:8px;background:var(--bg);color:var(--ink);font-size:15px}
+.saa-osio{border-top:1px solid var(--line);padding-top:12px;margin-top:14px}
+.saa-osio>h4{margin:0 0 10px!important}
+.paikat{margin-bottom:6px}.chip.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.saa-as{background:var(--bg);border-radius:10px;padding:10px 12px;margin:10px 0}
+.arvot{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px}
+.arvot>div{background:var(--bg);border-radius:8px;padding:8px 10px;display:flex;flex-direction:column}
+.arvot span{font-size:12px;color:var(--muted)}.arvot b{font-size:17px;font-weight:600}
+.arvot small{font-size:12px;color:var(--muted)}
+.nuoli{display:inline-block;font-weight:700;line-height:1}
+.iso-teksti{font-size:16px;font-weight:600;margin:0 0 10px}
+.ok{color:var(--accent);margin:0 0 6px;font-size:15px}
+.varoitus{border-left:5px solid var(--vari);background:var(--bg);border-radius:8px;padding:8px 12px;margin-bottom:8px;
+display:flex;flex-direction:column;gap:3px;font-size:14px}
+.varoitus small{color:var(--muted);font-size:12px}
+.merkki{font-size:12px;font-weight:700}
+.minuutit{display:flex;gap:4px;align-items:flex-end;height:70px}
+.minuutit div{flex:1;display:flex;flex-direction:column;justify-content:flex-end;height:100%;text-align:center}
+.minuutit i{display:block;background:#3b82f6;border-radius:3px 3px 0 0;min-height:2px}
+.minuutit small{font-size:10px;color:var(--muted)}
+.tunnit{display:flex;overflow-x:auto;gap:2px;padding-bottom:6px;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch}
+.tunnit>div{flex:none;width:54px;display:flex;flex-direction:column;align-items:center;gap:1px;padding:6px 2px;
+border-radius:8px;background:var(--bg);scroll-snap-align:start;font-size:13px}
+.tunnit>div.uusi-pv{border-left:2px solid var(--accent)}
+.tunnit small{font-size:11px;color:var(--muted);white-space:nowrap}.tunnit .ti{font-size:20px}
+.tunnit .sade-pros{color:#3b82f6}
+.kayra{width:100%;height:auto;display:block}
+.k-viiva{fill:none;stroke:var(--warn);stroke-width:2.5;stroke-linejoin:round}
+.k-sade{fill:#3b82f6;opacity:.55}.k-nolla{stroke:var(--muted);stroke-dasharray:4 4}
+.k-yo{stroke:var(--line);stroke-width:1}
+.k-akseli{font-size:17px;fill:var(--muted);text-anchor:middle}.k-arvo{font-size:17px;font-weight:600;fill:var(--ink);text-anchor:middle}
+.paivat{display:flex;flex-direction:column;gap:2px}
+.pv-rivi{display:grid;grid-template-columns:72px 26px 32px 1fr 32px 74px 64px;align-items:center;gap:6px;font-size:14px;
+padding:4px 0;border-bottom:1px solid var(--line)}
+.pv-rivi .pv{font-size:13px}.pv-rivi .ti{font-size:18px}.pv-rivi .min{color:var(--muted);text-align:right}
+.vali{position:relative;height:6px;background:var(--bar);border-radius:3px}
+.vali i{position:absolute;top:0;bottom:0;border-radius:3px;background:linear-gradient(90deg,#3b82f6,var(--warn))}
+.pv-sade{font-size:12px;color:#3b82f6;text-align:right}.pv-sade small{color:var(--muted)}
+.pv-tuuli{font-size:12px;text-align:right}.pv-tuuli small{color:var(--muted)}
+@media(max-width:480px){.pv-rivi{grid-template-columns:66px 22px 30px 1fr 30px 60px;font-size:13px}.pv-tuuli{display:none}}
+.aqi{width:48px;height:48px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;
+font-weight:700;font-size:18px;flex:none}
+.siite{display:grid;grid-template-columns:auto auto 1fr;gap:6px 12px;align-items:baseline;font-size:14px}
+.siite small{color:var(--muted);font-size:12px}
+.kp{display:flex;gap:3px;align-items:flex-end;height:90px;overflow-x:auto}
+.kp>div{flex:1;min-width:26px;display:flex;flex-direction:column;justify-content:flex-end;height:100%;text-align:center}
+.kp>div.paiva{opacity:.45}.kp i{display:block;border-radius:3px 3px 0 0;min-height:2px}
+.kp small{font-size:10px;color:var(--muted)}
+.tutka{height:320px;border-radius:10px;overflow:hidden;background:var(--bar);zoom:calc(1/var(--z,1))}
+.tutka-ohj{display:flex;gap:8px;align-items:center;margin-top:8px;font-size:14px}
+.tutka-ohj input{flex:1}
 /* sähkö */
 .sahko-nyt{font-size:26px;font-weight:600;line-height:1.1}
 .sahko-nyt small{font-size:13px;font-weight:400;color:var(--muted)}
