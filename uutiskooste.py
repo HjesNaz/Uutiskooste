@@ -16,6 +16,7 @@ Käyttö:
 """
 
 import argparse
+import gzip
 import html
 import json
 import os
@@ -51,10 +52,9 @@ SYOTTEET = [
     ("Iltalehti", "https://www.iltalehti.fi/rss/uutiset.xml"),
     ("MTV Uutiset", "https://www.mtvuutiset.fi/api/feed/rss/uutiset_uusimmat"),
     ("Kauppalehti", "https://feeds.kauppalehti.fi/rss/main"),
-    ("Aamulehti", "https://www.aamulehti.fi/rss"),
-    ("Turun Sanomat", "https://www.ts.fi/rss"),
+    ("Aamulehti", "https://www.aamulehti.fi/rss/tuoreimmat.xml"),
+    ("Turun Sanomat", "https://www.ts.fi/rss.xml"),
     ("Kaleva", "https://www.kaleva.fi/rss"),
-    ("Uusi Suomi", "https://www.uusisuomi.fi/rss"),
     ("Maaseudun Tulevaisuus", "https://www.maaseuduntulevaisuus.fi/rss"),
 ]
 
@@ -88,7 +88,8 @@ ARKISTO_PAIVAA = 90     # montako päivää arkistossa säilytetään
 UUSIA_VAHINTAAN = 5     # montako uutta otsikkoa tarvitaan uuteen tiivistykseen
 PAIVARAJA = 18          # tiivistyksiä enintään vuorokaudessa (Suomen aikaa)
 ODOTUKSET = [30, 90, 180]   # sekuntia uusintayritysten välissä, kun Gemini on ruuhkassa
-KUTSUN_AIKARAJA = 120        # sekuntia yhdelle Gemini-kutsulle
+KUTSUN_AIKARAJA = 180        # sekuntia yhdelle Gemini-kutsulle
+VAHINTAAN_JUTTUJA = 15       # jos malli palauttaa vähemmän, kokeillaan seuraavaa mallia
 TIIVISTYKSEN_AIKARAJA = 12 * 60  # sekuntia koko tiivistykselle; sen jälkeen käytetään edellistä
 
 SAHKO_LAHTEET = [
@@ -334,8 +335,7 @@ def hae_sahko():
 
 # --- Liikennetiedotteet ja urheilu -------------------------------------------
 
-LIIKENNE_URL = ("https://tie.digitraffic.fi/api/traffic-message/v2/traffic-announcements"
-                "?includeAreaGeometry=false")
+LIIKENNE_URL = "https://tie.digitraffic.fi/api/traffic-message/v2/traffic-announcements"
 URHEILU_URL = "https://yle.fi/rss/urheilu"
 
 
@@ -354,9 +354,11 @@ def eka_piste(geom):
 def hae_liikenne():
     """Voimassa olevat liikennetiedotteet (Fintraffic Digitraffic, avoin data)."""
     try:
-        req = urllib.request.Request(LIIKENNE_URL, headers={**UA, "Digitraffic-User": "Uutiskooste"})
+        req = urllib.request.Request(LIIKENNE_URL, headers={
+            **UA, "Digitraffic-User": "Uutiskooste", "Accept-Encoding": "gzip"})   # palvelu vaatii gzipin
         with urllib.request.urlopen(req, timeout=20) as r:
-            data = json.load(r)
+            raaka = r.read()
+        data = json.loads(gzip.decompress(raaka) if raaka[:2] == b"\x1f\x8b" else raaka)
     except Exception as e:
         print(f"  ! Liikennetiedotteita ei saatu ({e})", file=sys.stderr)
         return []
@@ -370,8 +372,19 @@ def hae_liikenne():
         sij = a.get("location") or {}
         alueet = [x.get("name", "") for x in
                   ((a.get("locationDetails") or {}).get("areaLocation") or {}).get("areas") or []]
-        teksti = siisti(sij.get("description") or a.get("comment") or "")[:220]
-        tulos.append({"o": siisti(a.get("title", ""))[:160], "t": teksti,
+        # Tiepisteestä saadaan maakunta ja kunta, joiden mukaan sivu suodattaa tiedotteet
+        tie = (a.get("locationDetails") or {}).get("roadAddressLocation") or {}
+        for piste in (tie.get("primaryPoint") or {}, tie.get("secondaryPoint") or {}):
+            alueet += [piste.get("province") or "", piste.get("municipality") or ""]
+        alueet = list(dict.fromkeys(alueet))
+        otsikko = siisti(a.get("title", ""))
+        otsikko = re.sub(r"\s*(Liikennetiedote|Tilanne jatkuu|Tilanne muuttunut)\.", "", otsikko).strip()
+        haitat = ", ".join(x.get("name", "") for x in a.get("features") or [] if x.get("name"))
+        paikka = re.sub(r"^.*?Tarkempi paikka:\s*", "", siisti(sij.get("description")))
+        teksti = " · ".join(x for x in (siisti(a.get("comment")), haitat, paikka) if x)
+        if len(teksti) > 260:
+            teksti = teksti[:260].rsplit(" ", 1)[0].rstrip(" ·,.") + "…"
+        tulos.append({"o": otsikko[:160], "t": teksti,
                       "al": [x for x in alueet if x], "p": eka_piste(f.get("geometry")),
                       "a": p.get("releaseTime") or ""})
     print(f"  Liikennetiedotteet: {len(tulos)}")
@@ -502,11 +515,11 @@ def paa_linkki(j, uutiset, klikit):
 
 def paivita_historia(historia, tulos, uutiset, paiva):
     klikit = {i for i in tulos.get("klikkiotsikot", []) if isinstance(i, int)}
-    mittari = {nimi: [n, k] for nimi, k, n, _ in klikkimittari(uutiset, klikit)}
+    mittari = {nimi: [n, k] for nimi, k, n, _ in klikkimittari(uutiset, klikit, tulos.get("mittari"))}
     jutut = [{"o": j.get("otsikko", ""), "t": j.get("tiivistelma", "")[:300],
               "l": paa_linkki(j, uutiset, klikit), "c": j.get("luokka", "Muut")}
              for j in tulos.get("jutut", [])]
-    historia.setdefault("paivat", {})[paiva] = {"mittari": mittari, "jutut": jutut}
+    historia.setdefault("paivat", {})[paiva] = {"mittari": mittari, "jutut": jutut, "tapa": 2}
     raja = (datetime.fromisoformat(paiva) - timedelta(days=ARKISTO_PAIVAA)).date().isoformat()
     historia["paivat"] = {d: v for d, v in historia["paivat"].items() if d >= raja}
     return historia
@@ -552,7 +565,8 @@ def jatkuvat_tarinat(jutut, historia, tanaan, enintaan=5):
 
 
 def viikon_trendi(historia, tanaan):
-    paivat = sorted(d for d in (historia or {}).get("paivat", {}) if d <= tanaan)[-7:]
+    paivat = sorted(d for d in (historia or {}).get("paivat", {})
+                    if d <= tanaan and historia["paivat"][d].get("tapa") == 2)[-7:]   # vain vertailukelpoiset
     if len(paivat) < 2:
         return [], []
     lahteet = sorted({s for d in paivat for s in historia["paivat"][d]["mittari"]})
@@ -615,7 +629,11 @@ OHJE = """Olet uutistoimittaja. Saat listan suomalaisten medioiden uutisia
 (otsikko + ingressi). Monet otsikot ovat klikkiotsikoita, jotka piilottavat asian.
 
 Tehtäväsi:
-1. Niputa samaa tapahtumaa käsittelevät uutiset yhdeksi jutuksi.
+1. Niputa samaa tapahtumaa käsittelevät uutiset yhdeksi jutuksi. Valitse
+   tärkeimmät noin 25 juttua (vähintään 20, enintään 30), jos uutisia riittää.
+   Ota mukaan kaikki tapahtumat, joista kertoo useampi uutinen, ja lisäksi
+   juttuja monipuolisesti eri luokista, myös kotimaasta, kulttuurista ja
+   urheilusta. Valitsematta jääneet otsikot näytetään lukijalle erikseen.
 2. Kirjoita jokaiselle jutulle asiallinen, informatiivinen otsikko, joka kertoo
    suoraan mitä tapahtui (ei kysymyksiä, ei arvoituksia, ei "katso kuvat").
 3. Kirjoita 1–3 lauseen tiivistelmä VAIN annettujen tietojen perusteella.
@@ -624,24 +642,23 @@ Tehtäväsi:
 4. Anna luokka: Kotimaa, Ulkomaat, Talous, Politiikka, Urheilu, Kulttuuri,
    Tiede ja teknologia, Viihde tai Muut.
 5. Anna tärkeys 1–5 (5 = laajasti merkittävä uutinen, 1 = viihde/juoru).
-6. Arvioi JOKAINEN annettu uutinen erikseen: onko sen otsikko klikkiotsikko?
-   Klikkiotsikko piilottaa asian, kiusoittelee, liioittelee tai johtaa harhaan
-   (esim. "Et usko mitä tapahtui", "Tämä yllätti kaikki", pelkkä sitaatti
-   ilman asiayhteyttä). Asiallinen otsikko kertoo mitä tapahtui.
-   Listaa klikkiotsikoiden id:t kenttään "klikkiotsikot".
-   Luokittele lisäksi jokainen klikkiotsikko kenttään "klikkityypit" (avain on
-   uutisen id merkkijonona) yhdellä näistä tyypeistä:
+6. Arvioi JOKAINEN annettu uutinen erikseen, myös ne, joita et valinnut jutuiksi.
+   Kirjoita kenttään "arviot" jokaiselle id:lle yksi sana. Käytä samaa testiä
+   kaikille: kertooko otsikko yksinään, mitä tapahtui tai mistä asiassa on kyse?
+   Jos kertoo, arvio on "ok", vaikka aihe olisi kevyt, viihteellinen tai järkyttävä.
+   Jos ei kerro tai otsikko johtaa harhaan, valitse parhaiten sopiva tyyppi:
    "arvoitus" (piilottaa asian: "tämä", "näin", "et usko"), "liioittelu"
-   (yliampuvat sanat: "järkyttävä", "kaikki"), "tunne" (pelko, raivo, kauhistelu),
-   "sitaatti" (irrallinen lainaus ilman asiayhteyttä), "kysymys" (otsikko on
-   kysymys, johon juttu ei vastaa), "katso" ("katso kuvat/video"), "lista"
-   ("5 syytä..."), "puhuttelu" (puhuttelee lukijaa: "sinäkin", "tarkista heti"),
-   "muu".
+   (yliampuvat sanat), "tunne" (pelottelu, raivo, kauhistelu asian sijasta),
+   "sitaatti" (irrallinen lainaus ilman asiayhteyttä), "kysymys" (kysyy eikä
+   vastaa), "katso" ("katso kuvat/video"), "lista" ("5 syytä..."),
+   "puhuttelu" ("sinäkin", "tarkista heti"), "muu".
 
 7. Valitse klikkiotsikoista päivän pahin (eniten asiaa piilottava tai harhaanjohtava).
+   ÄLÄ valitse uutista, joka koskee kuolemaa, onnettomuutta, väkivaltaa, rikoksen
+   uhria, sairautta tai muuta ihmisen kärsimystä. Jos sopivaa ei ole, anna null.
    Kirjoita kenttään "mista" AINA yksi asiallinen lause siitä, mistä uutisessa
    oikeasti on kyse (ingressin perusteella), ja kenttään "miksi" yksi lyhyt,
-   hauska mutta asiallinen perustelu valinnalle.
+   hyväntuulinen mutta asiallinen perustelu, miksi otsikko on klikkiotsikko.
 
 8. Kirjoita jokaiselle jutulle myös selkokielinen tiivistelmä kenttään "selko":
    1–3 lyhyttä lausetta, yleisiä sanoja, ei vierasperäisiä termejä eikä
@@ -672,12 +689,12 @@ Vastaa PELKKÄNÄ JSONina tässä muodossa, ei muuta tekstiä:
     {"otsikko": "...", "lyhyt": "...", "tiivistelma": "...", "selko": "...", "tausta": "...",
      "luokka": "...", "tarkeys": 3, "uutiset": [0, 4]}
   ],
-  "klikkiotsikot": [4, 7],
-  "klikkityypit": {"4": "arvoitus", "7": "sitaatti"},
+  "arviot": {"0": "ok", "1": "ok", "2": "arvoitus", "3": "ok"},
   "tanaan": [{"milloin": "tänään klo 18", "mita": "...", "id": 3}],
   "pahin": {"id": 7, "mista": "...", "miksi": "..."}
 }
-Kentässä "uutiset" ovat alkuperäisten uutisten id-numerot."""
+Kentässä "uutiset" ovat alkuperäisten uutisten id-numerot. Kentässä "arviot" on
+oltava jokainen annettu id."""
 
 
 def paivays():
@@ -687,14 +704,16 @@ def paivays():
 
 
 def kutsu_gemini(uutiset, mallit, avain):
-    rivit = [f"[{i}] ({u['lahde']}) {u['otsikko']}\n    {u['kuvaus']}"
-             for i, u in enumerate(uutiset)]
+    # Median nimeä ei kerrota mallille, jottei se vaikuta klikkiarvioon.
+    rivit = [f"[{i}] {u['otsikko']}\n    {u['kuvaus']}" for i, u in enumerate(uutiset)]
+    tavoite = min(VAHINTAAN_JUTTUJA, len(uutiset) // 4)
+    paras = None      # suppea vastaus talteen siltä varalta, ettei parempaa tule
     runko = json.dumps({
         "systemInstruction": {"parts": [{"text": OHJE}]},
         "contents": [{"role": "user",
                       "parts": [{"text": paivays() + "\n\nUutiset:\n\n" + "\n".join(rivit)}]}],
         "generationConfig": {"responseMimeType": "application/json",
-                             "temperature": 0.3},
+                             "temperature": 0.2},
     }).encode()
     viimeisin = None
     # 503/429/500 ovat yleensä hetkellistä ruuhkaa: kokeillaan kaikki mallit,
@@ -704,6 +723,8 @@ def kutsu_gemini(uutiset, mallit, avain):
         hetkellinen = False
         for malli in mallit:
             jaljella = TIIVISTYKSEN_AIKARAJA - (time.monotonic() - alku)
+            if jaljella < 20 and paras:
+                break
             if jaljella < 20:
                 raise RuntimeError(f"Tiivistyksen aikaraja ({TIIVISTYKSEN_AIKARAJA // 60} min) täyttyi. "
                                    f"Viimeisin virhe: {viimeisin}")
@@ -717,9 +738,16 @@ def kutsu_gemini(uutiset, mallit, avain):
                 osat = vastaus["candidates"][0]["content"]["parts"]
                 teksti = "".join(o.get("text", "") for o in osat)
                 tulos = pura_json(teksti)
-                print(f"  käytetty malli: {malli}")
-                GEMINI_INFO["malli"] = malli
-                return tulos
+                if not isinstance(tulos, dict) or not isinstance(tulos.get("jutut"), list):
+                    raise KeyError("vastauksesta puuttuu jutut")
+                maara = len(tulos["jutut"])
+                if paras is None or maara > len(paras[1]["jutut"]):
+                    paras = (malli, tulos)
+                if maara >= tavoite:
+                    print(f"  käytetty malli: {malli} ({maara} juttua)")
+                    GEMINI_INFO["malli"] = malli
+                    return tulos
+                viimeisin = f"{malli}: vain {maara} juttua (tavoite {tavoite})"
             except urllib.error.HTTPError as e:
                 viimeisin = f"{malli}: HTTP {e.code} {e.read().decode(errors='replace')[:300]}"
                 hetkellinen |= e.code >= 500      # 429 = kiintiö täynnä: odottelu ei auta
@@ -727,7 +755,7 @@ def kutsu_gemini(uutiset, mallit, avain):
                 viimeisin = f"{malli}: {e}"
                 hetkellinen = True
             print(f"  ! {viimeisin}", file=sys.stderr)
-        if not hetkellinen:
+        if paras or not hetkellinen:
             break
         if odotus is not None and time.monotonic() - alku + odotus > TIIVISTYKSEN_AIKARAJA - 60:
             break
@@ -735,7 +763,77 @@ def kutsu_gemini(uutiset, mallit, avain):
             print(f"  Kaikki mallit epäonnistuivat, odotetaan {odotus} s ja yritetään uudelleen "
                   f"({kierros + 2}/{len(ODOTUKSET) + 1})…")
             time.sleep(odotus)
+    if paras:
+        GEMINI_INFO["malli"] = paras[0]
+        print(f"  käytetty malli: {paras[0]} (suppea, {len(paras[1]['jutut'])} juttua)")
+        return paras[1]
     raise RuntimeError(f"Tiivistys epäonnistui kaikilla malleilla. Viimeisin virhe: {viimeisin}")
+
+
+def yhdista_arviot(polku, tulos, uutiset):
+    """Tekee klikkiarvioista vertailukelpoisia. Sama otsikko arvioidaan useassa ajossa
+    (ja usein eri malleilla); klikkiotsikoksi se lasketaan vasta, kun yli puolet
+    arvioista on sitä mieltä. Mittari lasketaan kaikista vuorokauden otsikoista."""
+    try:
+        muisti = json.loads(polku.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        muisti = {}
+    nyt = datetime.now(HKI)
+    leima = nyt.isoformat(timespec="minutes")
+    arviot = tulos.get("arviot")
+    if not isinstance(arviot, dict):
+        arviot = {}
+    klikit, tyypit = [], {}
+    for i, u in enumerate(uutiset):
+        k = u["linkki"] or u["otsikko"]
+        m = muisti.get(k)
+        if not m or m["o"] != u["otsikko"]:          # uusi tai muutettu otsikko: alusta
+            m = {"o": u["otsikko"], "m": u["lahde"], "e": leima, "n": 0, "k": 0, "t": {}}
+        arvio = str(arviot.get(str(i), "")).strip().lower()
+        if arvio == "ok" or arvio in TYYPIT:
+            m["n"] += 1
+            if arvio != "ok":
+                m["k"] += 1
+                m["t"][arvio] = m["t"].get(arvio, 0) + 1
+        if m["n"]:
+            muisti[k] = m
+            if m["k"] * 2 > m["n"]:
+                klikit.append(i)
+                tyypit[str(i)] = max(m["t"], key=m["t"].get)
+    nykyiset = {u["linkki"] or u["otsikko"] for u in uutiset}
+    raja = (nyt - timedelta(hours=48)).isoformat(timespec="minutes")
+    muisti = {k: m for k, m in muisti.items() if m["e"] >= raja or k in nykyiset}
+    raja = (nyt - timedelta(hours=24)).isoformat(timespec="minutes")
+    mittari = {}
+    for k, m in muisti.items():
+        if m["e"] >= raja or k in nykyiset:
+            nk = mittari.setdefault(m["m"], [0, 0])
+            nk[0] += 1
+            nk[1] += m["k"] * 2 > m["n"]
+    polku.parent.mkdir(parents=True, exist_ok=True)
+    polku.write_text(json.dumps(muisti, ensure_ascii=False), encoding="utf-8")
+    tulos.pop("arviot", None)
+    tulos.update(klikkiotsikot=klikit, klikkityypit=tyypit, mittari=mittari)
+    print(f"  Klikkiarviot: {len(arviot)}/{len(uutiset)} otsikkoa, klikkiotsikoita {len(klikit)}")
+    return tulos
+
+
+# Näitä aiheita ei nosteta leikkimieliseksi "päivän pahimmaksi".
+VAKAVA_RE = re.compile(r"kuol|surm|murh|tappo|tapet|henkiri|menehty|hukku|onnettomu|turma|kolari|"
+                       r"uhri|loukkaan|raiska|hyväksikäyt|pahoinpi|puuko|ammu|väkival|itsemur|"
+                       r"syöpä|syövä|sairau|hautaj|katastrof|tulipal|terror", re.I)
+
+
+def sopiva_pahin(tulos, uutiset):
+    """Palauttaa päivän pahimman klikkiotsikon tai {}, jos aihe on vakava."""
+    p = tulos.get("pahin")
+    if not isinstance(p, dict) or not isinstance(p.get("id"), int) or not 0 <= p["id"] < len(uutiset):
+        return {}
+    u = uutiset[p["id"]]
+    teksti = " ".join(str(x or "") for x in (u["otsikko"], u.get("kuvaus"), p.get("mista")))
+    if VAKAVA_RE.search(teksti) or p["id"] not in tulos.get("klikkiotsikot", []):
+        return {}
+    return p
 
 
 def pura_json(teksti):
@@ -943,6 +1041,11 @@ color:var(--warn);margin-bottom:4px}
 .aiemmin ul{margin:6px 0 0;padding-left:18px}.aiemmin li{margin-bottom:4px}
 .aiemmin time{color:var(--muted);font-size:12px;margin-right:6px}
 .aiemmin a{text-decoration:none}.aiemmin a:hover{text-decoration:underline}
+.muut summary{font-weight:600;font-size:15px}.muut ul{list-style:none;margin:0;padding:0}
+.muut li{display:flex;gap:10px;padding:8px 0;border-top:1px solid var(--line);font-size:14px;line-height:1.35}
+.muut time{color:var(--muted);font-size:12px;flex:none;width:36px;padding-top:2px}
+.muut a{text-decoration:none}.muut a:hover{text-decoration:underline}
+.muut small{display:block;color:var(--muted);font-size:12px;margin-top:2px}
 .liikenne li{font-size:14px}.liikenne span{color:var(--muted);font-size:13px}
 .tausta{display:none;font-size:14px;color:var(--muted);margin:-4px 0 10px}
 body.taustat .tausta{display:block}
@@ -990,7 +1093,11 @@ const nak=(luokka==='Kaikki'||a.dataset.l===luokka)&&AS.aiheet[a.dataset.l]!=='p
 &&m.some(x=>!AS.pois.has(x))&&!(piilota&&a.classList.contains('luettu'))
 &&(!q||a.textContent.toLowerCase().includes(q));
 a.style.display=nak?'':'none';if(nak)n++});
-const t=$('.tyhja');if(t)t.style.display=n?'none':'block';
+let mn=0;$$('#muut li').forEach(l=>{const nak=!AS.pois.has(l.dataset.m)&&(!q||l.textContent.toLowerCase().includes(q));
+l.style.display=nak?'':'none';if(nak)mn++});
+const mu=$('#muut');if(mu){$('#muut-n').textContent=mn;mu.hidden=!mn;if(q&&mn){if(!mu.open){mu.open=true;mu.dataset.haku='1'}}
+else if(mu.dataset.haku){mu.open=false;delete mu.dataset.haku}}
+const t=$('.tyhja');if(t)t.style.display=n||(q&&mn)?'none':'block';
 const p=$('.piilota');if(p)p.classList.toggle('on',piilota);
 $$('.suodattimet button[data-l]').forEach(b=>b.hidden=AS.aiheet[b.dataset.l]==='pois')}
 $$('.suodattimet button[data-l]').forEach(b=>b.onclick=()=>{luokka=b.dataset.l;
@@ -1052,7 +1159,7 @@ sovella();piirra()})();
 
 // --- Haku: tämän päivän jutut ja arkisto ---
 (()=>{const i=$('#haku'),out=$('#hakutulokset');if(!i)return;let D=null,ajastin;
-const sivulla=new Set($$('article a').map(a=>a.getAttribute('href')));
+const sivulla=new Set($$('article a,#muut a').map(a=>a.getAttribute('href')));
 i.addEventListener('input',()=>{clearTimeout(ajastin);ajastin=setTimeout(async()=>{haku=i.value.trim();paivita();
 const q=haku.toLowerCase();if(q.length<3){out.hidden=true;return}
 if(!D){try{D=await(await fetch(i.dataset.src)).json()}catch(e){D=[]}}
@@ -1453,12 +1560,14 @@ TYYPIT = {
 }
 
 
-def klikkimittari(uutiset, klikit):
-    """Laskee kunkin median klikkiotsikoiden osuuden."""
-    tilasto = {}
-    for i, u in enumerate(uutiset):
-        kaikki, klikki = tilasto.get(u["lahde"], (0, 0))
-        tilasto[u["lahde"]] = (kaikki + 1, klikki + (i in klikit))
+def klikkimittari(uutiset, klikit, mittari=None):
+    """Laskee kunkin median klikkiotsikoiden osuuden. mittari = {media: [n, k]}, jos
+    vuorokauden arviot on jo yhdistetty."""
+    tilasto = {m: tuple(nk) for m, nk in (mittari or {}).items()}
+    if not tilasto:
+        for i, u in enumerate(uutiset):
+            kaikki, klikki = tilasto.get(u["lahde"], (0, 0))
+            tilasto[u["lahde"]] = (kaikki + 1, klikki + (i in klikit))
     rivit = sorted(tilasto.items(), key=lambda kv: (-kv[1][1] / kv[1][0], kv[0]))
     return [(nimi, k, n, round(100 * k / n)) for nimi, (n, k) in rivit]
 
@@ -1491,9 +1600,9 @@ def tee_html(tulos, uutiset, maakunnat=None, sahko=None, juuri="", arkistoitu=No
     mittari = "".join(
         f'<span>{e(nimi)}</span><div class="palkki"><i style="width:{pros}%"></i></div>'
         f'<span class="luku">{pros} % <small>({k}/{n})</small></span>'
-        for nimi, k, n, pros in klikkimittari(uutiset, klikit))
+        for nimi, k, n, pros in klikkimittari(uutiset, klikit, tulos.get("mittari")))
     pahin_html = ""
-    pahin = tulos.get("pahin") or {}
+    pahin = sopiva_pahin(tulos, uutiset)
     if isinstance(pahin, dict) and isinstance(pahin.get("id"), int) and 0 <= pahin["id"] < len(uutiset):
         u = uutiset[pahin["id"]]
         oikea = next((j for j in jutut if pahin["id"] in j.get("uutiset", [])), None)
@@ -1608,6 +1717,19 @@ def tee_html(tulos, uutiset, maakunnat=None, sahko=None, juuri="", arkistoitu=No
                      f'{img("peukku")}</div><div class="linkit">{linkit}</div>{aiemmin_html}</div>')
         kortit.append(f'<article class="{"paa" if paa else ""}" data-l="{e(j.get("luokka","Muut"))}" '
                       f'data-i="{nro}" data-m="{mediat}" data-k="{avaimet}">{runko}</article>')
+
+    kaytetyt = {i for j in jutut for i in j.get("uutiset", []) if isinstance(i, int)}
+    muut = [(i, u) for i, u in enumerate(uutiset) if i not in kaytetyt]
+    muut_html = ""
+    if muut:
+        rivit = "".join(
+            f'<li data-m="{e(u["lahde"])}"><time>{klo(u["aika"].isoformat()) if u.get("aika") else ""}</time>'
+            f'<div><a href="{e(u["linkki"])}" target="_blank" rel="noopener">{e(u["otsikko"])}</a>'
+            f'<small>{e(u["lahde"])}{" · 🎣 klikkiotsikko" if i in klikit else ""}</small></div></li>' for i, u in muut)
+        muut_html = (f'<details class="laatikko muut" id="muut"><summary>📰 Muut otsikot '
+                     f'(<span id="muut-n">{len(muut)}</span>)</summary>'
+                     f'<p class="selite">Uutiset, joita ei tiivistetty. Median omat otsikot, uusin ensin.</p>'
+                     f'<ul>{rivit}</ul></details>')
 
     luokat = sorted({j.get("luokka", "Muut") for j in jutut})
     napit = "".join(f'<button data-l="{e(l)}">{e(l)}</button>' for l in luokat)
@@ -1741,8 +1863,9 @@ def tee_html(tulos, uutiset, maakunnat=None, sahko=None, juuri="", arkistoitu=No
 {''.join(kortit[:1])}
 <div class="laatikko" id="mittari"{'' if arkistoitu else ' hidden'}><h3>Klikkimittari – klikkiotsikoiden osuus</h3>
 <div class="mittari">{mittari}</div>
-<p class="selite">Gemini arvioi jokaisen otsikon. Viimeiset 24 tuntia.</p>{pahin_html}{tyypit_html}{muutokset_html}{trendi_html}</div>
+<p class="selite">Viimeisen vuorokauden otsikot. Sama otsikko arvioidaan useaan kertaan, ja enemmistö ratkaisee.</p>{pahin_html}{tyypit_html}{muutokset_html}{trendi_html}</div>
 <div id="kortit">{''.join(kortit[1:])}</div>
+{muut_html}
 {urheilu_html}
 <p class="tyhja">Ei näytettäviä juttuja. Kaikki on luettu! 🎉</p>
 <footer>Lähteet: {e(", ".join(lahteet))}, Ylen alueuutiset · Tiivistelmät: Google Gemini ·
@@ -1907,7 +2030,12 @@ def seuraa_otsikoita(polku, uutiset, tunnit=24):
     muutokset = [m for m in muutokset if m["aika"] >= raja24]
     polku.parent.mkdir(parents=True, exist_ok=True)
     polku.write_text(json.dumps({"nahdyt": nahdyt, "muutokset": muutokset}, ensure_ascii=False), encoding="utf-8")
-    return muutokset
+    # Hetki hetkeltä -seurannoissa sama linkki saa toistuvasti aivan uuden aiheen: ei lasketa
+    irralliset = {}
+    for m in muutokset:
+        if not sanat(m["ennen"]) & sanat(m["jalkeen"]):
+            irralliset[m["linkki"]] = irralliset.get(m["linkki"], 0) + 1
+    return [m for m in muutokset if irralliset.get(m["linkki"], 0) < 2]
 
 
 def avain(u):
@@ -1972,7 +2100,8 @@ def main():
     if tiivista and uutiset:
         try:
             print(f"Tiivistetään {len(uutiset)} uutista…")
-            tulos = kutsu_gemini(uutiset, mallit, avain_api)
+            tulos = yhdista_arviot(tilapolku.parent / "arviot.json",
+                                   kutsu_gemini(uutiset, mallit, avain_api), uutiset)
             ilmoitetut = tila.get("ilmoitetut", [])
             tila = {"paiva": tanaan, "kertoja": kertoja + 1, "tulos": tulos,
                     "uutiset": uutiset, "aika": f"{nyt:%H.%M}", "ilmoitetut": ilmoitetut,
