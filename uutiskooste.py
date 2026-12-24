@@ -79,6 +79,7 @@ MALLIT = ["gemini-3.8-flash", "gemini-3.6-flash", "gemini-3.5-flash-lite"]
 API_URL = "https://generativelanguage.googleapis.com/v1beta/models/{malli}:generateContent"
 PER_LAHDE = 14          # montako tuoreinta uutista per media
 MAX_UUTISIA = 170       # montako otsikkoa lähetetään mallille yhteensä
+ENINTAAN_KORTTEJA = 30  # loput näytetään Muut otsikot -listalla
 ARKISTO_PAIVAA = 90     # montako päivää arkistossa säilytetään
 
 # Gemini-kiintiön säästö: uusi tiivistys tehdään vain, kun uusia otsikoita on
@@ -86,7 +87,10 @@ ARKISTO_PAIVAA = 90     # montako päivää arkistossa säilytetään
 # Muulloin sivu päivitetään edellisellä tiivistyksellä (sää, sähkö ja
 # lähiuutiset päivittyvät silti joka kerta).
 UUSIA_VAHINTAAN = 5     # montako uutta otsikkoa tarvitaan uuteen tiivistykseen
-PAIVARAJA = 18          # tiivistyksiä enintään vuorokaudessa (Suomen aikaa)
+PAIVARAJA = 24          # tiivistyksiä enintään vuorokaudessa (Suomen aikaa)
+VALI_PAIVA = 40         # minuuttia: näin usein tiivistetään enintään klo 5–24
+VALI_YO = 180           # minuuttia: sama klo 0–5, jolloin uutisia tulee vähän
+KETJUN_ODOTUS = 20      # minuuttia vähintään ennen seuraavaa ajoa (estää jatkuvan pyörimisen)
 ODOTUKSET = [30, 90, 180]   # sekuntia uusintayritysten välissä, kun Gemini on ruuhkassa
 KUTSUN_AIKARAJA = 180        # sekuntia yhdelle Gemini-kutsulle
 VAHINTAAN_JUTTUJA = 15       # jos malli palauttaa vähemmän, kokeillaan seuraavaa mallia
@@ -604,8 +608,11 @@ def laheta_ilmoitukset(tulos, uutiset, tila, aihe):
         if int(j.get("tarkeys", 0) or 0) < 5:
             continue
         linkki = paa_linkki(j, uutiset, klikit)
-        avain_ = linkki or j.get("otsikko", "")
-        if avain_ in ilmoitetut or j.get("otsikko", "") in ilmoitetut:
+        tunnukset = [avain(uutiset[i]) for i in j.get("uutiset", [])
+                     if isinstance(i, int) and 0 <= i < len(uutiset)] + [j.get("otsikko", "")]
+        uudet = [x for x in tunnukset if x and x not in ilmoitetut]
+        if len(uudet) < len([x for x in tunnukset if x]):   # jokin saman tapahtuman jutuista on jo ilmoitettu
+            ilmoitetut += uudet
             continue
         viesti = {"topic": aihe, "title": j.get("otsikko", "")[:200],
                   "message": j.get("tiivistelma", "")[:900] or j.get("otsikko", ""),
@@ -617,10 +624,10 @@ def laheta_ilmoitukset(tulos, uutiset, tila, aihe):
                                          headers={"content-type": "application/json"})
             urllib.request.urlopen(req, timeout=15).read()
             print(f"  Ilmoitus lähetetty: {viesti['title']}")
-            ilmoitetut += [avain_, j.get("otsikko", "")]
+            ilmoitetut += uudet
         except Exception as e:
             print(f"  ! Ilmoitusta ei saatu lähetettyä ({e})", file=sys.stderr)
-    tila["ilmoitetut"] = ilmoitetut[-300:]
+    tila["ilmoitetut"] = ilmoitetut[-600:]
 
 
 # --- Tiivistys Geminin avulla ---------------------------------------------
@@ -853,13 +860,13 @@ def pura_json(teksti):
 CSS = """
 :root{--bg:#f6f5f2;--card:#fff;--ink:#1c1c1e;--muted:#6b6b70;--line:#e4e2dd;
 --accent:#0b6e4f;--warn:#b54708;--warnbg:#fff4e5;--bar:#ecebe7;--new:#1d4ed8;--newbg:#e6edff;
---cheap:#2f9e6b;--mid:#c9a227}
+--cheap:#2f9e6b;--mid:#c9a227;--onacc:#fff;--l-u:#1d4ed8;--l-p:#7a3fb8;--l-t:#7d5700;--l-s:#446b00;--l-k:#a3307a;--l-tt:#0b6b85;--l-v:#b3245a}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#141416;--card:#1e1e21;--ink:#ececee;
 --muted:#9a9aa1;--line:#2c2c30;--accent:#4cc39a;--warn:#f5a35c;--warnbg:#3a2a1a;--bar:#2a2a2e;
---new:#8fb0ff;--newbg:#1c2640;--cheap:#4cc39a;--mid:#e0bd4a}}
+--new:#8fb0ff;--newbg:#1c2640;--cheap:#4cc39a;--mid:#e0bd4a;--onacc:#06251a;--l-u:#8fb0ff;--l-p:#c8a4f4;--l-t:#e0bd4a;--l-s:#a9d466;--l-k:#f39bd0;--l-tt:#63cbe0;--l-v:#ff9ab8}}
 :root[data-theme=dark]{--bg:#141416;--card:#1e1e21;--ink:#ececee;
 --muted:#9a9aa1;--line:#2c2c30;--accent:#4cc39a;--warn:#f5a35c;--warnbg:#3a2a1a;--bar:#2a2a2e;
---new:#8fb0ff;--newbg:#1c2640;--cheap:#4cc39a;--mid:#e0bd4a}
+--new:#8fb0ff;--newbg:#1c2640;--cheap:#4cc39a;--mid:#e0bd4a;--onacc:#06251a;--l-u:#8fb0ff;--l-p:#c8a4f4;--l-t:#e0bd4a;--l-s:#a9d466;--l-k:#f39bd0;--l-tt:#63cbe0;--l-v:#ff9ab8}
 [hidden]{display:none!important}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);
 font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
@@ -883,7 +890,7 @@ align-items:center;gap:8px}
 .selite{font-size:12px;color:var(--muted);margin:10px 0 0}
 .nappi{border:1px solid var(--line);background:var(--card);color:var(--ink);text-decoration:none;
 border-radius:8px;padding:7px 12px;font-size:14px;cursor:pointer;display:inline-block}
-.nappi.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.nappi.on{background:var(--accent);border-color:var(--accent);color:var(--onacc)}
 .linkkinappi{background:none;border:0;color:var(--muted);font-size:12px;cursor:pointer;
 padding:0;text-decoration:underline}
 .pieni{font-size:12px;padding:4px 9px}
@@ -899,7 +906,7 @@ color:var(--ink);font-size:14px;max-width:60%}
 border-radius:8px;background:var(--bg);color:var(--ink);font-size:15px}
 .saa-osio{border-top:1px solid var(--line);padding-top:12px;margin-top:14px}
 .saa-osio>h4{margin:0 0 10px!important}
-.paikat{margin-bottom:6px}.chip.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.paikat{margin-bottom:6px}.chip.on{background:var(--accent);border-color:var(--accent);color:var(--onacc)}
 .saa-as{background:var(--bg);border-radius:10px;padding:10px 12px;margin:10px 0}
 .arvot{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px}
 .arvot>div{background:var(--bg);border-radius:8px;padding:8px 10px;display:flex;flex-direction:column}
@@ -964,7 +971,7 @@ font-weight:700;font-size:18px;flex:none}
 .suodattimet{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:16px}
 .suodattimet button{border:1px solid var(--line);background:var(--card);color:var(--ink);
 border-radius:999px;padding:6px 12px;font-size:14px;cursor:pointer}
-.suodattimet button.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.suodattimet button.on{background:var(--accent);border-color:var(--accent);color:var(--onacc)}
 .suodattimet button.piilota.on{background:var(--ink);border-color:var(--ink);color:var(--bg)}
 /* kortit */
 article{touch-action:pan-y;background:var(--card);border:1px solid var(--line);border-radius:12px;
@@ -993,7 +1000,7 @@ padding:4px 10px;background:var(--bg)}
 article.paa{border:2px solid var(--accent)}
 article.paa .iso{display:block;width:100%;aspect-ratio:2/1;object-fit:cover;background:var(--bar)}
 article.paa h2{font-size:22px}
-.paa-lbl{display:inline-block;background:var(--accent);color:#fff;font-size:11px;font-weight:700;
+.paa-lbl{display:inline-block;background:var(--accent);color:var(--onacc);font-size:11px;font-weight:700;
 letter-spacing:.05em;text-transform:uppercase;border-radius:6px;padding:2px 8px}
 .tyhja{color:var(--muted);text-align:center;padding:24px 0;display:none}
 .arkisto-lista a{display:block;padding:10px 0;border-bottom:1px solid var(--line);text-decoration:none}
@@ -1008,6 +1015,33 @@ padding:5px 11px;font-size:13px;cursor:pointer}
 .chip.fav{background:var(--newbg);color:var(--new);border-color:transparent;font-weight:600}
 .chip.pois{opacity:.55;text-decoration:line-through}
 .chip.on{border-color:var(--accent)}
+/* --- tiiviimpi yläosa ja kortit --- */
+h1{font-size:24px;margin:0}.paiva{font-size:14px;margin:0 0 10px}
+.tyokalut{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 -16px 10px;padding:0 16px}
+.tyokalut::-webkit-scrollbar,.suodattimet::-webkit-scrollbar{display:none}
+.lyh{display:none}.tyokalut .lyh{display:inline}.tyokalut #nayta-mittari .nimi{display:none}
+.tyokalut .nappi{flex:none;white-space:nowrap;padding:7px 8px;font-size:13.5px}
+.tyokalut #paivita .nimi,.tyokalut #avaa-haku .nimi,.tyokalut #lisaa-napit .nimi{display:none}
+.tyokalut #lisaa-napit{position:sticky;right:0;font-weight:700}
+.katsaus{padding:12px 14px;margin-bottom:12px;font-size:15px}
+.katsaus.lyhyt>span{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}
+.katsaus.lyhyt>span[hidden]{display:none!important}.katsaus .linkkinappi{display:block;margin-top:4px;font-size:13px}
+.suodattimet{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;position:sticky;top:0;z-index:10;background:var(--bg);
+margin:0 -16px 8px;padding:8px 16px}
+.suodattimet button{flex:none;white-space:nowrap}.suodattimet button.piilota.on{order:-1}
+article{border-left:4px solid var(--lv,var(--muted))}article.paa{border-width:1px 1px 1px 4px;border-color:var(--line) var(--line) var(--line) var(--lv)}
+article[data-l="Kotimaa"]{--lv:var(--accent)}article[data-l="Ulkomaat"]{--lv:var(--l-u)}article[data-l="Politiikka"]{--lv:var(--l-p)}
+article[data-l="Talous"]{--lv:var(--l-t)}article[data-l="Urheilu"]{--lv:var(--l-s)}article[data-l="Kulttuuri"]{--lv:var(--l-k)}
+article[data-l="Tiede ja teknologia"]{--lv:var(--l-tt)}article[data-l="Viihde"]{--lv:var(--l-v)}
+.luokka{color:var(--lv,var(--muted));font-weight:700}
+article .ylaosa{display:flow-root}article .peukku{float:right;margin:2px 0 6px 12px}
+article p{margin:0 0 8px;font-size:15px}
+.vs{padding:6px 9px;margin-bottom:8px;font-size:13px;line-height:1.4}.vs b{color:var(--warn);font-weight:600}
+.kl{font-size:13px;margin-top:8px}.kl summary{color:var(--muted)}.kl ul{margin:6px 0 0;padding-left:16px}
+.kl li{margin-bottom:5px}.kl a{text-decoration:none}.kl small{color:var(--muted)}
+#mittari,#tila,#tarinat,#tapahtuu,#paik,#sahko{scroll-margin-top:60px}
+@media(min-width:700px){.tyokalut,.suodattimet{flex-wrap:wrap}}
+body.tiivis article .kl{display:none}body.tiivis article.auki .kl{display:block}
 body.tiivis article .kuva,body.tiivis article .iso,body.tiivis article .peukku,
 body.tiivis article p.teksti,body.tiivis article .tausta,body.tiivis article .linkit,
 body.tiivis article .aiemmin,body.tiivis article .vs{display:none!important}
@@ -1022,8 +1056,9 @@ body.tiivis article .ylaosa>div{position:relative;padding-right:18px}
 body.tiivis article .ylaosa>div::after,body.tiivis article.paa .sisus h2::after{content:"▾";position:absolute;right:0;top:0;color:var(--muted)}
 body.tiivis article.paa .sisus h2{position:relative;padding-right:18px}
 body.tiivis article.auki .ylaosa>div::after,body.tiivis article.paa.auki .sisus h2::after{content:"▴"}
-body.tiivis article.paa{border-width:1px}
-.uusi-kooste{position:sticky;top:8px;z-index:20;margin-bottom:10px;text-align:center}
+body.tiivis article.paa{border-width:1px 1px 1px 4px}
+body.tiivis article.auki h2,body.tiivis article.paa.auki h2{margin-bottom:6px}
+.uusi-kooste{position:sticky;top:56px;z-index:20;margin-bottom:10px;text-align:center}
 .uusi-kooste .nappi{box-shadow:0 4px 14px rgba(0,0,0,.18)}
 .muutokset{list-style:none;padding:0;margin:0}.muutokset li{padding:8px 0;border-bottom:1px solid var(--line);font-size:14px}
 .muutokset .ennen{color:var(--muted);text-decoration:line-through;text-decoration-color:var(--warn)}
@@ -1102,7 +1137,8 @@ const p=$('.piilota');if(p)p.classList.toggle('on',piilota);
 $$('.suodattimet button[data-l]').forEach(b=>b.hidden=AS.aiheet[b.dataset.l]==='pois')}
 $$('.suodattimet button[data-l]').forEach(b=>b.onclick=()=>{luokka=b.dataset.l;
 $$('.suodattimet button[data-l]').forEach(x=>x.classList.toggle('on',x===b));paivita()});
-const pb=$('.piilota');if(pb)pb.onclick=()=>{piilota=!piilota;ls.set('uk_piilota',JSON.stringify(piilota));paivita()};
+const pb=$('.piilota');if(pb)pb.onclick=()=>{piilota=!piilota;ls.set('uk_piilota',JSON.stringify(piilota));paivita();
+if(piilota)pb.parentNode.scrollTo({left:0,behavior:'smooth'})};
 
 // --- Luetut: linkin avaaminen tai pyyhkäisy merkitsee jutun luetuksi ---
 function merkitse(a,luettu){avaimet(a).forEach(k=>luettu?luetut.add(k):luetut.delete(k));
@@ -1497,28 +1533,45 @@ function avaa(id,nappi,auki){const el=$('#'+id),b=$('#'+nappi);if(!el||!b)return
 el.hidden=!auki;b.classList.toggle('on',auki);ls.set('uk_auki_'+id,auki?'1':'0');
 if(auki&&id==='saa'&&!saaHaettu){saaHaettu=true;const p=jget('uk_paikka',null);p?naytaSaa(p):lomake()}}
 [['saa','nayta-saa'],['sahko','nayta-sahko'],['mittari','nayta-mittari'],['paik','nayta-paik'],['tapahtuu','nayta-tapahtuu'],['tarinat','nayta-tarinat'],['tila','nayta-tila']].forEach(([id,n])=>{const b=$('#'+n),el=$('#'+id);if(!b||!el)return;
-b.onclick=()=>avaa(id,n,el.hidden);if(ls.get('uk_auki_'+id)==='1')avaa(id,n,true)});
+b.onclick=()=>{avaa(id,n,el.hidden);
+if(!el.hidden&&el.getBoundingClientRect().top>innerHeight*.6)el.scrollIntoView({behavior:'smooth',block:'start'})};
+if(ls.get('uk_auki_'+id)==='1')avaa(id,n,true)});
 const tv=$('#nayta-tiivis');if(tv){const aseta=p=>{document.body.classList.toggle('tiivis',p);tv.classList.toggle('on',p);
 ls.set('uk_tiivis',p?'1':'0');if(!p)$$('article.auki').forEach(a=>a.classList.remove('auki'))};
 tv.onclick=()=>aseta(!document.body.classList.contains('tiivis'));if(ls.get('uk_tiivis')==='1')aseta(true);
 document.addEventListener('click',e=>{if(!document.body.classList.contains('tiivis'))return;const a=e.target.closest('article');
-if(!a||e.target.closest('a,button'))return;a.classList.toggle('auki')})}
-const pv=$('#paivita');if(pv)pv.onclick=()=>{pv.textContent='🔄 Päivitetään…';location.reload()};
+if(!a||e.target.closest('a,button,summary'))return;a.classList.toggle('auki')})}
+const pv=$('#paivita');if(pv)pv.onclick=()=>{pv.textContent='⏳';location.reload()};
 const ln=$('#lataa-uusi');if(ln)ln.onclick=()=>location.reload();
-(()=>{const oma=document.body.dataset.paivitetty;if(!oma)return;let viimeksi=Date.now();
+(()=>{const oma=document.body.dataset.kooste;if(!oma)return;let viimeksi=Date.now();
 async function tarkista(){if(document.hidden)return;viimeksi=Date.now();
-try{const t=await(await fetch('./?v='+Date.now(),{cache:'no-store'})).text();const m=t.match(/data-paivitetty="([^"]+)"/);
-if(m&&m[1]&&m[1]!==oma){const u=$('#uusi-kooste');if(u)u.hidden=false}}catch(e){}}
-setInterval(tarkista,5*60*1000);document.addEventListener('visibilitychange',()=>{if(!document.hidden&&Date.now()-viimeksi>60*1000)tarkista()})})();
+try{const v=await(await fetch('versio.json?v='+viimeksi,{cache:'no-store'})).json();
+if(v.kooste&&Date.parse(v.kooste)>Date.parse(oma)){const u=$('#uusi-kooste');if(u)u.hidden=false}}catch(e){}}
+tarkista();setInterval(tarkista,5*60*1000);document.addEventListener('visibilitychange',()=>{if(!document.hidden&&Date.now()-viimeksi>60*1000)tarkista()})})();
 const tb=$('#nayta-taustat');if(tb){const aseta=p=>{document.body.classList.toggle('taustat',p);tb.classList.toggle('on',p);
 ls.set('uk_taustat',p?'1':'0')};tb.onclick=()=>aseta(!document.body.classList.contains('taustat'));
 if(ls.get('uk_taustat')==='1')aseta(true)}})();
 
+// --- Yläosa: haku, lyhennetty katsaus, koosteen ikä ja "eilen"-merkinnät ---
+(()=>{const h=$('#haku'),b=$('#avaa-haku');if(h&&b)b.onclick=()=>{h.hidden=!h.hidden;b.classList.toggle('on',!h.hidden);
+if(!h.hidden)h.focus();else if(h.value){h.value='';h.dispatchEvent(new Event('input'))}};
+const k=$('.katsaus'),ks=k&&[...k.children].find(x=>!x.hidden);
+if(ks&&ks.scrollHeight<=ks.clientHeight+2)k.classList.remove('lyhyt');
+if(ks&&k.classList.contains('lyhyt')){k.insertAdjacentHTML('beforeend','<button class="linkkinappi" id="koko-katsaus">Näytä koko katsaus</button>');
+$('#koko-katsaus').onclick=()=>{const l=k.classList.toggle('lyhyt');$('#koko-katsaus').textContent=l?'Näytä koko katsaus':'Näytä vähemmän'}}
+const pv=d=>d.toLocaleDateString('sv-SE',{timeZone:'Europe/Helsinki'}),kl=d=>d.toLocaleTimeString('fi-FI',{hour:'2-digit',minute:'2-digit',timeZone:'Europe/Helsinki'});
+function ika(){const nyt=new Date(),eilen=pv(new Date(nyt-864e5));
+$$('.aika').forEach(x=>{const d=new Date(x.dataset.t);x.textContent=(pv(d)===pv(nyt)?'':pv(d)===eilen?'eilen ':d.getDate()+'.'+(d.getMonth()+1)+'. ')+'klo '+kl(d)});
+const el=$('#ika'),t=document.body.dataset.kooste;if(!el||!t)return;const m=Math.max(0,Math.round((nyt-new Date(t))/6e4));
+el.textContent='Päivitetty '+(m<2?'juuri nyt':m<60?m+' min sitten':m<1440?Math.floor(m/60)+' h sitten':Math.floor(m/1440)+' pv sitten')}
+ika();setInterval(ika,6e4)})();
+
 // --- Työkalurivi: kiinnitetyt napit näkyvät, muut ⋯ Lisää -valikossa ---
 (()=>{const rivi=$('.tyokalut'),pan=$('#lisaa-paneeli'),lisaa=$('#lisaa-napit');if(!rivi||!pan||!lisaa)return;
-const OLETUS=['paivita','nayta-tiivis','nayta-saa','nayta-mittari'];
+const OLETUS=['paivita','avaa-haku','nayta-tiivis','nayta-saa','nayta-mittari'];
 const napit=[...rivi.children].filter(b=>b.id&&b.id!=='lisaa-napit');
-const nimi=b=>b.textContent.replace(/\s+/g,' ').trim();
+if(!ls.get('uk_napit_haku')){const k=jget('uk_napit',null);if(k&&!k.includes('avaa-haku'))ls.set('uk_napit',JSON.stringify([...k,'avaa-haku']));ls.set('uk_napit_haku','1')}
+const nimi=b=>b.dataset.nimi||b.textContent.replace(/\s+/g,' ').trim();
 function jarjesta(){const kiinni=jget('uk_napit',OLETUS);
 napit.forEach(b=>{if(kiinni.includes(b.id))rivi.insertBefore(b,lisaa);else pan.appendChild(b)});
 // kiinnitetyt asetettuun järjestykseen
@@ -1560,6 +1613,9 @@ TYYPIT = {
 }
 
 
+KAYNNISTYKSET = {"ketju": "automaattisesti edellisestä ajosta", "ajastus": "GitHubin oma ajastus", "kasin": "käsin"}
+
+
 def klikkimittari(uutiset, klikit, mittari=None):
     """Laskee kunkin median klikkiotsikoiden osuuden. mittari = {media: [n, k]}, jos
     vuorokauden arviot on jo yhdistetty."""
@@ -1589,9 +1645,10 @@ def tee_html(tulos, uutiset, maakunnat=None, sahko=None, juuri="", arkistoitu=No
     arkistoitu = päivämääräteksti, jos sivu on arkistokopio."""
     e = html.escape
     jutut = sorted(tulos.get("jutut", []),
-                   key=lambda j: (-int(j.get("tarkeys", 0) or 0), -len(j.get("uutiset", []))))
+                   key=lambda j: (-int(j.get("tarkeys", 0) or 0), -len(j.get("uutiset", []))))[:ENINTAAN_KORTTEJA]
     klikit = {i for i in tulos.get("klikkiotsikot", []) if isinstance(i, int)}
     t = datetime.now(HKI)
+    kooste = tiivistetty or t      # koosteen ikä lasketaan tiivistyksestä, ei sivun rakentamisesta
     nyt = f"{t.day}.{t.month}.{t.year} klo {t:%H.%M}"
     tanaan = t.date().isoformat()
     VK = ["ma", "ti", "ke", "to", "pe", "la", "su"]
@@ -1674,9 +1731,19 @@ def tee_html(tulos, uutiset, maakunnat=None, sahko=None, juuri="", arkistoitu=No
             continue
         paa = not kortit
         paalinkki = paa_linkki(j, uutiset, klikit)
+        # Yksi nappi mediaa kohti (vie median tuoreimpaan juttuun); kaikki jutut avautuvat listana
+        per_media = {}
+        for i in idt:
+            if uutiset[i]["linkki"]:
+                per_media.setdefault(uutiset[i]["lahde"], []).append(i)
         linkit = "".join(
-            f'<a href="{e(uutiset[i]["linkki"])}" target="_blank" rel="noopener">'
-            f'{e(uutiset[i]["lahde"])} ↗</a>' for i in idt if uutiset[i]["linkki"])
+            f'<a href="{e(uutiset[il[0]]["linkki"])}" target="_blank" rel="noopener">{e(m)} ↗</a>'
+            for m, il in list(per_media.items())[:4 if len(per_media) > 5 else 5])
+        kaikki_lahteet = ""
+        if len(idt) > len(per_media) or len(per_media) > 5:
+            kaikki_lahteet = (f'<details class="kl"><summary>Kaikki {len(idt)} juttua</summary><ul>' + "".join(
+                f'<li><a href="{e(uutiset[i]["linkki"])}" target="_blank" rel="noopener">{e(uutiset[i]["otsikko"])}</a>'
+                f' <small>{e(m)}</small></li>' for m, il in per_media.items() for i in il) + "</ul></details>")
         kuva = next((uutiset[i]["kuva"] for i in idt if uutiset[i].get("kuva")), "")
 
         def img(cls):
@@ -1686,14 +1753,17 @@ def tee_html(tulos, uutiset, maakunnat=None, sahko=None, juuri="", arkistoitu=No
         vs = ""
         if klikki_id is not None:
             u = uutiset[klikki_id]
-            vs = (f'<div class="vs"><span class="lbl">Klikkiotsikko · {e(u["lahde"])}</span>'
+            vs = (f'<div class="vs">🎣 <b>{e(u["lahde"])}:</b> '
                   f'<span class="alkup">”{e(u["otsikko"])}”</span></div>')
         ajat = [uutiset[i]["aika"] for i in idt if uutiset[i]["aika"]]
-        aika = f'<span>klo {max(ajat).astimezone(HKI):%H.%M}</span>' if ajat else ""
-        n = len(idt)
-        meta = (f'<div class="meta">{"<span class=paa-lbl>Päivän pääuutinen</span>" if paa else ""}'
-                f'<span class="tag">{e(j.get("luokka","Muut"))}</span>{aika}'
-                f'<span>{n} {"lähde" if n == 1 else "lähdettä"}</span></div>')
+        aika = ""
+        if ajat:
+            a = max(ajat).astimezone(HKI)
+            aika = f'<span class="aika" data-t="{a.isoformat()}">{"eilen " if a.date() < t.date() else ""}klo {a:%H.%M}</span>'
+        n = len(per_media) or 1
+        meta = (f'<div class="meta">{"<span class=paa-lbl>Pääuutinen</span>" if paa else ""}'
+                f'<span class="luokka">{e(j.get("luokka","Muut"))}</span>{aika}'
+                f'{f"<span>{n} mediaa</span>" if n > 1 else ""}</div>')
         otsikko = (f'<h2><a href="{e(paalinkki)}" target="_blank" rel="noopener">'
                    f'{e(j.get("otsikko",""))}</a></h2>')
         teksti = f'<p class="teksti tiiv">{e(j.get("tiivistelma",""))}</p>'
@@ -1710,16 +1780,17 @@ def tee_html(tulos, uutiset, maakunnat=None, sahko=None, juuri="", arkistoitu=No
         avaimet = " ".join(e(uutiset[i]["linkki"] or uutiset[i]["otsikko"]).replace(" ", "_") for i in idt)
         mediat = e("|".join(dict.fromkeys(uutiset[i]["lahde"] for i in idt)))
         if paa:
-            runko = (f'{img("iso")}<div class="sisus">{meta}{vs}{otsikko}{teksti}'
-                     f'<div class="linkit">{linkit}</div>{aiemmin_html}</div>')
+            runko = (f'{img("iso")}<div class="sisus">{meta}{otsikko}{teksti}{vs}'
+                     f'<div class="linkit">{linkit}</div>{kaikki_lahteet}{aiemmin_html}</div>')
         else:
-            runko = (f'<div class="sisus">{meta}{vs}<div class="ylaosa"><div>{otsikko}{teksti}</div>'
-                     f'{img("peukku")}</div><div class="linkit">{linkit}</div>{aiemmin_html}</div>')
+            runko = (f'<div class="sisus">{meta}<div class="ylaosa"><div>{img("peukku")}{otsikko}{teksti}</div></div>'
+                     f'{vs}<div class="linkit">{linkit}</div>{kaikki_lahteet}{aiemmin_html}</div>')
         kortit.append(f'<article class="{"paa" if paa else ""}" data-l="{e(j.get("luokka","Muut"))}" '
                       f'data-i="{nro}" data-m="{mediat}" data-k="{avaimet}">{runko}</article>')
 
     kaytetyt = {i for j in jutut for i in j.get("uutiset", []) if isinstance(i, int)}
-    muut = [(i, u) for i, u in enumerate(uutiset) if i not in kaytetyt]
+    muut = sorted(((i, u) for i, u in enumerate(uutiset) if i not in kaytetyt),
+                  key=lambda iu: iu[1]["aika"].timestamp() if iu[1].get("aika") else 0, reverse=True)
     muut_html = ""
     if muut:
         rivit = "".join(
@@ -1728,10 +1799,11 @@ def tee_html(tulos, uutiset, maakunnat=None, sahko=None, juuri="", arkistoitu=No
             f'<small>{e(u["lahde"])}{" · 🎣 klikkiotsikko" if i in klikit else ""}</small></div></li>' for i, u in muut)
         muut_html = (f'<details class="laatikko muut" id="muut"><summary>📰 Muut otsikot '
                      f'(<span id="muut-n">{len(muut)}</span>)</summary>'
-                     f'<p class="selite">Uutiset, joita ei tiivistetty. Median omat otsikot, uusin ensin.</p>'
+                     f'<p class="selite">Uutiset, joita ei tiivistetty. Median omat otsikot, uusin ensin{"" if arkistoitu else f", haettu klo {t:%H.%M}"}.</p>'
                      f'<ul>{rivit}</ul></details>')
 
-    luokat = sorted({j.get("luokka", "Muut") for j in jutut})
+    luokat = sorted({j.get("luokka", "Muut") for j in jutut},
+                    key=lambda l: LUOKAT.index(l) if l in LUOKAT else 99)
     napit = "".join(f'<button data-l="{e(l)}">{e(l)}</button>' for l in luokat)
     lahteet = list(dict.fromkeys(u["lahde"] for u in uutiset))
     kaikki_luokat = LUOKAT + [l for l in luokat if l not in LUOKAT]
@@ -1741,17 +1813,19 @@ def tee_html(tulos, uutiset, maakunnat=None, sahko=None, juuri="", arkistoitu=No
                   f'<div class="tyokalut"><a class="nappi" href="{juuri}">← Tuorein kooste</a>'
                   f'<a class="nappi" href="{juuri}arkisto/">Arkisto</a></div>')
     else:
-        otsake = (f'<p class="paiva">Päivitetty {nyt} · {len(uutiset)} uutista, {len(jutut)} juttua'
-                  f'{" · tiivistetty klo " + e(tiivistetty) if tiivistetty else ""}</p>'
+        sanoja = sum(len((j.get("otsikko", "") + " " + j.get("tiivistelma", "")).split()) for j in jutut)
+        otsake = (f'<p class="paiva"><span id="ika">Päivitetty {"" if kooste.date() == t.date() else f"{kooste.day}.{kooste.month}. "}klo {kooste:%H.%M}</span> · {len(jutut)} juttua'
+                  f' · {max(1, round(sanoja / 200))} min</p>'
                   f'<div class="uusi-kooste" id="uusi-kooste" hidden><button class="nappi on" id="lataa-uusi">🆕 Uusi kooste saatavilla – päivitä</button></div>'
-                  f'<div class="tyokalut"><button class="nappi" id="paivita">🔄 Päivitä</button>'
+                  f'<div class="tyokalut"><button class="nappi" id="paivita" aria-label="Päivitä">🔄<span class="nimi"> Päivitä</span></button>'
+                  f'<button class="nappi" id="avaa-haku" aria-label="Hae">🔍<span class="nimi"> Haku</span></button>'
                   f'<button class="nappi" id="nayta-tiivis">☰ Tiivis</button>'
                   f'<button class="nappi" id="kuuntele">🔊 Kuuntele</button>'
                   f'<button class="nappi" id="top5">🔊 Top 5</button>'
                   f'<button class="nappi" id="nayta-saa">🌤 Sää</button>'
                   f'{"<button class=nappi id=nayta-sahko>⚡ Sähkö</button>" if sahko else ""}'
                   f'{"<button class=nappi id=nayta-paik>📍 Lähiuutiset</button>" if (maakunnat or liikenne) else ""}'
-                  f'<button class="nappi" id="nayta-mittari">📊 Klikkimittari</button>'
+                  f'<button class="nappi" id="nayta-mittari" data-nimi="📊 Klikkimittari">📊<span class="nimi"> Klikkimittari</span><span class="lyh"> Mittari</span></button>'
                   f'<button class="nappi" id="nayta-taustat">💡 Taustat</button>'
                   f'<button class="nappi" id="nayta-tapahtuu">📅 Tänään</button>'
                   f'<button class="nappi" id="nayta-tarinat">🧵 Tarinat</button>'
@@ -1759,9 +1833,9 @@ def tee_html(tulos, uutiset, maakunnat=None, sahko=None, juuri="", arkistoitu=No
                   f'<a class="nappi" id="arkisto-nappi" href="{juuri}arkisto/">🗂 Arkisto</a>'
                   f'<button class="nappi" id="avaa-asetukset">⚙️ Asetukset</button>'
                   f'<button class="nappi" id="asenna" hidden>📲 Asenna</button>'
-                  f'<button class="nappi" id="lisaa-napit" hidden>⋯ Lisää</button></div>'
+                  f'<button class="nappi" id="lisaa-napit" aria-label="Lisää" hidden>⋯<span class="nimi"> Lisää</span></button></div>'
                   f'<div class="lisaa-paneeli" id="lisaa-paneeli" hidden></div>'
-                  f'<input id="haku" type="search" placeholder="🔍 Hae uutisista ja arkistosta…" '
+                  f'<input id="haku" hidden type="search" placeholder="🔍 Hae uutisista ja arkistosta…" '
                   f'data-src="{juuri}arkisto/haku.json" autocomplete="off">'
                   f'<div class="laatikko paik" id="hakutulokset" hidden></div>'
                   f'<div class="laatikko" id="asetukset" hidden>'
@@ -1836,6 +1910,7 @@ def tee_html(tulos, uutiset, maakunnat=None, sahko=None, juuri="", arkistoitu=No
             f'<span>{e(n)}</span><span class="{"huono" if not m else ""}">{e(tapa)}</span>'
             f'<span class="luku">{m}</span>' for n, tapa, m in T.get("syotteet", []))
         muut = " · ".join(f'{e(k)}: {e(str(v))}' for k, v in T.get("muut", {}).items())
+        kaynnistys = KAYNNISTYKSET.get(T.get("kaynnistys"), "")
         virhe = T.get("virhe")
         virhe_html = (f'<p class="huono">Viimeisin tiivistys epäonnistui klo {e(virhe.get("aika",""))}: '
                       f'{e(virhe.get("teksti",""))}</p>') if virhe else '<p class="selite">Ei virheitä viimeisimmässä ajossa.</p>'
@@ -1844,7 +1919,9 @@ def tee_html(tulos, uutiset, maakunnat=None, sahko=None, juuri="", arkistoitu=No
                      f'<span>Viimeisin tiivistys</span><b>klo {e(T.get("aika") or "–")}'
                      f'{" (" + e(T["malli"]) + ")" if T.get("malli") else ""}</b>'
                      f'<span>Tiivistyksiä tänään</span><b>{T.get("kertoja", 0)} / {T.get("raja", "")}</b>'
-                     f'<span>Tämä ajo</span><b>{e(T.get("syy", ""))}</b></div>{virhe_html}'
+                     f'<span>Tämä ajo</span><b>{e(T.get("syy", ""))}</b>'
+                     f'{"<span>Käynnistys</span><b>" + kaynnistys + "</b>" if kaynnistys else ""}'
+                     f'</div>{virhe_html}'
                      f'<h4>Syötteet</h4><div class="mittari tilasyotteet">{rivit}</div>'
                      f'<p class="selite">{muut}</p></div>')
 
@@ -1854,10 +1931,10 @@ def tee_html(tulos, uutiset, maakunnat=None, sahko=None, juuri="", arkistoitu=No
 <link rel="manifest" href="{juuri}manifest.webmanifest">
 <link rel="icon" href="{juuri}icon-192.png"><link rel="apple-touch-icon" href="{juuri}icon-192.png">
 <title>Uutiskooste{' ' + e(arkistoitu) if arkistoitu else ''}</title><style>{CSS}</style></head>
-<body data-sw="{'' if arkistoitu else 'sw.js'}" data-paivitetty="{'' if arkistoitu else t.isoformat(timespec='seconds')}"><main>
+<body data-sw="{'' if arkistoitu else 'sw.js'}" data-paivitetty="{'' if arkistoitu else t.isoformat(timespec='seconds')}" data-kooste="{'' if arkistoitu else kooste.isoformat(timespec='seconds')}"><main>
 <h1>Uutiskooste</h1>{otsake}
 {saa_html}{sahko_html}{paik_html}{tapahtuu_html}{tarinat_html}{tila_html}
-<div class="laatikko katsaus"><span class="tiiv">{e(tulos.get('yleiskatsaus',''))}</span>{('<span class="selko" hidden>' + e(tulos['yleiskatsaus_selko']) + '</span>') if tulos.get('yleiskatsaus_selko') else ''}</div>
+<div class="laatikko katsaus lyhyt"><span class="tiiv">{e(tulos.get('yleiskatsaus',''))}</span>{('<span class="selko" hidden>' + e(tulos['yleiskatsaus_selko']) + '</span>') if tulos.get('yleiskatsaus_selko') else ''}</div>
 <div class="suodattimet"><button class="on" data-l="Kaikki">Kaikki</button>{napit}
 <button class="piilota">Piilota luetut</button></div>
 {''.join(kortit[:1])}
@@ -1885,11 +1962,12 @@ MANIFEST = {
                "purpose": "any maskable"}],
 }
 
-SW = """const C='uutiskooste-v1';
+SW = """const C='uutiskooste-v2';
 self.addEventListener('install',()=>self.skipWaiting());
-self.addEventListener('activate',e=>e.waitUntil(self.clients.claim()));
+self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(
+k.filter(x=>x.startsWith('uutiskooste-')&&x!==C).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',e=>{const r=e.request;
-if(r.method!=='GET'||new URL(r.url).origin!==location.origin)return;
+if(r.method!=='GET'||r.cache==='no-store'||new URL(r.url).origin!==location.origin)return;
 e.respondWith(fetch(r).then(res=>{const c=res.clone();caches.open(C).then(x=>x.put(r,c));return res})
 .catch(()=>caches.match(r)))});
 """
@@ -1978,7 +2056,7 @@ def tallenna_tila(polku, tila):
     polku.write_text(json.dumps(data, ensure_ascii=False), encoding="utf-8")
 
 
-def kirjoita_kooste_json(polku, tulos, uutiset, tiivistetty=None, enintaan=40):
+def kirjoita_kooste_json(polku, tulos, uutiset, tiivistetty=None, enintaan=40):   # tiivistetty = datetime
     """Kevyt JSON kotinäytön widgetille: jutut tärkeysjärjestyksessä."""
     klikit = {i for i in tulos.get("klikkiotsikot", []) if isinstance(i, int)}
     jutut = sorted(tulos.get("jutut", []),
@@ -1997,12 +2075,13 @@ def kirjoita_kooste_json(polku, tulos, uutiset, tiivistetty=None, enintaan=40):
                       "w": int(j.get("tarkeys", 0) or 0)})
         if len(rivit) >= enintaan:
             break
-    data = {"paivitetty": datetime.now(HKI).isoformat(timespec="seconds"), "tiivistetty": tiivistetty or "",
+    tiivistetty = tiivistetty or datetime.now(HKI)
+    data = {"paivitetty": tiivistetty.isoformat(timespec="seconds"), "tiivistetty": f"{tiivistetty:%H.%M}",
             "yleiskatsaus": (tulos.get("yleiskatsaus") or "")[:600], "jutut": rivit}
     polku.write_text(json.dumps(data, ensure_ascii=False), encoding="utf-8")
 
 
-def seuraa_otsikoita(polku, uutiset, tunnit=24):
+def seuraa_otsikoita(polku, uutiset, tunnit=24, tallenna=True):
     """Huomaa, jos media vaihtaa saman jutun (sama linkki) otsikkoa. Palauttaa muutokset."""
     try:
         data = json.loads(polku.read_text(encoding="utf-8"))
@@ -2022,14 +2101,15 @@ def seuraa_otsikoita(polku, uutiset, tunnit=24):
             print(f"  Otsikko muuttui ({u['lahde']}): {vanha['o']} → {u['otsikko']}")
         if not vanha or norm(vanha["o"]) != norm(u["otsikko"]):
             nahdyt[l] = {"o": u["otsikko"], "t": nyt.isoformat(timespec="minutes")}
-        else:
+        elif vanha["t"] < (nyt - timedelta(hours=12)).isoformat(timespec="minutes"):
             vanha["t"] = nyt.isoformat(timespec="minutes")
     raja = (nyt - timedelta(hours=48)).isoformat(timespec="minutes")
     nahdyt = {k: v for k, v in nahdyt.items() if v["t"] >= raja}
     raja24 = (nyt - timedelta(hours=tunnit)).isoformat(timespec="minutes")
     muutokset = [m for m in muutokset if m["aika"] >= raja24]
-    polku.parent.mkdir(parents=True, exist_ok=True)
-    polku.write_text(json.dumps({"nahdyt": nahdyt, "muutokset": muutokset}, ensure_ascii=False), encoding="utf-8")
+    if tallenna:
+        polku.parent.mkdir(parents=True, exist_ok=True)
+        polku.write_text(json.dumps({"nahdyt": nahdyt, "muutokset": muutokset}, ensure_ascii=False), encoding="utf-8")
     # Hetki hetkeltä -seurannoissa sama linkki saa toistuvasti aivan uuden aiheen: ei lasketa
     irralliset = {}
     for m in muutokset:
@@ -2042,6 +2122,78 @@ def avain(u):
     return u["linkki"] or u["otsikko"]
 
 
+def tiivistetty_aika(tila):
+    """Milloin viimeisin tiivistys tehtiin. Vanhassa tilassa on vain päivä ja kellonaika."""
+    leima = lue_aika(tila.get("leima"))
+    if leima:
+        return leima.astimezone(HKI)
+    try:
+        return datetime.strptime(f'{tila["paiva"]} {tila["aika"]}', "%Y-%m-%d %H.%M").replace(tzinfo=HKI)
+    except (KeyError, TypeError, ValueError):
+        return None
+
+
+def paata_tiivistys(tila, uutiset, nyt, pakota=False):
+    """Tehdäänkö uusi tiivistys? Palauttaa (päätös, syy)."""
+    if pakota:
+        return True, "pakotettu"
+    if not tila.get("tulos"):
+        return True, "ei aiempaa tiivistystä"
+    kertoja = tila.get("kertoja", 0) if tila.get("paiva") == nyt.date().isoformat() else 0
+    if kertoja >= PAIVARAJA:
+        return False, f"päiväraja {PAIVARAJA} täynnä"
+    edellinen = tiivistetty_aika(tila)
+    vali = VALI_YO if nyt.hour < 5 else VALI_PAIVA
+    kulunut = (nyt - edellinen).total_seconds() / 60 if edellinen else vali
+    if 0 <= kulunut < vali:
+        return False, f"edellisestä {kulunut:.0f} min (väli {vali} min)"
+    edelliset = {avain(u) for u in tila.get("uutiset", [])}
+    uusia = sum(1 for u in uutiset if avain(u) not in edelliset)
+    if uusia < UUSIA_VAHINTAAN:
+        return False, f"vain {uusia} uutta otsikkoa (raja {UUSIA_VAHINTAAN})"
+    return True, f"{uusia} uutta otsikkoa"
+
+
+def github_api(polku, data=None):
+    """Kutsuu GitHub Actionsin rajapintaa workflow'n omalla väliaikaisella tunnuksella."""
+    req = urllib.request.Request(
+        f'https://api.github.com/repos/{os.environ["GITHUB_REPOSITORY"]}/actions/{polku}',
+        data=None if data is None else json.dumps(data).encode(),
+        headers={"Authorization": f'Bearer {os.environ["GITHUB_TOKEN"]}', "User-Agent": "Uutiskooste",
+                 "Accept": "application/vnd.github+json"})
+    for yritys in range(3):
+        try:
+            with urllib.request.urlopen(req, timeout=30) as r:
+                teksti = r.read()
+            return json.loads(teksti) if teksti else {}
+        except OSError as e:
+            virhe = e
+            print(f"  ! GitHubin rajapinta: {e}", file=sys.stderr)
+            if yritys < 2:
+                time.sleep(20)
+    sys.exit(f"Seuraavaa päivitystä ei voitu käynnistää: {virhe}")
+
+
+def jatka_ketjua():
+    """Käynnistää seuraavan päivityksen. GitHubin oma ajastus jättää suurimman osan ajoista väliin,
+    joten jokainen ajo käynnistää seuraavan. Odotuksen hoitaa ympäristön "ajastin" Wait timer."""
+    ajo = int(os.environ["GITHUB_RUN_ID"])
+    tiedosto = os.environ.get("GITHUB_WORKFLOW_REF", "").split("@")[0].rsplit("/", 1)[-1] or "uutiskooste.yml"
+    alku = lue_aika(github_api(f"runs/{ajo}")["run_started_at"])
+    kulunut = (datetime.now(timezone.utc) - alku).total_seconds() / 60
+    if kulunut < KETJUN_ODOTUS:
+        print("::warning::Ajastin puuttuu, joten seuraavaa päivitystä ei käynnistetä. "
+              "Lisää se: Settings > Environments > ajastin > Wait timer 55.")
+        return
+    ajot = github_api(f"workflows/{tiedosto}/runs?per_page=20")["workflow_runs"]
+    if any(a["id"] > ajo and a["status"] != "completed" for a in ajot):
+        print("Uudempi ajo on käynnissä tai odottaa: se jatkaa ketjua.")
+        return
+    github_api(f"workflows/{tiedosto}/dispatches",
+               {"ref": os.environ.get("GITHUB_REF_NAME", "main"), "inputs": {"pakota": "false"}})
+    print(f"Seuraava päivitys käynnistetty, {kulunut:.0f} min tämän ajon alusta.")
+
+
 def main():
     p = argparse.ArgumentParser(description="Uutiskooste – tiivistää uutisotsikot.")
     p.add_argument("--tunnit", type=int, default=24, help="aikaikkuna tunteina (oletus 24)")
@@ -2050,7 +2202,10 @@ def main():
     p.add_argument("--arkisto", help="arkistokansio repossa (esim. arkisto); tallentaa myös tilan")
     p.add_argument("--pakota", action="store_true", help="tiivistä aina, ohita säästösäännöt")
     p.add_argument("--ei-avausta", action="store_true", help="älä avaa selainta")
+    p.add_argument("--seuraava", action="store_true", help="käynnistä seuraava päivitys (vain GitHub Actionsissa)")
     a = p.parse_args()
+    if a.seuraava:
+        return jatka_ketjua()
 
     avain_api = os.environ.get("GEMINI_API_KEY")
     if not avain_api:
@@ -2082,19 +2237,11 @@ def main():
     nyt = datetime.now(HKI)
     tanaan = nyt.date().isoformat()
     kertoja = tila.get("kertoja", 0) if tila.get("paiva") == tanaan else 0
-    edelliset = {avain(u) for u in tila.get("uutiset", [])}
-    uusia = sum(1 for u in uutiset if avain(u) not in edelliset)
     onko_vanha = bool(tila.get("tulos"))
     if not uutiset and not onko_vanha:
         sys.exit("Yhtään uutista ei saatu haettua.")
-    if a.pakota or not onko_vanha:
-        tiivista, syy = True, "pakotettu" if a.pakota else "ei aiempaa tiivistystä"
-    elif kertoja >= PAIVARAJA:
-        tiivista, syy = False, f"päiväraja {PAIVARAJA} täynnä"
-    elif uusia < UUSIA_VAHINTAAN:
-        tiivista, syy = False, f"vain {uusia} uutta otsikkoa (raja {UUSIA_VAHINTAAN})"
-    else:
-        tiivista, syy = True, f"{uusia} uutta otsikkoa"
+    tiivista, syy = paata_tiivistys(tila, uutiset, nyt, a.pakota)
+    uusi_kooste = False
     print(f"Tiivistys {'tehdään' if tiivista else 'ohitetaan'}: {syy} · tänään {kertoja}/{PAIVARAJA}")
 
     if tiivista and uutiset:
@@ -2105,7 +2252,8 @@ def main():
             ilmoitetut = tila.get("ilmoitetut", [])
             tila = {"paiva": tanaan, "kertoja": kertoja + 1, "tulos": tulos,
                     "uutiset": uutiset, "aika": f"{nyt:%H.%M}", "ilmoitetut": ilmoitetut,
-                    "malli": GEMINI_INFO.get("malli", "")}
+                    "leima": nyt.isoformat(timespec="seconds"), "malli": GEMINI_INFO.get("malli", "")}
+            uusi_kooste = True
             syy = f"tiivistetty ({syy})"
             aihe = os.environ.get("NTFY_TOPIC", "").strip()
             if aihe and onko_vanha:   # ei ilmoituksia ensimmäisellä ajolla
@@ -2123,7 +2271,11 @@ def main():
     else:
         syy = f"tiivistys ohitettu ({syy})"
     tulos, uutiset_sivulle = tila["tulos"], tila["uutiset"]
-    otsikkomuutokset = seuraa_otsikoita(tilapolku.parent / "otsikot.json", uutiset)
+    if not uusi_kooste:   # tuoreet otsikot näkyvät Muut otsikot -listalla ilman uutta tiivistystäkin
+        vanhat = {avain(u) for u in uutiset_sivulle}
+        uutiset_sivulle = uutiset_sivulle + [u for u in uutiset if avain(u) not in vanhat]
+    # Arkistokansioon kirjoitetaan vain, kun kooste on uusi: repo kasvaa hitaammin
+    otsikkomuutokset = seuraa_otsikoita(tilapolku.parent / "otsikot.json", uutiset, tallenna=uusi_kooste)
     yht = {}
     for n, tapa, m in SYOTETILA:      # sama media voi olla kahdessa syötteessä
         t0, m0 = yht.get(n, (tapa, 0))
@@ -2132,7 +2284,7 @@ def main():
         "syotteet": [(n, t if m else "ei saatu", m) for n, (t, m) in yht.items()],
         "kertoja": tila.get("kertoja", 0) if tila.get("paiva") == tanaan else 0,
         "raja": PAIVARAJA, "aika": tila.get("aika"), "malli": tila.get("malli"),
-        "virhe": tila.get("virhe"), "syy": syy,
+        "virhe": tila.get("virhe"), "syy": syy, "kaynnistys": os.environ.get("KAYNNISTYS", ""),
         "muut": {"Maakuntia": len(maakunnat), "Liikennetiedotteita": len(liikenne),
                  "Urheilu-uutisia": len(urheilu), "Sähkön hinnat": "ok" if sahko else "ei saatu",
                  "Säävaroituksia": len(varoitukset), "Kp-ennuste": "ok" if kp else "ei saatu"},
@@ -2140,17 +2292,22 @@ def main():
 
     polku = Path(a.ulos).resolve()
     polku.parent.mkdir(parents=True, exist_ok=True)
-    polku.write_text(tee_html(tulos, uutiset_sivulle, maakunnat, sahko, tiivistetty=tila.get("aika"),
+    kooste_aika = tiivistetty_aika(tila) or nyt
+    polku.write_text(tee_html(tulos, uutiset_sivulle, maakunnat, sahko, tiivistetty=kooste_aika,
                               historia=historia, liikenne=liikenne, urheilu=urheilu,
                               tilatiedot=tilatiedot, varoitukset=varoitukset, kp=kp,
                               otsikkomuutokset=otsikkomuutokset), encoding="utf-8")
     kirjoita_sovellustiedostot(polku.parent)
-    kirjoita_kooste_json(polku.parent / "kooste.json", tulos, uutiset_sivulle, tila.get("aika"))
+    kirjoita_kooste_json(polku.parent / "kooste.json", tulos, uutiset_sivulle, kooste_aika)
+    (polku.parent / "versio.json").write_text(
+        json.dumps({"kooste": kooste_aika.isoformat(timespec="seconds")}), encoding="utf-8")
     if a.arkisto:
         arkisto = Path(a.arkisto).resolve()
-        paivita_arkisto(arkisto, tulos, uutiset_sivulle, maakunnat, historia)
-        kirjoita_haku(arkisto, historia)
+        if uusi_kooste or not (arkisto / "index.html").exists():
+            paivita_arkisto(arkisto, tulos, uutiset_sivulle, maakunnat, historia)
+        (arkisto / "haku.json").unlink(missing_ok=True)   # tehdään historiasta suoraan sivustolle
         shutil.copytree(arkisto, polku.parent / "arkisto", dirs_exist_ok=True)
+        kirjoita_haku(polku.parent / "arkisto", historia)
     print(f"Valmis: {polku}")
     if not a.ei_avausta:
         avaa(polku)
