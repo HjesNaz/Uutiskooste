@@ -1,0 +1,754 @@
+<!DOCTYPE html><html lang="fi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b6e4f"><script>try{const t=localStorage.getItem('uk_teema');if(t&&t!=='auto')document.documentElement.dataset.theme=t;const z=localStorage.getItem('uk_zoom');if(z)document.documentElement.style.setProperty('--z',z)}catch(e){}</script>
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="icon" href="../icon-192.png"><link rel="apple-touch-icon" href="../icon-192.png">
+<title>Uutiskooste 26.12.2026</title><style>
+:root{--bg:#f6f5f2;--card:#fff;--ink:#1c1c1e;--muted:#6b6b70;--line:#e4e2dd;
+--accent:#0b6e4f;--warn:#b54708;--warnbg:#fff4e5;--bar:#ecebe7;--new:#1d4ed8;--newbg:#e6edff;
+--cheap:#2f9e6b;--mid:#c9a227;--onacc:#fff;--l-u:#1d4ed8;--l-p:#7a3fb8;--l-t:#7d5700;--l-s:#446b00;--l-k:#a3307a;--l-tt:#0b6b85;--l-v:#b3245a}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#141416;--card:#1e1e21;--ink:#ececee;
+--muted:#9a9aa1;--line:#2c2c30;--accent:#4cc39a;--warn:#f5a35c;--warnbg:#3a2a1a;--bar:#2a2a2e;
+--new:#8fb0ff;--newbg:#1c2640;--cheap:#4cc39a;--mid:#e0bd4a;--onacc:#06251a;--l-u:#8fb0ff;--l-p:#c8a4f4;--l-t:#e0bd4a;--l-s:#a9d466;--l-k:#f39bd0;--l-tt:#63cbe0;--l-v:#ff9ab8}}
+:root[data-theme=dark]{--bg:#141416;--card:#1e1e21;--ink:#ececee;
+--muted:#9a9aa1;--line:#2c2c30;--accent:#4cc39a;--warn:#f5a35c;--warnbg:#3a2a1a;--bar:#2a2a2e;
+--new:#8fb0ff;--newbg:#1c2640;--cheap:#4cc39a;--mid:#e0bd4a;--onacc:#06251a;--l-u:#8fb0ff;--l-p:#c8a4f4;--l-t:#e0bd4a;--l-s:#a9d466;--l-k:#f39bd0;--l-tt:#63cbe0;--l-v:#ff9ab8}
+[hidden]{display:none!important}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);
+font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+a{color:inherit}
+body{overflow-x:hidden}main{zoom:var(--z,1);max-width:720px;margin:0 auto;padding:max(24px,env(safe-area-inset-top)) 16px 64px}
+h1{font-size:28px;margin:0 0 4px}.paiva{color:var(--muted);margin:0 0 10px}
+.tyokalut{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:18px}
+.tyokalut.jarjestetty{margin-bottom:10px}
+.lisaa-paneeli{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px;background:var(--card);
+border:1px solid var(--line);border-radius:12px;padding:10px;margin:0 0 16px}
+.lisaa-paneeli .nappi{text-align:left}
+#lisaa-napit.aktiivinen::after{content:"•";color:var(--accent);margin-left:4px;font-weight:700}
+.laatikko{background:var(--card);border:1px solid var(--line);border-radius:12px;
+padding:16px 18px;margin-bottom:16px}
+.laatikko h3{font-size:15px;margin:0 0 12px;display:flex;justify-content:space-between;
+align-items:center;gap:8px}
+.mittari{display:grid;grid-template-columns:auto 1fr auto;gap:8px 10px;align-items:center;font-size:14px}
+.palkki{height:10px;background:var(--bar);border-radius:5px;overflow:hidden}
+.palkki i{display:block;height:100%;background:var(--warn);border-radius:5px}
+.luku{color:var(--muted);font-variant-numeric:tabular-nums;text-align:right}
+.selite{font-size:12px;color:var(--muted);margin:10px 0 0}
+.nappi{border:1px solid var(--line);background:var(--card);color:var(--ink);text-decoration:none;
+border-radius:8px;padding:7px 12px;font-size:14px;cursor:pointer;display:inline-block}
+.nappi.on{background:var(--accent);border-color:var(--accent);color:var(--onacc)}
+.linkkinappi{background:none;border:0;color:var(--muted);font-size:12px;cursor:pointer;
+padding:0;text-decoration:underline}
+.pieni{font-size:12px;padding:4px 9px}
+select{padding:6px 8px;border:1px solid var(--line);border-radius:8px;background:var(--bg);
+color:var(--ink);font-size:14px;max-width:60%}
+/* sää */
+.saa-nyt{display:flex;align-items:center;gap:14px;margin-bottom:12px}
+.saa-ikoni{font-size:44px;line-height:1}
+.saa-lampo{font-size:34px;font-weight:600;line-height:1}
+.saa-teksti{font-size:14px;color:var(--muted)}
+.saa-lomake{display:flex;gap:6px;flex-wrap:wrap}
+.saa-lomake input{flex:1;min-width:140px;padding:8px 10px;border:1px solid var(--line);
+border-radius:8px;background:var(--bg);color:var(--ink);font-size:15px}
+.saa-osio{border-top:1px solid var(--line);padding-top:12px;margin-top:14px}
+.saa-osio>h4{margin:0 0 10px!important}
+.paikat{margin-bottom:6px}.chip.on{background:var(--accent);border-color:var(--accent);color:var(--onacc)}
+.saa-as{background:var(--bg);border-radius:10px;padding:10px 12px;margin:10px 0}
+.arvot{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px}
+.arvot>div{background:var(--bg);border-radius:8px;padding:8px 10px;display:flex;flex-direction:column}
+.arvot span{font-size:12px;color:var(--muted)}.arvot b{font-size:17px;font-weight:600}
+.arvot small{font-size:12px;color:var(--muted)}
+.nuoli{display:inline-block;font-weight:700;line-height:1}
+.iso-teksti{font-size:16px;font-weight:600;margin:0 0 10px}
+.ok{color:var(--accent);margin:0 0 6px;font-size:15px}
+.varoitus{border-left:5px solid var(--vari);background:var(--bg);border-radius:8px;padding:8px 12px;margin-bottom:8px;
+display:flex;flex-direction:column;gap:3px;font-size:14px}
+.varoitus small{color:var(--muted);font-size:12px}
+.merkki{font-size:12px;font-weight:700}
+.minuutit{display:flex;gap:4px;align-items:flex-end;height:70px}
+.minuutit div{flex:1;display:flex;flex-direction:column;justify-content:flex-end;height:100%;text-align:center}
+.minuutit i{display:block;background:#3b82f6;border-radius:3px 3px 0 0;min-height:2px}
+.minuutit small{font-size:10px;color:var(--muted)}
+.tunnit{display:flex;overflow-x:auto;gap:2px;padding-bottom:6px;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch}
+.tunnit>div{flex:none;width:54px;display:flex;flex-direction:column;align-items:center;gap:1px;padding:6px 2px;
+border-radius:8px;background:var(--bg);scroll-snap-align:start;font-size:13px}
+.tunnit>div.uusi-pv{border-left:2px solid var(--accent)}
+.tunnit small{font-size:11px;color:var(--muted);white-space:nowrap}.tunnit .ti{font-size:20px}
+.tunnit .sade-pros{color:#3b82f6}
+.kayra{width:100%;height:auto;display:block}
+.k-viiva{fill:none;stroke:var(--warn);stroke-width:2.5;stroke-linejoin:round}
+.k-sade{fill:#3b82f6;opacity:.55}.k-nolla{stroke:var(--muted);stroke-dasharray:4 4}
+.k-yo{stroke:var(--line);stroke-width:1}
+.k-akseli{font-size:17px;fill:var(--muted);text-anchor:middle}.k-arvo{font-size:17px;font-weight:600;fill:var(--ink);text-anchor:middle}
+.paivat{display:flex;flex-direction:column;gap:2px}
+.pv-rivi{display:grid;grid-template-columns:72px 26px 32px 1fr 32px 74px 64px;align-items:center;gap:6px;font-size:14px;
+padding:4px 0;border-bottom:1px solid var(--line)}
+.pv-rivi .pv{font-size:13px}.pv-rivi .ti{font-size:18px}.pv-rivi .min{color:var(--muted);text-align:right}
+.vali{position:relative;height:6px;background:var(--bar);border-radius:3px}
+.vali i{position:absolute;top:0;bottom:0;border-radius:3px;background:linear-gradient(90deg,#3b82f6,var(--warn))}
+.pv-sade{font-size:12px;color:#3b82f6;text-align:right}.pv-sade small{color:var(--muted)}
+.pv-tuuli{font-size:12px;text-align:right}.pv-tuuli small{color:var(--muted)}
+@media(max-width:480px){.pv-rivi{grid-template-columns:66px 22px 30px 1fr 30px 60px;font-size:13px}.pv-tuuli{display:none}}
+.aqi{width:48px;height:48px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;
+font-weight:700;font-size:18px;flex:none}
+.siite{display:grid;grid-template-columns:auto auto 1fr;gap:6px 12px;align-items:baseline;font-size:14px}
+.siite small{color:var(--muted);font-size:12px}
+.kp{display:flex;gap:3px;align-items:flex-end;height:90px;overflow-x:auto}
+.kp>div{flex:1;min-width:26px;display:flex;flex-direction:column;justify-content:flex-end;height:100%;text-align:center}
+.kp>div.paiva{opacity:.45}.kp i{display:block;border-radius:3px 3px 0 0;min-height:2px}
+.kp small{font-size:10px;color:var(--muted)}
+.tutka{height:320px;border-radius:10px;overflow:hidden;background:var(--bar);zoom:calc(1/var(--z,1))}
+.tutka-ohj{display:flex;gap:8px;align-items:center;margin-top:8px;font-size:14px}
+.tutka-ohj input{flex:1}
+/* sähkö */
+.sahko-nyt{font-size:26px;font-weight:600;line-height:1.1}
+.sahko-nyt small{font-size:13px;font-weight:400;color:var(--muted)}
+.kaavio{display:flex;align-items:flex-end;gap:2px;height:80px;margin:12px 0 4px}
+.kaavio i{flex:1;background:var(--cheap);border-radius:2px 2px 0 0;min-height:2px;position:relative}
+.kaavio i.k{background:var(--mid)}.kaavio i.x{background:var(--warn)}
+.kaavio i.nyt{outline:2px solid var(--ink);outline-offset:1px}
+.akseli{display:flex;justify-content:space-between;font-size:11px;color:var(--muted)}
+.sahko-tiedot{font-size:13px;color:var(--muted);margin-top:8px}
+/* paikalliset */
+.paik li{margin-bottom:6px;font-size:15px}.paik ul{margin:0;padding-left:18px}
+.paik time{color:var(--muted);font-size:12px;margin-right:6px}
+.paik a{text-decoration:none}.paik a:hover{text-decoration:underline}
+/* suodattimet */
+.suodattimet{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:16px}
+.suodattimet button{border:1px solid var(--line);background:var(--card);color:var(--ink);
+border-radius:999px;padding:6px 12px;font-size:14px;cursor:pointer}
+.suodattimet button.on{background:var(--accent);border-color:var(--accent);color:var(--onacc)}
+.suodattimet button.piilota.on{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+/* kortit */
+article{touch-action:pan-y;background:var(--card);border:1px solid var(--line);border-radius:12px;
+margin-bottom:12px;overflow:hidden;transition:opacity .2s}
+article.luettu{opacity:.55}
+article .sisus{padding:14px 16px}
+article .ylaosa{display:flex;gap:12px;align-items:flex-start}
+article .ylaosa>div{flex:1;min-width:0}
+article .peukku{width:84px;height:84px;object-fit:cover;border-radius:8px;flex:none;background:var(--bar)}
+article h2{font-size:17px;margin:0 0 6px;line-height:1.3}
+article h2 a{text-decoration:none}article h2 a:hover{text-decoration:underline}
+article p{margin:0 0 10px}
+.meta{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center;font-size:13px;color:var(--muted);margin-bottom:8px}
+.tag{border:1px solid var(--line);border-radius:6px;padding:1px 7px}
+.uusi{background:var(--newbg);color:var(--new);border-color:transparent;font-weight:600}
+.vs{background:var(--warnbg);border-radius:8px;padding:8px 10px;margin-bottom:10px;font-size:14px}
+.vs .lbl{display:block;font-size:11px;font-weight:600;letter-spacing:.04em;
+text-transform:uppercase;color:var(--warn);margin-bottom:2px}
+.vs .alkup{color:var(--ink);font-style:italic}
+.oikea{display:block;font-size:11px;font-weight:600;letter-spacing:.04em;
+text-transform:uppercase;color:var(--accent);margin-bottom:2px}
+.linkit{display:flex;flex-wrap:wrap;gap:6px}
+.linkit a{font-size:13px;text-decoration:none;border:1px solid var(--line);border-radius:999px;
+padding:4px 10px;background:var(--bg)}
+.linkit a:hover{border-color:var(--accent)}
+article.paa{border:2px solid var(--accent)}
+article.paa .iso{display:block;width:100%;aspect-ratio:2/1;object-fit:cover;background:var(--bar)}
+article.paa h2{font-size:22px}
+.paa-lbl{display:inline-block;background:var(--accent);color:var(--onacc);font-size:11px;font-weight:700;
+letter-spacing:.05em;text-transform:uppercase;border-radius:6px;padding:2px 8px}
+.tyhja{color:var(--muted);text-align:center;padding:24px 0;display:none}
+.arkisto-lista a{display:block;padding:10px 0;border-bottom:1px solid var(--line);text-decoration:none}
+#haku{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:10px;
+background:var(--card);color:var(--ink);font-size:15px;margin-bottom:16px}
+.laatikko h4{font-size:13px;margin:16px 0 8px;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+.as-rivi{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;font-size:14px}
+.seg{display:flex;gap:4px;align-items:center}#as-koko{min-width:48px;text-align:center;font-size:13px}
+.chipit{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;
+padding:5px 11px;font-size:13px;cursor:pointer}
+.chip.fav{background:var(--newbg);color:var(--new);border-color:transparent;font-weight:600}
+.chip.pois{opacity:.55;text-decoration:line-through}
+.chip.on{border-color:var(--accent)}
+/* --- tiiviimpi yläosa ja kortit --- */
+h1{font-size:24px;margin:0}.paiva{font-size:14px;margin:0 0 10px}
+.tyokalut{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 -16px 10px;padding:0 16px}
+.tyokalut::-webkit-scrollbar,.suodattimet::-webkit-scrollbar{display:none}
+.lyh{display:none}.tyokalut .lyh{display:inline}.tyokalut #nayta-mittari .nimi{display:none}
+.tyokalut .nappi{flex:none;white-space:nowrap;padding:7px 8px;font-size:13.5px}
+.tyokalut #paivita .nimi,.tyokalut #avaa-haku .nimi,.tyokalut #lisaa-napit .nimi{display:none}
+.tyokalut #lisaa-napit{position:sticky;right:0;font-weight:700}
+.katsaus{padding:12px 14px;margin-bottom:12px;font-size:15px}
+.katsaus.lyhyt>span{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}
+.katsaus.lyhyt>span[hidden]{display:none!important}.katsaus .linkkinappi{display:block;margin-top:4px;font-size:13px}
+.suodattimet{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;position:sticky;top:0;z-index:10;background:var(--bg);
+margin:0 -16px 8px;padding:8px 16px}
+.suodattimet button{flex:none;white-space:nowrap}.suodattimet button.piilota.on{order:-1}
+article{border-left:4px solid var(--lv,var(--muted))}article.paa{border-width:1px 1px 1px 4px;border-color:var(--line) var(--line) var(--line) var(--lv)}
+article[data-l="Kotimaa"]{--lv:var(--accent)}article[data-l="Ulkomaat"]{--lv:var(--l-u)}article[data-l="Politiikka"]{--lv:var(--l-p)}
+article[data-l="Talous"]{--lv:var(--l-t)}article[data-l="Urheilu"]{--lv:var(--l-s)}article[data-l="Kulttuuri"]{--lv:var(--l-k)}
+article[data-l="Tiede ja teknologia"]{--lv:var(--l-tt)}article[data-l="Viihde"]{--lv:var(--l-v)}
+.luokka{color:var(--lv,var(--muted));font-weight:700}
+article .ylaosa{display:flow-root}article .peukku{float:right;margin:2px 0 6px 12px}
+article p{margin:0 0 8px;font-size:15px}
+.vs{padding:6px 9px;margin-bottom:8px;font-size:13px;line-height:1.4}.vs b{color:var(--warn);font-weight:600}
+.kl{font-size:13px;margin-top:8px}.kl summary{color:var(--muted)}.kl ul{margin:6px 0 0;padding-left:16px}
+.kl li{margin-bottom:5px}.kl a{text-decoration:none}.kl small{color:var(--muted)}
+#mittari,#tila,#tarinat,#tapahtuu,#paik,#sahko{scroll-margin-top:60px}
+@media(min-width:700px){.tyokalut,.suodattimet{flex-wrap:wrap}}
+body.tiivis article .kl{display:none}body.tiivis article.auki .kl{display:block}
+body.tiivis article .kuva,body.tiivis article .iso,body.tiivis article .peukku,
+body.tiivis article p.teksti,body.tiivis article .tausta,body.tiivis article .linkit,
+body.tiivis article .aiemmin,body.tiivis article .vs{display:none!important}
+body.tiivis article.auki p.teksti:not([hidden]),body.tiivis article.auki .linkit,body.tiivis article.auki .aiemmin{display:block!important}
+body.tiivis article.auki .linkit{display:flex!important}
+body.tiivis.taustat article.auki .tausta{display:block!important}
+body.tiivis article.auki .vs{display:block!important}
+body.tiivis article{margin-bottom:6px;cursor:pointer}body.tiivis article .sisus{padding:9px 12px}
+body.tiivis article h2,body.tiivis article.paa h2{font-size:15px;margin:0}
+body.tiivis article .meta{margin-bottom:3px;font-size:12px}
+body.tiivis article .ylaosa>div{position:relative;padding-right:18px}
+body.tiivis article .ylaosa>div::after,body.tiivis article.paa .sisus h2::after{content:"▾";position:absolute;right:0;top:0;color:var(--muted)}
+body.tiivis article.paa .sisus h2{position:relative;padding-right:18px}
+body.tiivis article.auki .ylaosa>div::after,body.tiivis article.paa.auki .sisus h2::after{content:"▴"}
+body.tiivis article.paa{border-width:1px 1px 1px 4px}
+body.tiivis article.auki h2,body.tiivis article.paa.auki h2{margin-bottom:6px}
+.uusi-kooste{position:sticky;top:56px;z-index:20;margin-bottom:10px;text-align:center}
+.uusi-kooste .nappi{box-shadow:0 4px 14px rgba(0,0,0,.18)}
+.muutokset{list-style:none;padding:0;margin:0}.muutokset li{padding:8px 0;border-bottom:1px solid var(--line);font-size:14px}
+.muutokset .ennen{color:var(--muted);text-decoration:line-through;text-decoration-color:var(--warn)}
+.muutokset .jalkeen a{text-decoration:none}
+.selitykset{font-size:13px;color:var(--muted);margin-top:6px}.selitykset ul{margin:6px 0 0;padding-left:18px}
+.pahin{background:var(--warnbg);border-radius:8px;padding:10px 12px;margin-top:14px;font-size:14px}
+.pahin .lbl{display:block;font-size:11px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;
+color:var(--warn);margin-bottom:4px}
+.pahin a{font-style:italic;text-decoration:none}.pahin p{margin:6px 0 0;color:var(--muted)}
+.spark{display:flex;align-items:flex-end;gap:3px;height:22px}
+.spark i{flex:1;background:var(--warn);border-radius:2px 2px 0 0;opacity:.8}
+.spark i.tyhja-pv{background:var(--bar);height:2px}
+.aiemmin{margin-top:12px;border-top:1px solid var(--line);padding-top:10px;font-size:14px}
+.aiemmin>span{font-size:11px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+.aiemmin ul{margin:6px 0 0;padding-left:18px}.aiemmin li{margin-bottom:4px}
+.aiemmin time{color:var(--muted);font-size:12px;margin-right:6px}
+.aiemmin a{text-decoration:none}.aiemmin a:hover{text-decoration:underline}
+.muut summary{font-weight:600;font-size:15px}.muut ul{list-style:none;margin:0;padding:0}
+.muut li{display:flex;gap:10px;padding:8px 0;border-top:1px solid var(--line);font-size:14px;line-height:1.35}
+.muut time{color:var(--muted);font-size:12px;flex:none;width:36px;padding-top:2px}
+.muut a{text-decoration:none}.muut a:hover{text-decoration:underline}
+.muut small{display:block;color:var(--muted);font-size:12px;margin-top:2px}
+.liikenne li{font-size:14px}.liikenne span{color:var(--muted);font-size:13px}
+.tausta{display:none;font-size:14px;color:var(--muted);margin:-4px 0 10px}
+body.taustat .tausta{display:block}
+.tarina{margin-bottom:14px}.tarina ol{list-style:none;margin:6px 0 0;padding:0 0 0 12px;border-left:2px solid var(--line)}
+.tarina li{font-size:14px;margin-bottom:5px}.tarina li.nyt{font-weight:600}
+.tarina time{color:var(--muted);font-size:12px;margin-right:6px;font-weight:400}
+.tarina a{text-decoration:none}.tarina a:hover{text-decoration:underline}
+.tilarivit{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;font-size:14px;margin-bottom:10px}
+.tilarivit span{color:var(--muted)}.tilarivit b{font-weight:600}
+.tilasyotteet{grid-template-columns:auto 1fr auto}.tilasyotteet span:nth-child(3n+2){color:var(--muted);font-size:13px}
+.huono{color:var(--warn)!important;font-size:14px}
+.tausta b{color:var(--ink);font-weight:600}.tausta .ai{font-size:11px}
+.oikeasti{margin-top:8px;padding-top:8px;border-top:1px dashed var(--warn);font-size:14px}
+.lbl2{display:block;font-size:11px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;
+color:var(--accent);margin-bottom:2px}
+footer{font-size:12px;color:var(--muted);text-align:center;margin-top:24px}
+</style></head>
+<body data-sw="" data-paivitetty="" data-kooste=""><main>
+<h1>Uutiskooste</h1><p class="paiva">Arkistoitu kooste 26.12.2026</p><div class="tyokalut"><a class="nappi" href="../">← Tuorein kooste</a><a class="nappi" href="../arkisto/">Arkisto</a></div>
+
+<div class="laatikko katsaus lyhyt"><span class="tiiv">Päivän pääuutisena seurataan Suomen lähialueiden turvallisuustilannetta Pyhäjärvelle pudotetun venäläisen risteilyohjuksen raivaustöiden ja tutkinnan edetessä. Lisäksi Rajavartiolaitos tutkii venäläisen sotilaskoneen epäiltyä ilmatilaloukkausta Porvoon edustalla joulupäivän iltana. Kulttuurikentällä uutisoidaan rakastetun laulajan Anneli Saariston poismenosta 77-vuotiaana. Ulkomailla seurataan Ukrainan sodan ja aselevon kehittymistä sekä Perun tuhoisaa mutavyöryä.</span><span class="selko" hidden>Suomessa tutkitaan maahan pudonnutta venäläistä ohjusta ja Porvoon edustalla tapahtunutta ilmatilaloukkausta. Laulaja Anneli Saaristo on kuollut 77-vuotiaana. Maailmalla seurataan Ukrainan sotaa ja Perun suurta mutavyöryä.</span></div>
+<div class="suodattimet"><button class="on" data-l="Kaikki">Kaikki</button><button data-l="Kotimaa">Kotimaa</button><button data-l="Ulkomaat">Ulkomaat</button><button data-l="Politiikka">Politiikka</button><button data-l="Talous">Talous</button><button data-l="Urheilu">Urheilu</button><button data-l="Kulttuuri">Kulttuuri</button><button data-l="Tiede ja teknologia">Tiede ja teknologia</button><button data-l="Viihde">Viihde</button><button data-l="Muut">Muut</button>
+<button class="piilota">Piilota luetut</button></div>
+<article class="paa" data-l="Politiikka" data-i="0" data-m="Helsingin Sanomat|Ilta-Sanomat|Iltalehti|Kaleva|Aamulehti|MTV Uutiset|Yle|Kauppalehti|Turun Sanomat|Maaseudun Tulevaisuus" data-k="https://www.hs.fi/politiikka/art-2000012502553.html https://www.is.fi/kotimaa/art-2000012502942.html https://www.iltalehti.fi/politiikka/a/dea531ee-1458-4ee7-b6e7-bd07ed45c0b5?utm_source=rss https://news.google.com/rss/articles/CBMiiAFBVV95cUxQbzA1Z2pYLTQ2bnBSMU85RGxFUW10MjhCYlNCVmRqOGtlZGJlQTJoeWVaLTVxamdyalh4SFkzNHhjSlJPeXY5ZHJyOXB5MnI4THNEWTBBaTZkTjh5TklDMlMwenFqcXZkRVFJMkdNOXp6dU9rRW5WOS1STEZOWlUzSFhYRXEyc1Zo?oc=5 https://www.is.fi/kotimaa/art-2000012502943.html https://www.is.fi/kotimaa/art-2000012502747.html https://www.aamulehti.fi/kotimaa/art-2000012502439.html https://news.google.com/rss/articles/CBMiiAFBVV95cUxOTWYtYkp5YmpnTGlHSlcxSURKTFdzZnBlZ0RVYnI2TVJKeGdWUGJ0T25ZVldUbGhnRU81RFBjQ05rd2QyNUhrRzNobjJUVnVYSUV1aGI3SXhhWlJSSDdwcW14UEJCVWhtZzZsSjBBbGdodHQ0MU1CRS1oZ3lWQzFBZE16dnhCUXU5?oc=5 https://www.hs.fi/maailma/art-2000012502644.html https://news.google.com/rss/articles/CBMiiAFBVV95cUxQUjNoVnZkd3pWcXNpakt3dGV6SVg0OUFOOEtEVV9Zb3NzMU1FLUp5OEdJSF9TdE9aQ0VCM1RYVTE5S3lweXNFUXRvUmU5ZWV3VzZHa0hoVGpDeDRSSmVVYkhwY1JreHNoaW5mMncxbFp2MW9MNFBjektQdG9OMWotalRpTmppY2dK?oc=5 https://www.mtvuutiset.fi/artikkeli/venalaisohjuksen-ymparilla-on-yha-avoimia-kysymyksia-tutkija-arvioi/9439534 https://yle.fi/a/74-20264002?origin=rss https://yle.fi/a/74-20264011?origin=rss https://www.mtvuutiset.fi/artikkeli/ruotsalaisasiantuntijalta-arvio-ohjuksesta-joku-on-saattanut-tehda-virheen/9439520 https://www.kauppalehti.fi/uutiset/a/662ce1e7-db4a-42bd-a63d-e2a14d850967?utm_source=rss https://www.mtvuutiset.fi/artikkeli/paatoimittajan-kommentti-venalaisten-risteilyohjus-synnyttaa-inhottavia-kysymyksia/9439524 https://www.iltalehti.fi/kotimaa/a/3adf94cb-b937-4e03-9d57-05a18ddc2472?utm_source=rss https://yle.fi/a/74-20264010?origin=rss https://yle.fi/a/74-20264016?origin=rss https://www.mtvuutiset.fi/artikkeli/suomi-saanut-venajalta-ensimmaiset-vastaukset-ohjuksesta/9439512 https://yle.fi/a/74-20264012?origin=rss https://www.mtvuutiset.fi/artikkeli/tama-ohjuksen-reitista-tiedetaan-suuntasi-aivan-suoralla-linjalla-kohti-asevarikkoa/9439510 https://www.ts.fi/a/7174384 https://www.maaseuduntulevaisuus.fi/uutiset/a32c154c-95fb-4c5a-88b8-1559d5bfb1d7 https://news.google.com/rss/articles/CBMie0FVX3lxTE80Rkg1MW5lSFpYSmZFeW1hQ05mOUlDMmgyY2FzdWpjZUlCWEx2b0w0TzU2WGpKX2tNaW9WZkRMUGhHVlZmeWtpQ3ZtblpuakZabExsWHFfS0V6UW96WmwwZ1VnX2ZjaXBZbVM4ZFRNa0NxOHVZRjAwc3YxMA?oc=5 https://www.mtvuutiset.fi/artikkeli/vaaratiedote-venalaisohjus-rajaytetaan-pian/9439506 https://www.kauppalehti.fi/uutiset/a/928ee40d-d228-4073-9673-923fb9aa6542?utm_source=rss https://www.maaseuduntulevaisuus.fi/uutiset/4979dc13-ab50-4053-b563-c526f112169f https://www.kauppalehti.fi/uutiset/a/ea9bdfc8-7c7a-4627-b3c8-ea0a7f2f996c?utm_source=rss https://www.ts.fi/a/7174367 https://www.mtvuutiset.fi/artikkeli/joel-linnainmaki-suomi-on-uuden-edessa/9439496 https://www.ts.fi/a/7174335 https://www.mtvuutiset.fi/artikkeli/valtonen-ulkoministerio-puhutteli-venajan-suurlahettilaan/9439486 https://www.maaseuduntulevaisuus.fi/uutiset/6f11815a-9bf3-4193-96d9-7a551b9b9372 https://www.mtvuutiset.fi/artikkeli/erikoislahetys-kello-14-55-uutta-tietoa-suomeen-tunkeutuneesta-venalaisohjuksesta/9439480 https://www.ts.fi/a/7174271 https://www.mtvuutiset.fi/artikkeli/naton-rutte-suomen-ohjusselkkauksesta-jalleen-yksi-vaarallinen-tapaus/9439478 https://www.kauppalehti.fi/uutiset/a/dc07be79-71de-4b2a-885a-70bb38dd88da?utm_source=rss https://www.maaseuduntulevaisuus.fi/uutiset/52737629-19f1-4dcf-ad69-a51158a98796 https://www.maaseuduntulevaisuus.fi/uutiset/ca842530-e066-4658-ab86-2a96e57b276e https://www.ts.fi/a/7174262"><img class="iso" src="https://images.sanoma-sndp.fi/5c968e771535a6b48f2add382fdc0e39/normal/1440.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"><div class="sisus"><div class="meta"><span class=paa-lbl>Pääuutinen</span><span class="luokka">Politiikka</span><span class="aika" data-t="2026-12-25T23:34:00+02:00">eilen klo 23.34</span><span>10 mediaa</span></div><h2><a href="https://www.hs.fi/politiikka/art-2000012502553.html" target="_blank" rel="noopener">Suomessa ammuttiin alas venäläinen risteilyohjus – tekninen tutkinta ja raivaus jatkuvat</a></h2><p class="teksti tiiv">Suomen ilmatilaan keskiviikkona tulut venäläinen H-101-risteilyohjus ammuttiin alas Pyhäjärvellä ja sen jäänteet on raivattu räjäyttämällä. Poliisi tutkii tapausta törkeänä yleisvaaran tuottamuksena. Suomen viranomaiset ja ulkoministeriö ovat olleet yhteydessä Venäjään ja puhutelleet Venäjän suurlähettilään.</p><p class="teksti selko" hidden>Suomen alueelle lensi keskiviikkona venäläinen ohjus. Suomen armeija ampui ohjuksen alas Pyhäjärvellä. Poliisi ja rajavartijat tutkivat asiaa.</p><p class="tausta"><b>Miksi tämä on uutinen?</b> Kyseessä on poikkeuksellinen turvallisuusvaara Suomen ilmatilassa sotaa käyvän Venäjän rajanaapurissa. <span class="ai">(tekoälyn taustatieto)</span></p><div class="vs">🎣 <b>Ilta-Sanomat:</b> <span class="alkup">”Moni yksityiskohta on yhä mysteeri Pyhä­järven ohjus­operaatiossa – tämä on tilanne kello 23”</span></div><div class="linkit"><a href="https://www.hs.fi/politiikka/art-2000012502553.html" target="_blank" rel="noopener">Helsingin Sanomat ↗</a><a href="https://www.is.fi/kotimaa/art-2000012502942.html" target="_blank" rel="noopener">Ilta-Sanomat ↗</a><a href="https://www.iltalehti.fi/politiikka/a/dea531ee-1458-4ee7-b6e7-bd07ed45c0b5?utm_source=rss" target="_blank" rel="noopener">Iltalehti ↗</a><a href="https://news.google.com/rss/articles/CBMiiAFBVV95cUxQbzA1Z2pYLTQ2bnBSMU85RGxFUW10MjhCYlNCVmRqOGtlZGJlQTJoeWVaLTVxamdyalh4SFkzNHhjSlJPeXY5ZHJyOXB5MnI4THNEWTBBaTZkTjh5TklDMlMwenFqcXZkRVFJMkdNOXp6dU9rRW5WOS1STEZOWlUzSFhYRXEyc1Zo?oc=5" target="_blank" rel="noopener">Kaleva ↗</a></div><details class="kl"><summary>Kaikki 41 juttua</summary><ul><li><a href="https://www.hs.fi/politiikka/art-2000012502553.html" target="_blank" rel="noopener">HS-analyysi | Venäjän testit Natolle ovat kiihtyneet, ja nyt Suomi on vakavassa tilanteessa</a> <small>Helsingin Sanomat</small></li><li><a href="https://www.hs.fi/maailma/art-2000012502644.html" target="_blank" rel="noopener">Reaktiot maailmalla | Moskovassa Suomeen päätyneestä ohjuksesta ei juurikaan puhuta</a> <small>Helsingin Sanomat</small></li><li><a href="https://www.is.fi/kotimaa/art-2000012502942.html" target="_blank" rel="noopener">Moni yksityiskohta on yhä mysteeri Pyhä­järven ohjus­operaatiossa – tämä on tilanne kello 23</a> <small>Ilta-Sanomat</small></li><li><a href="https://www.is.fi/kotimaa/art-2000012502943.html" target="_blank" rel="noopener">Yle: Asian­tuntija kertoo, miten venäläis­ohjus saattoi päätyä Suomeen</a> <small>Ilta-Sanomat</small></li><li><a href="https://www.is.fi/kotimaa/art-2000012502747.html" target="_blank" rel="noopener">Kello 11.18 ohjus ylitti rajan, kello 11.43 annettiin käsky avata tuli – näin tilanne eteni hetki hetkeltä</a> <small>Ilta-Sanomat</small></li><li><a href="https://www.iltalehti.fi/politiikka/a/dea531ee-1458-4ee7-b6e7-bd07ed45c0b5?utm_source=rss" target="_blank" rel="noopener">Suomen ja Venäjän välillä paljastui salaperäinen yhteys – Viranomainen kertoo, mistä on kyse</a> <small>Iltalehti</small></li><li><a href="https://www.iltalehti.fi/kotimaa/a/3adf94cb-b937-4e03-9d57-05a18ddc2472?utm_source=rss" target="_blank" rel="noopener">Uudet tiedot venäläis­ohjuksesta paljastuivat – Nämä 3 isoa kysymystä ovat vielä ilman vastausta</a> <small>Iltalehti</small></li><li><a href="https://news.google.com/rss/articles/CBMiiAFBVV95cUxQbzA1Z2pYLTQ2bnBSMU85RGxFUW10MjhCYlNCVmRqOGtlZGJlQTJoeWVaLTVxamdyalh4SFkzNHhjSlJPeXY5ZHJyOXB5MnI4THNEWTBBaTZkTjh5TklDMlMwenFqcXZkRVFJMkdNOXp6dU9rRW5WOS1STEZOWlUzSFhYRXEyc1Zo?oc=5" target="_blank" rel="noopener">Sotilasasiantuntija venäläisohjuksesta: Tahattomuus olisi melkoinen tilastollinen sattuma</a> <small>Kaleva</small></li><li><a href="https://news.google.com/rss/articles/CBMiiAFBVV95cUxOTWYtYkp5YmpnTGlHSlcxSURKTFdzZnBlZ0RVYnI2TVJKeGdWUGJ0T25ZVldUbGhnRU81RFBjQ05rd2QyNUhrRzNobjJUVnVYSUV1aGI3SXhhWlJSSDdwcW14UEJCVWhtZzZsSjBBbGdodHQ0MU1CRS1oZ3lWQzFBZE16dnhCUXU5?oc=5" target="_blank" rel="noopener">Ilmavoimien pudottama ohjus Pyhäjärvellä räjäytettiin Vääpeli Körmyn aikaan</a> <small>Kaleva</small></li><li><a href="https://news.google.com/rss/articles/CBMiiAFBVV95cUxQUjNoVnZkd3pWcXNpakt3dGV6SVg0OUFOOEtEVV9Zb3NzMU1FLUp5OEdJSF9TdE9aQ0VCM1RYVTE5S3lweXNFUXRvUmU5ZWV3VzZHa0hoVGpDeDRSSmVVYkhwY1JreHNoaW5mMncxbFp2MW9MNFBjektQdG9OMWotalRpTmppY2dK?oc=5" target="_blank" rel="noopener">EU, Nato ja naapurimaat asettuivat Suomen tueksi – Ukrainalaisministeri kiitteli Ilmavoimien toimintaa</a> <small>Kaleva</small></li><li><a href="https://news.google.com/rss/articles/CBMie0FVX3lxTE80Rkg1MW5lSFpYSmZFeW1hQ05mOUlDMmgyY2FzdWpjZUlCWEx2b0w0TzU2WGpKX2tNaW9WZkRMUGhHVlZmeWtpQ3ZtblpuakZabExsWHFfS0V6UW96WmwwZ1VnX2ZjaXBZbVM4ZFRNa0NxOHVZRjAwc3YxMA?oc=5" target="_blank" rel="noopener">Pyhäjärvelle pudonnut ohjus räjäytettiin</a> <small>Kaleva</small></li><li><a href="https://www.aamulehti.fi/kotimaa/art-2000012502439.html" target="_blank" rel="noopener">Puolustusvoimat räjäytti ohjuksen – tekninen tutkinta jatkuu</a> <small>Aamulehti</small></li><li><a href="https://www.mtvuutiset.fi/artikkeli/venalaisohjuksen-ymparilla-on-yha-avoimia-kysymyksia-tutkija-arvioi/9439534" target="_blank" rel="noopener">Venäläisohjuksen ympärillä on yhä avoimia kysymyksiä – tutkija arvioi</a> <small>MTV Uutiset</small></li><li><a href="https://www.mtvuutiset.fi/artikkeli/ruotsalaisasiantuntijalta-arvio-ohjuksesta-joku-on-saattanut-tehda-virheen/9439520" target="_blank" rel="noopener">Ruotsalaisasiantuntijalta arvio ohjuksesta: &quot;Joku on saattanut tehdä virheen&quot;</a> <small>MTV Uutiset</small></li><li><a href="https://www.mtvuutiset.fi/artikkeli/paatoimittajan-kommentti-venalaisten-risteilyohjus-synnyttaa-inhottavia-kysymyksia/9439524" target="_blank" rel="noopener">Päätoimittajan kommentti: Venäläisten risteilyohjus synnyttää inhottavia kysymyksiä</a> <small>MTV Uutiset</small></li><li><a href="https://www.mtvuutiset.fi/artikkeli/suomi-saanut-venajalta-ensimmaiset-vastaukset-ohjuksesta/9439512" target="_blank" rel="noopener">Suomi saanut Venäjältä ensimmäiset vastaukset ohjuksesta</a> <small>MTV Uutiset</small></li><li><a href="https://www.mtvuutiset.fi/artikkeli/tama-ohjuksen-reitista-tiedetaan-suuntasi-aivan-suoralla-linjalla-kohti-asevarikkoa/9439510" target="_blank" rel="noopener">Tämä ohjuksen reitistä tiedetään – suuntasi &quot;aivan suoralla linjalla&quot; kohti asevarikkoa</a> <small>MTV Uutiset</small></li><li><a href="https://www.mtvuutiset.fi/artikkeli/vaaratiedote-venalaisohjus-rajaytetaan-pian/9439506" target="_blank" rel="noopener">Venäläisohjus on raivattu – alue edelleen eristetty</a> <small>MTV Uutiset</small></li><li><a href="https://www.mtvuutiset.fi/artikkeli/joel-linnainmaki-suomi-on-uuden-edessa/9439496" target="_blank" rel="noopener">Joel Linnainmäki: Suomi on uuden edessä</a> <small>MTV Uutiset</small></li><li><a href="https://www.mtvuutiset.fi/artikkeli/valtonen-ulkoministerio-puhutteli-venajan-suurlahettilaan/9439486" target="_blank" rel="noopener">Valtonen: Ulkoministeriö puhutteli Venäjän suurlähettilään</a> <small>MTV Uutiset</small></li><li><a href="https://www.mtvuutiset.fi/artikkeli/erikoislahetys-kello-14-55-uutta-tietoa-suomeen-tunkeutuneesta-venalaisohjuksesta/9439480" target="_blank" rel="noopener">Tässä on alas ammuttu venäläisohjus – Pietarin lennonjohto varoitti Suomea</a> <small>MTV Uutiset</small></li><li><a href="https://www.mtvuutiset.fi/artikkeli/naton-rutte-suomen-ohjusselkkauksesta-jalleen-yksi-vaarallinen-tapaus/9439478" target="_blank" rel="noopener">Naton Rutte Suomen ohjusselkkauksesta: Jälleen yksi vaarallinen tapaus</a> <small>MTV Uutiset</small></li><li><a href="https://yle.fi/a/74-20264002?origin=rss" target="_blank" rel="noopener">Oliko jouluyllätys Venäjän juoni vai vahinko? Näin sotilaslähteet arvioivat Pyhäjärven ohjusta Ylelle</a> <small>Yle</small></li><li><a href="https://yle.fi/a/74-20264011?origin=rss" target="_blank" rel="noopener">Ilmatorjunta-asiantuntija antaa kaksi syytä sille, miten ohjus voi harhautua</a> <small>Yle</small></li><li><a href="https://yle.fi/a/74-20264010?origin=rss" target="_blank" rel="noopener">Asiantuntijat: Ohjustapauksesta pitää tulla seurauksia Venäjälle</a> <small>Yle</small></li><li><a href="https://yle.fi/a/74-20264016?origin=rss" target="_blank" rel="noopener">Pyhäjärvellä alas ammuttu venäläisohjus raivattu onnistuneesti</a> <small>Yle</small></li><li><a href="https://yle.fi/a/74-20264012?origin=rss" target="_blank" rel="noopener">Nämä asiat tiedämme nyt Pyhäjärvelle päätyneestä ohjuksesta</a> <small>Yle</small></li><li><a href="https://www.kauppalehti.fi/uutiset/a/662ce1e7-db4a-42bd-a63d-e2a14d850967?utm_source=rss" target="_blank" rel="noopener">Venäläisohjus räjäytettiin onnistuneesti</a> <small>Kauppalehti</small></li><li><a href="https://www.kauppalehti.fi/uutiset/a/928ee40d-d228-4073-9673-923fb9aa6542?utm_source=rss" target="_blank" rel="noopener">Viranomaisten mukaan kyseessä on vakava tuottamuksellinen rikos</a> <small>Kauppalehti</small></li><li><a href="https://www.kauppalehti.fi/uutiset/a/ea9bdfc8-7c7a-4627-b3c8-ea0a7f2f996c?utm_source=rss" target="_blank" rel="noopener">Ulkoministeriö puhutteli Venäjän suurlähettilään</a> <small>Kauppalehti</small></li><li><a href="https://www.kauppalehti.fi/uutiset/a/dc07be79-71de-4b2a-885a-70bb38dd88da?utm_source=rss" target="_blank" rel="noopener">Venäläinen risteilyohjus Suomen ilmatilassa kertoo vaarallisesta kehityksestä</a> <small>Kauppalehti</small></li><li><a href="https://www.ts.fi/a/7174384" target="_blank" rel="noopener">Puolustusvoimat raivasi Pyhäjärven ohjuksen räjäyttämällä – Ilmavoimien komentaja luonnehti ohjusta hyökkäysaseeksi</a> <small>Turun Sanomat</small></li><li><a href="https://www.ts.fi/a/7174367" target="_blank" rel="noopener">Poliisi tutkii Pyhäjärven ohjuksen tapausta epäiltynä törkeänä yleisvaaran tuottamuksena – Alue on yhä eristetty</a> <small>Turun Sanomat</small></li><li><a href="https://www.ts.fi/a/7174335" target="_blank" rel="noopener">EU, Nato ja naapurimaat asettuivat Suomen tueksi</a> <small>Turun Sanomat</small></li><li><a href="https://www.ts.fi/a/7174271" target="_blank" rel="noopener">Rami Nieminen: Venäläisohjus ammuttiin alas, mutta vaarallisimmat kysymykset jäivät ilmaan</a> <small>Turun Sanomat</small></li><li><a href="https://www.ts.fi/a/7174262" target="_blank" rel="noopener">Keskiviikkona Pyhäjärvellä ammuttiin alas erittäin todennäköisesti venäläinen risteilyohjus</a> <small>Turun Sanomat</small></li><li><a href="https://www.maaseuduntulevaisuus.fi/uutiset/a32c154c-95fb-4c5a-88b8-1559d5bfb1d7" target="_blank" rel="noopener">Venäläisohjus jättää monta kysymystä pahasti auki</a> <small>Maaseudun Tulevaisuus</small></li><li><a href="https://www.maaseuduntulevaisuus.fi/uutiset/4979dc13-ab50-4053-b563-c526f112169f" target="_blank" rel="noopener">Venäjä varoitti Suomea ohjuksesta, viranomaiset kertovat – oli satojen kilojen räjähdelastissa</a> <small>Maaseudun Tulevaisuus</small></li><li><a href="https://www.maaseuduntulevaisuus.fi/uutiset/6f11815a-9bf3-4193-96d9-7a551b9b9372" target="_blank" rel="noopener">Naton pääsihteeri Mark Rutte sanoo Naton tukevan Suomea</a> <small>Maaseudun Tulevaisuus</small></li><li><a href="https://www.maaseuduntulevaisuus.fi/uutiset/52737629-19f1-4dcf-ad69-a51158a98796" target="_blank" rel="noopener">Ohjuksen epäilty alkuperä muutti tilanteen erityisen vakavaksi – selkkaukseen on reagoitava jämäkästi</a> <small>Maaseudun Tulevaisuus</small></li><li><a href="https://www.maaseuduntulevaisuus.fi/uutiset/ca842530-e066-4658-ab86-2a96e57b276e" target="_blank" rel="noopener">Stubb: Alas ammuttu kohde oli todennäköisesti venäläinen risteilyohjus – ”Meillä ei ole hätää”</a> <small>Maaseudun Tulevaisuus</small></li></ul></details><div class=aiemmin><span>Aiemmin aiheesta</span><ul><li><time>pe 25.12.</time><a href="https://www.is.fi/kotimaa/art-2000012502943.html" target="_blank" rel="noopener">Venäläinen risteilyohjus loukkasi Suomen ilmatilaa ja ammuttiin alas Pyhäjärvellä</a></li><li><time>to 24.12.</time><a href="https://www.ts.fi/a/7174116" target="_blank" rel="noopener">Pyhäjärvellä alas ammuttu ilma-alus löytyi ja sen tutkinta jatkuu</a></li></ul></div></div></article>
+<div class="laatikko" id="mittari"><h3>Klikkimittari – klikkiotsikoiden osuus</h3>
+<div class="mittari"><span>Ilta-Sanomat</span><div class="palkki"><i style="width:50%"></i></div><span class="luku">50 % <small>(60/121)</small></span><span>Iltalehti</span><div class="palkki"><i style="width:48%"></i></div><span class="luku">48 % <small>(22/46)</small></span><span>Aamulehti</span><div class="palkki"><i style="width:35%"></i></div><span class="luku">35 % <small>(14/40)</small></span><span>MTV Uutiset</span><div class="palkki"><i style="width:33%"></i></div><span class="luku">33 % <small>(8/24)</small></span><span>Maaseudun Tulevaisuus</span><div class="palkki"><i style="width:29%"></i></div><span class="luku">29 % <small>(4/14)</small></span><span>Helsingin Sanomat</span><div class="palkki"><i style="width:20%"></i></div><span class="luku">20 % <small>(11/54)</small></span><span>Kauppalehti</span><div class="palkki"><i style="width:20%"></i></div><span class="luku">20 % <small>(4/20)</small></span><span>Yle</span><div class="palkki"><i style="width:10%"></i></div><span class="luku">10 % <small>(4/39)</small></span><span>Kaleva</span><div class="palkki"><i style="width:5%"></i></div><span class="luku">5 % <small>(2/43)</small></span><span>Turun Sanomat</span><div class="palkki"><i style="width:0%"></i></div><span class="luku">0 % <small>(0/23)</small></span></div>
+<p class="selite">Viimeisen vuorokauden otsikot. Sama otsikko arvioidaan useaan kertaan, ja enemmistö ratkaisee.</p><div class="pahin"><span class="lbl">🏆 Päivän pahin klikkiotsikko · Iltalehti</span><a href="https://www.iltalehti.fi/ulkomaat/a/4a3e18d2-fdc6-4438-8f83-97b9c1c7ac21?utm_source=rss" target="_blank" rel="noopener">”Lentokentän väki hieraisee silmiään, kun suomalainen Pirre kävelee töihin”</a><div class="oikeasti"><span class="lbl2">Mistä oikeasti on kyse</span><b>Suomalainen naislentäjä Pirre Leese kertoo työstään Dubaissa</b> Dubaissa asuva ja työskentelevä suomalainen lentäjä Pirre Leese kertoo arjestaan ja kokemuksistaan naislentäjänä Arabiemiraateissa.</div><p>Otsikossa käytetään turhaa dramatisointia ja mielikuvaa hieraisevista silmistä, vaikka kyse on tavallisesta haastattelusta.</p></div><h4>Klikkiotsikkotyypit</h4><div class="mittari"><span>🧩 Arvoitus</span><div class="palkki"><i style="width:100%"></i></div><span class="luku">17</span><span>❓ Kysymys</span><div class="palkki"><i style="width:47%"></i></div><span class="luku">8</span><span>😱 Tunnekoukku</span><div class="palkki"><i style="width:24%"></i></div><span class="luku">4</span><span>👀 Katso kuvat</span><div class="palkki"><i style="width:12%"></i></div><span class="luku">2</span><span>📢 Liioittelu</span><div class="palkki"><i style="width:12%"></i></div><span class="luku">2</span><span>💬 Irrallinen sitaatti</span><div class="palkki"><i style="width:12%"></i></div><span class="luku">2</span><span>🔢 Lista</span><div class="palkki"><i style="width:6%"></i></div><span class="luku">1</span></div><p class="selite">Median yleisin tyyppi: Iltalehti: 🧩 arvoitus · Ilta-Sanomat: 🧩 arvoitus · MTV Uutiset: 🧩 arvoitus · Aamulehti: ❓ kysymys · Maaseudun Tulevaisuus: ❓ kysymys · Helsingin Sanomat: 🧩 arvoitus · Yle: ❓ kysymys · Kauppalehti: 🔢 lista</p><details class="selitykset"><summary>Mitä tyypit tarkoittavat?</summary><ul><li>🧩 <b>Arvoitus</b>: piilottaa asian (”tämä”, ”näin”, ”et usko”)</li><li>📢 <b>Liioittelu</b>: yliampuvat sanat (”järkyttävä”, ”kaikki”)</li><li>😱 <b>Tunnekoukku</b>: pelko, raivo tai kauhistelu</li><li>💬 <b>Irrallinen sitaatti</b>: lainaus ilman asiayhteyttä</li><li>❓ <b>Kysymys</b>: kysyy jotain, mihin juttu ei vastaa</li><li>👀 <b>Katso kuvat</b>: ”katso kuvat / video”</li><li>🔢 <b>Lista</b>: ”5 syytä…”</li><li>👉 <b>Puhuttelu</b>: puhuttelee lukijaa (”tarkista heti”)</li><li>❔ <b>Muu</b>: muu klikkikeino</li></ul></details><h4>Trendi, 5 päivää</h4><div class="mittari"><span>Ilta-Sanomat</span><div class="spark"><i style="height:76%" title="22.12.: 76 %"></i><i style="height:56%" title="23.12.: 56 %"></i><i style="height:54%" title="24.12.: 54 %"></i><i style="height:47%" title="25.12.: 47 %"></i><i style="height:50%" title="26.12.: 50 %"></i></div><span class="luku">ka 57 %</span><span>Iltalehti</span><div class="spark"><i style="height:71%" title="22.12.: 71 %"></i><i style="height:62%" title="23.12.: 62 %"></i><i style="height:58%" title="24.12.: 58 %"></i><i style="height:41%" title="25.12.: 41 %"></i><i style="height:48%" title="26.12.: 48 %"></i></div><span class="luku">ka 56 %</span><span>Aamulehti</span><div class="spark"><i style="height:29%" title="22.12.: 29 %"></i><i style="height:31%" title="23.12.: 31 %"></i><i style="height:24%" title="24.12.: 24 %"></i><i style="height:35%" title="25.12.: 35 %"></i><i style="height:35%" title="26.12.: 35 %"></i></div><span class="luku">ka 31 %</span><span>MTV Uutiset</span><div class="spark"><i style="height:27%" title="22.12.: 27 %"></i><i style="height:25%" title="23.12.: 25 %"></i><i style="height:16%" title="24.12.: 16 %"></i><i style="height:29%" title="25.12.: 29 %"></i><i style="height:33%" title="26.12.: 33 %"></i></div><span class="luku">ka 26 %</span><span>Kauppalehti</span><div class="spark"><i style="height:48%" title="22.12.: 48 %"></i><i style="height:22%" title="23.12.: 22 %"></i><i style="height:14%" title="24.12.: 14 %"></i><i style="height:15%" title="25.12.: 15 %"></i><i style="height:20%" title="26.12.: 20 %"></i></div><span class="luku">ka 24 %</span><span>Helsingin Sanomat</span><div class="spark"><i style="height:33%" title="22.12.: 33 %"></i><i style="height:26%" title="23.12.: 26 %"></i><i style="height:16%" title="24.12.: 16 %"></i><i style="height:19%" title="25.12.: 19 %"></i><i style="height:20%" title="26.12.: 20 %"></i></div><span class="luku">ka 23 %</span><span>Maaseudun Tulevaisuus</span><div class="spark"><i style="height:2%" title="22.12.: 0 %"></i><i style="height:17%" title="23.12.: 17 %"></i><i style="height:15%" title="24.12.: 15 %"></i><i style="height:31%" title="25.12.: 31 %"></i><i style="height:29%" title="26.12.: 29 %"></i></div><span class="luku">ka 18 %</span><span>Yle</span><div class="spark"><i style="height:22%" title="22.12.: 22 %"></i><i style="height:12%" title="23.12.: 12 %"></i><i style="height:16%" title="24.12.: 16 %"></i><i style="height:8%" title="25.12.: 8 %"></i><i style="height:10%" title="26.12.: 10 %"></i></div><span class="luku">ka 14 %</span><span>Turun Sanomat</span><div class="spark"><i style="height:7%" title="22.12.: 7 %"></i><i style="height:17%" title="23.12.: 17 %"></i><i style="height:19%" title="24.12.: 19 %"></i><i style="height:2%" title="25.12.: 0 %"></i><i style="height:2%" title="26.12.: 0 %"></i></div><span class="luku">ka 9 %</span><span>Kaleva</span><div class="spark"><i style="height:4%" title="22.12.: 4 %"></i><i style="height:13%" title="23.12.: 13 %"></i><i style="height:9%" title="24.12.: 9 %"></i><i style="height:10%" title="25.12.: 10 %"></i><i style="height:5%" title="26.12.: 5 %"></i></div><span class="luku">ka 8 %</span></div><p class="selite">Vanhin päivä vasemmalla, tänään oikealla.</p></div>
+<div id="kortit"><article class="" data-l="Kotimaa" data-i="1" data-m="Iltalehti|Ilta-Sanomat|Maaseudun Tulevaisuus|Helsingin Sanomat|Kauppalehti|Aamulehti|Kaleva|MTV Uutiset|Yle" data-k="https://www.iltalehti.fi/kotimaa/a/8819bc9a-c0d8-4e1c-8a7f-b44c39b648c4?utm_source=rss https://www.is.fi/kotimaa/art-2000012503014.html https://www.maaseuduntulevaisuus.fi/uutiset/09c8a23c-d278-446a-b8f5-6c2e7d66f9f0 https://www.hs.fi/suomi/art-2000012502984.html https://www.is.fi/kotimaa/art-2000012502980.html https://www.kauppalehti.fi/uutiset/a/24bf3764-bab7-4f80-b376-5af57ea06de3?utm_source=rss https://www.is.fi/kotimaa/art-2000012502999.html https://www.aamulehti.fi/kotimaa/art-2000012502985.html https://news.google.com/rss/articles/CBMihwFBVV95cUxONy1fSnBJX0ZrTWxCS2VVZ0xkdlhlcmVKT2liQktMZVhOLVNaN01mZHg1VmltQkFlNjRNSGxZdlM1S0VybWUtMW5YYWVaN1hqMFR4NElKWkwtQXNvcHlJX0JWTFJya1lNV3I5NlA4TER0cnJ4RmhmU2d6ZXI5UFdBcGtPdkpBYzQ?oc=5 https://www.mtvuutiset.fi/artikkeli/venajan-asevoimien-koneen-epaillaan-loukanneen-suomen-ilmatilaa/9439538 https://yle.fi/a/74-20264022?origin=rss https://www.iltalehti.fi/kotimaa/a/e16fb116-230f-4214-b5a4-a8f5d268fd75?utm_source=rss"><div class="sisus"><div class="meta"><span class="luokka">Kotimaa</span><span class="aika" data-t="2026-12-26T01:06:55+02:00">klo 01.06</span><span>9 mediaa</span></div><div class="ylaosa"><div><img class="peukku" src="https://img.ilcdn.fi/ImwSxcyUMBE-KYKQplCcvugr0wo=/1024x640/top/img-s3.ilcdn.fi/fb9c7247c6eddd65df12d80b7ab8498f828d1ff4bc4901bfad3d824fbf24b5ca.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"><h2><a href="https://www.is.fi/kotimaa/art-2000012503014.html" target="_blank" rel="noopener">Venäläisen sotilaskoneen epäillään loukanneen Suomen ilmatilaa Porvoon edustalla</a></h2><p class="teksti tiiv">Venäjän asevoimien lentokoneen epäillään loukanneen Suomen ilmatilaa Suomenlahdella Porvoon edustalla perjantai-iltana. Suomen Ilmavoimien Hornet-hävittäjät kävivät tunnistamassa kohteen, ja Rajavartiolaitos tutkii tapausta.</p><p class="teksti selko" hidden>Venäläisen lentokoneen epäillään lentäneen luvatta Suomen alueella Porvoon edustalla. Suomen hävittäjät kävivät katsomassa konetta.</p><p class="tausta"><b>Miksi tämä on uutinen?</b> Suomen ilmatilaloukkauksia tutkitaan aina tarkasti yhteistyössä Rajavartiolaitoksen ja Puolustusvoimien kanssa. <span class="ai">(tekoälyn taustatieto)</span></p></div></div><div class="vs">🎣 <b>Iltalehti:</b> <span class="alkup">”“Pelottava ääni” Suomessa epäillyn ilmatila­loukkauksen aikana – “Hirveä räjähdys””</span></div><div class="linkit"><a href="https://www.iltalehti.fi/kotimaa/a/8819bc9a-c0d8-4e1c-8a7f-b44c39b648c4?utm_source=rss" target="_blank" rel="noopener">Iltalehti ↗</a><a href="https://www.is.fi/kotimaa/art-2000012503014.html" target="_blank" rel="noopener">Ilta-Sanomat ↗</a><a href="https://www.maaseuduntulevaisuus.fi/uutiset/09c8a23c-d278-446a-b8f5-6c2e7d66f9f0" target="_blank" rel="noopener">Maaseudun Tulevaisuus ↗</a><a href="https://www.hs.fi/suomi/art-2000012502984.html" target="_blank" rel="noopener">Helsingin Sanomat ↗</a></div><details class="kl"><summary>Kaikki 12 juttua</summary><ul><li><a href="https://www.iltalehti.fi/kotimaa/a/8819bc9a-c0d8-4e1c-8a7f-b44c39b648c4?utm_source=rss" target="_blank" rel="noopener">“Pelottava ääni” Suomessa epäillyn ilmatila­loukkauksen aikana – “Hirveä räjähdys”</a> <small>Iltalehti</small></li><li><a href="https://www.iltalehti.fi/kotimaa/a/e16fb116-230f-4214-b5a4-a8f5d268fd75?utm_source=rss" target="_blank" rel="noopener">Venäjän epäillään loukanneen Suomen ilmatilaa – Hävittäjä­tehtävä</a> <small>Iltalehti</small></li><li><a href="https://www.is.fi/kotimaa/art-2000012503014.html" target="_blank" rel="noopener">Jarmo Lindberg: Alue­loukkauksella ei välttämättä yhteyttä ohjus­tapaukseen</a> <small>Ilta-Sanomat</small></li><li><a href="https://www.is.fi/kotimaa/art-2000012502980.html" target="_blank" rel="noopener">Epäily: Venäjän ase­voimien kone loukkasi Suomen ilma­tilaa Porvoon edustalla</a> <small>Ilta-Sanomat</small></li><li><a href="https://www.is.fi/kotimaa/art-2000012502999.html" target="_blank" rel="noopener">Epäilty ilmatilaloukkaus Suomenlahdella – Arjan ikkunat helisivät</a> <small>Ilta-Sanomat</small></li><li><a href="https://www.maaseuduntulevaisuus.fi/uutiset/09c8a23c-d278-446a-b8f5-6c2e7d66f9f0" target="_blank" rel="noopener">Venäläiskoneen epäillään loukanneen Suomen ilmatilaa Porvoon edustalla</a> <small>Maaseudun Tulevaisuus</small></li><li><a href="https://www.hs.fi/suomi/art-2000012502984.html" target="_blank" rel="noopener">Rajavalvonta | Venäläisen sotilas­koneen epäillään loukanneen Suomen ilma­tilaa, Lindberg: Ei välttämättä yhteyttä ohjus­tapaukseen</a> <small>Helsingin Sanomat</small></li><li><a href="https://www.kauppalehti.fi/uutiset/a/24bf3764-bab7-4f80-b376-5af57ea06de3?utm_source=rss" target="_blank" rel="noopener">Venäläiskoneen epäillään loukanneen Suomen ilmatilaa Porvoon edustalla</a> <small>Kauppalehti</small></li><li><a href="https://www.aamulehti.fi/kotimaa/art-2000012502985.html" target="_blank" rel="noopener">Epäily: Venäjän asevoimien lento­kone loukkasi Suomen ilmatilaa Porvoon edustalla</a> <small>Aamulehti</small></li><li><a href="https://news.google.com/rss/articles/CBMihwFBVV95cUxONy1fSnBJX0ZrTWxCS2VVZ0xkdlhlcmVKT2liQktMZVhOLVNaN01mZHg1VmltQkFlNjRNSGxZdlM1S0VybWUtMW5YYWVaN1hqMFR4NElKWkwtQXNvcHlJX0JWTFJya1lNV3I5NlA4TER0cnJ4RmhmU2d6ZXI5UFdBcGtPdkpBYzQ?oc=5" target="_blank" rel="noopener">Jälleen alueloukkaus – Venäjän asevoimien lentokone lensi Porvoon edustalla joulupäivän iltana</a> <small>Kaleva</small></li><li><a href="https://www.mtvuutiset.fi/artikkeli/venajan-asevoimien-koneen-epaillaan-loukanneen-suomen-ilmatilaa/9439538" target="_blank" rel="noopener">Venäjän asevoimien koneen epäillään loukanneen Suomen ilmatilaa</a> <small>MTV Uutiset</small></li><li><a href="https://yle.fi/a/74-20264022?origin=rss" target="_blank" rel="noopener">Venäläiskoneen epäillään loukanneen Suomen ilmatilaa – Hornetit nousivat ilmaan</a> <small>Yle</small></li></ul></details><div class=aiemmin><span>Aiemmin aiheesta</span><ul><li><time>pe 25.12.</time><a href="https://www.is.fi/kotimaa/art-2000012502980.html" target="_blank" rel="noopener">Epäilty venäläiskoneen ilmatilaloukkaus Porvoon edustalla työllisti ilmavoimia</a></li></ul></div></div></article><article class="" data-l="Ulkomaat" data-i="2" data-m="Ilta-Sanomat|Iltalehti|Aamulehti|Kaleva|Maaseudun Tulevaisuus" data-k="https://www.is.fi/ulkomaat/art-2000012476127.html https://www.iltalehti.fi/ulkomaat/a/ea619a79-e520-4f2d-8588-383ecf736dc0?utm_source=rss https://www.aamulehti.fi/ulkomaat/art-2000012448166.html https://news.google.com/rss/articles/CBMiiAFBVV95cUxQcUNndjBTTS12Y09qSF9CNGJRZ2Q1Vk45X0lhWl90ei1LZ2FKdUk0V1EyMGpXM0hmMUFHSkVGR2gwVEdWY0JhdkpwLTRnNEprbXJqTkpwX0MxMnVwVDhOdHBSTHdRb25jQ2NzbWtwZTZIaXhGSlBfci15T2sxRG9KSEIzWTFVaXNp?oc=5 https://www.maaseuduntulevaisuus.fi/uutiset/5abe99f2-b765-4d49-a9dd-f6af590cf4dc"><div class="sisus"><div class="meta"><span class="luokka">Ulkomaat</span><span class="aika" data-t="2026-12-26T00:56:00+02:00">klo 00.56</span><span>5 mediaa</span></div><div class="ylaosa"><div><img class="peukku" src="https://images.sanoma-sndp.fi/a217284941520a2ac96b88549cea880a/normal/1440.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"><h2><a href="https://www.is.fi/ulkomaat/art-2000012476127.html" target="_blank" rel="noopener">Ukrainan sota ja aseleporikkaukset puhuttavat</a></h2><p class="teksti tiiv">Venäjä on iskenyt voimalla Kiovaan tulitauon päätyttyä jättäen tuhansia asuintaloja ilman lämmitystä. Osapuolet syyttävät toisiaan aseleporrikkauksista, vaikka yleisen aselevon raportoidaan pääosin pitäneen.</p><p class="teksti selko" hidden>Venäjä teki iskuja Kiovaan Ukrainassa. Maat syyttävät toisiaan tulitauon rikkomisesta.</p><p class="tausta"><b>Miksi tämä on uutinen?</b> Venäjän hyökkäyssota Ukrainassa on jatkunut jo lähes viisi vuotta. <span class="ai">(tekoälyn taustatieto)</span></p></div></div><div class="vs">🎣 <b>Iltalehti:</b> <span class="alkup">”Lavrov: Mikään ei ole muuttunut”</span></div><div class="linkit"><a href="https://www.is.fi/ulkomaat/art-2000012476127.html" target="_blank" rel="noopener">Ilta-Sanomat ↗</a><a href="https://www.iltalehti.fi/ulkomaat/a/ea619a79-e520-4f2d-8588-383ecf736dc0?utm_source=rss" target="_blank" rel="noopener">Iltalehti ↗</a><a href="https://www.aamulehti.fi/ulkomaat/art-2000012448166.html" target="_blank" rel="noopener">Aamulehti ↗</a><a href="https://news.google.com/rss/articles/CBMiiAFBVV95cUxQcUNndjBTTS12Y09qSF9CNGJRZ2Q1Vk45X0lhWl90ei1LZ2FKdUk0V1EyMGpXM0hmMUFHSkVGR2gwVEdWY0JhdkpwLTRnNEprbXJqTkpwX0MxMnVwVDhOdHBSTHdRb25jQ2NzbWtwZTZIaXhGSlBfci15T2sxRG9KSEIzWTFVaXNp?oc=5" target="_blank" rel="noopener">Kaleva ↗</a><a href="https://www.maaseuduntulevaisuus.fi/uutiset/5abe99f2-b765-4d49-a9dd-f6af590cf4dc" target="_blank" rel="noopener">Maaseudun Tulevaisuus ↗</a></div><div class=aiemmin><span>Aiemmin aiheesta</span><ul><li><time>to 24.12.</time><a href="https://www.is.fi/ulkomaat/art-2000012476127.html" target="_blank" rel="noopener">Ukrainan ja Venäjän kahden vuorokauden aselepo alkoi jouluksi</a></li></ul></div></div></article><article class="" data-l="Kulttuuri" data-i="3" data-m="Aamulehti|Turun Sanomat|Kaleva|Yle" data-k="https://www.aamulehti.fi/kotimaa/art-2000012502847.html https://www.ts.fi/a/7174403 https://news.google.com/rss/articles/CBMihwFBVV95cUxNbjlPYmt1V0dkRFk5ZjhTcTQtT1RPN0NHUjhLczRfZWRnT3NDcDRzakZ6S0dlZHdrT1R6VFl6WEt3YlF3bEpGbTd0T3BqX084djlIbFFwRUxoZGdCMFV1ZGJadGxhYTU1eXVpSzNSZXIxMnJFUjg5VXR1WlF5VFhqX24xRjB5bFE?oc=5 https://yle.fi/a/74-20264017?origin=rss"><div class="sisus"><div class="meta"><span class="luokka">Kulttuuri</span><span class="aika" data-t="2026-12-25T19:38:00+02:00">eilen klo 19.38</span><span>4 mediaa</span></div><div class="ylaosa"><div><img class="peukku" src="https://images.sanoma-sndp.fi/5f0d86256727ed3bf5c83c3c5872c31e/normal/1440.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"><h2><a href="https://www.aamulehti.fi/kotimaa/art-2000012502847.html" target="_blank" rel="noopener">Laulaja Anneli Saaristo on kuollut 77-vuotiaana</a></h2><p class="teksti tiiv">Pitkän uran tehnyt suomalainen laulaja ja taiteilija Anneli Saaristo on kuollut 77 vuoden iässä. Hän edusti Suomea Euroviisuissa kappaleella La dolce vita vuonna 1989 ja muistetaan myös muista ikonisista esityksistä.</p><p class="teksti selko" hidden>Laulaja Anneli Saaristo on kuollut. Hän oli 77-vuotias. Hän oli tunnettu suomalainen esiintyjä ja euroviisulaulaja.</p><p class="tausta"><b>Miksi tämä on uutinen?</b> Anneli Saaristo oli pitkän linjan suomalainen viihde- ja iskeltätaiteilija. <span class="ai">(tekoälyn taustatieto)</span></p></div></div><div class="linkit"><a href="https://www.aamulehti.fi/kotimaa/art-2000012502847.html" target="_blank" rel="noopener">Aamulehti ↗</a><a href="https://www.ts.fi/a/7174403" target="_blank" rel="noopener">Turun Sanomat ↗</a><a href="https://news.google.com/rss/articles/CBMihwFBVV95cUxNbjlPYmt1V0dkRFk5ZjhTcTQtT1RPN0NHUjhLczRfZWRnT3NDcDRzakZ6S0dlZHdrT1R6VFl6WEt3YlF3bEpGbTd0T3BqX084djlIbFFwRUxoZGdCMFV1ZGJadGxhYTU1eXVpSzNSZXIxMnJFUjg5VXR1WlF5VFhqX24xRjB5bFE?oc=5" target="_blank" rel="noopener">Kaleva ↗</a><a href="https://yle.fi/a/74-20264017?origin=rss" target="_blank" rel="noopener">Yle ↗</a></div><div class=aiemmin><span>Aiemmin aiheesta</span><ul><li><time>pe 25.12.</time><a href="https://www.is.fi/kulttuuri/art-2000012502916.html" target="_blank" rel="noopener">Laulaja Anneli Saaristo on kuollut 77-vuotiaana</a></li></ul></div></div></article><article class="" data-l="Ulkomaat" data-i="4" data-m="Yle" data-k="https://yle.fi/a/74-20264021?origin=rss"><div class="sisus"><div class="meta"><span class="luokka">Ulkomaat</span><span class="aika" data-t="2026-12-25T20:59:22+02:00">eilen klo 20.59</span></div><div class="ylaosa"><div><h2><a href="https://yle.fi/a/74-20264021?origin=rss" target="_blank" rel="noopener">Perun mutavyöryssä on kuollut jo ainakin 73 ihmistä</a></h2><p class="teksti tiiv">Perussa tapahtuneen tuhoisan mutavyöryn kuolonuhrien määrä on noussut 73 ihmiseen. Mutavyöry hautasi alleensa ajoneuvoja ja aiheutti laajaa tuhoa.</p><p class="teksti selko" hidden>Perussa tapahtui suuri mutavyöry. Ainakin 73 ihmistä on kuollut onnettomuudessa.</p><p class="tausta"><b>Miksi tämä on uutinen?</b> Sään ääri-ilmiöt ja rankkasateet aiheuttavat usein vuoristoisilla alueilla vaarallisia maavyöryjä. <span class="ai">(tekoälyn taustatieto)</span></p></div></div><div class="linkit"><a href="https://yle.fi/a/74-20264021?origin=rss" target="_blank" rel="noopener">Yle ↗</a></div><div class=aiemmin><span>Aiemmin aiheesta</span><ul><li><time>pe 25.12.</time><a href="https://yle.fi/a/74-20264021?origin=rss" target="_blank" rel="noopener">Perussa mutavyöryn kuolonuhrien määrä on noussut 73:een</a></li></ul></div></div></article><article class="" data-l="Ulkomaat" data-i="5" data-m="Yle" data-k="https://yle.fi/a/74-20264019?origin=rss"><div class="sisus"><div class="meta"><span class="luokka">Ulkomaat</span><span class="aika" data-t="2026-12-25T18:55:49+02:00">eilen klo 18.55</span></div><div class="ylaosa"><div><h2><a href="https://yle.fi/a/74-20264019?origin=rss" target="_blank" rel="noopener">Lähes 20 ihmistä tallautui kuoliaaksi ruoka-apujonossa Nigeriassa</a></h2><p class="teksti tiiv">Nigeriassa lähes 20 ihmistä sai surmansa ja useita loukkaantui, kun ihmisjoukko tallautui ruoka-avun jonotuksen yhteydessä.</p><p class="teksti selko" hidden>Nigeriassa tapahtui onnettomuus ruuan jaossa. Lähes 20 ihmistä kuoli ja moni loukkaantui.</p><p class="tausta"><b>Miksi tämä on uutinen?</b> Ruokapula ja köyhyys aiheuttavat Afrikan kriisialueilla vaarallisia väentungoksia avustuskohteissa. <span class="ai">(tekoälyn taustatieto)</span></p></div></div><div class="linkit"><a href="https://yle.fi/a/74-20264019?origin=rss" target="_blank" rel="noopener">Yle ↗</a></div><div class=aiemmin><span>Aiemmin aiheesta</span><ul><li><time>pe 25.12.</time><a href="https://yle.fi/a/74-20264019?origin=rss" target="_blank" rel="noopener">Nigeria: Lähes 20 ihmistä kuoli tallautumalla ruoka-apua jonottaessaan</a></li></ul></div></div></article><article class="" data-l="Ulkomaat" data-i="6" data-m="Iltalehti" data-k="https://www.iltalehti.fi/ulkomaat/a/4657c149-05ed-4239-b729-fdf971df8041?utm_source=rss"><div class="sisus"><div class="meta"><span class="luokka">Ulkomaat</span><span class="aika" data-t="2026-12-25T18:51:35+02:00">eilen klo 18.51</span></div><div class="ylaosa"><div><img class="peukku" src="https://img.ilcdn.fi/y0lqBUWbsGEk7Q0CzlNin7zQDRg=/1024x640/top/img-s3.ilcdn.fi/0670a537af406470f0129ed64e55804c8de5ece814f61956b2ae4f8134153d19.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"><h2><a href="https://www.iltalehti.fi/ulkomaat/a/4657c149-05ed-4239-b729-fdf971df8041?utm_source=rss" target="_blank" rel="noopener">Saksassa järkytystä: Äärioikeistopuolue AfD nimitti väkivaltarikollisen huippuvirkaan</a></h2><p class="teksti tiiv">Saksi-Anhaltin osavaltiossa äärioikeistolainen AfD-puolue on nimittänyt oikeusministeriönsä kansliapäälliköksi mielenosoittajan päälle ajamisesta tuomitun Felix Casselin.</p><p class="teksti selko" hidden>Saksassa äärioikeisto nimesi miehen korkeaan virkaan. Mies on aiemmin tuomittu rikoksesta.</p><p class="tausta"><b>Miksi tämä on uutinen?</b> Äärioikeistolaisen AfD-puolueen kannatuksen kasvu Saksassa herättää poliittista keskustelua Euroopassa. <span class="ai">(tekoälyn taustatieto)</span></p></div></div><div class="linkit"><a href="https://www.iltalehti.fi/ulkomaat/a/4657c149-05ed-4239-b729-fdf971df8041?utm_source=rss" target="_blank" rel="noopener">Iltalehti ↗</a></div><div class=aiemmin><span>Aiemmin aiheesta</span><ul><li><time>pe 25.12.</time><a href="https://www.iltalehti.fi/ulkomaat/a/4657c149-05ed-4239-b729-fdf971df8041?utm_source=rss" target="_blank" rel="noopener">Saksi-Anhaltin äärioikeistolainen puolue nimitti tuomitun väkivaltarikollisen kansliapäälliköksi</a></li></ul></div></div></article><article class="" data-l="Muut" data-i="7" data-m="Yle|MTV Uutiset|Maaseudun Tulevaisuus" data-k="https://yle.fi/a/74-20264023?origin=rss https://www.mtvuutiset.fi/artikkeli/markus-mantykannas-myrakka-tuo-sateita-jatkuvalla-syotolla/9439522 https://www.mtvuutiset.fi/artikkeli/nyt-se-alkaa-ihan-myrakka-tulossa/9439490 https://www.maaseuduntulevaisuus.fi/uutiset/a921ef25-7db7-4f36-9687-cb5d47f0db19"><div class="sisus"><div class="meta"><span class="luokka">Muut</span><span class="aika" data-t="2026-12-26T01:12:31+02:00">klo 01.12</span><span>3 mediaa</span></div><div class="ylaosa"><div><img class="peukku" src="https://api.mtvuutiset.fi/graphql/caas/v1/media/9414674/data/5e3069717479906cafa61beaee4e0d3e/landscape16_9/1024/markus-mantykannas-taivas-pilvet.png" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"><h2><a href="https://yle.fi/a/74-20264023?origin=rss" target="_blank" rel="noopener">Joulun paluuliikenteessä liukasta ajokeliä – sää muuttuu lauhasta myrskyisäksi</a></h2><p class="teksti tiiv">Joulun paluuliikennettä haittaavat sateet, sumu ja liukas ajokeli. Sää pysyy lauhana, mutta viikonloppuna Suomeen saapuu vetinen myräkkä sadealueineen.</p><p class="teksti selko" hidden>Tiet ovat liukkaita joulun paluuliikenteessä. Viikonloppuna on tulossa huonoa ja sateista säätä.</p><p class="tausta"><b>Miksi tämä on uutinen?</b> Joulun pyhien paluuliikenne aiheuttaa tielläliikkujille vaaratilanteita talvikelissä. <span class="ai">(tekoälyn taustatieto)</span></p></div></div><div class="vs">🎣 <b>MTV Uutiset:</b> <span class="alkup">”Markus Mäntykannas: Myräkkä tuo sateita &quot;jatkuvalla syötöllä&quot;”</span></div><div class="linkit"><a href="https://yle.fi/a/74-20264023?origin=rss" target="_blank" rel="noopener">Yle ↗</a><a href="https://www.mtvuutiset.fi/artikkeli/markus-mantykannas-myrakka-tuo-sateita-jatkuvalla-syotolla/9439522" target="_blank" rel="noopener">MTV Uutiset ↗</a><a href="https://www.maaseuduntulevaisuus.fi/uutiset/a921ef25-7db7-4f36-9687-cb5d47f0db19" target="_blank" rel="noopener">Maaseudun Tulevaisuus ↗</a></div><details class="kl"><summary>Kaikki 4 juttua</summary><ul><li><a href="https://yle.fi/a/74-20264023?origin=rss" target="_blank" rel="noopener">Joulun paluuliikenteessä sateista ja sumuista sekä liukasta ajokeliä</a> <small>Yle</small></li><li><a href="https://www.mtvuutiset.fi/artikkeli/markus-mantykannas-myrakka-tuo-sateita-jatkuvalla-syotolla/9439522" target="_blank" rel="noopener">Markus Mäntykannas: Myräkkä tuo sateita &quot;jatkuvalla syötöllä&quot;</a> <small>MTV Uutiset</small></li><li><a href="https://www.mtvuutiset.fi/artikkeli/nyt-se-alkaa-ihan-myrakka-tulossa/9439490" target="_blank" rel="noopener">Nyt se alkaa: &quot;Ihan myräkkä tulossa&quot;</a> <small>MTV Uutiset</small></li><li><a href="https://www.maaseuduntulevaisuus.fi/uutiset/a921ef25-7db7-4f36-9687-cb5d47f0db19" target="_blank" rel="noopener">Lauha sää jatkuu joulun ajan</a> <small>Maaseudun Tulevaisuus</small></li></ul></details><div class=aiemmin><span>Aiemmin aiheesta</span><ul><li><time>pe 25.12.</time><a href="https://www.mtvuutiset.fi/artikkeli/markus-mantykannas-myrakka-tuo-sateita-jatkuvalla-syotolla/9439522" target="_blank" rel="noopener">Sää vaihtuu lauhaanilmoista vetiseksi myräkäksi viikonloppuna</a></li></ul></div></div></article><article class="" data-l="Tiede ja teknologia" data-i="8" data-m="Iltalehti" data-k="https://www.iltalehti.fi/ulkomaat/a/6621ce6b-f1aa-4ce5-9613-c815cf49e0f2?utm_source=rss"><div class="sisus"><div class="meta"><span class="luokka">Tiede ja teknologia</span><span class="aika" data-t="2026-12-25T23:17:42+02:00">eilen klo 23.17</span></div><div class="ylaosa"><div><img class="peukku" src="https://img.ilcdn.fi/l-ULE09Kc-KSwCnInwkaW_nNTVo=/1024x640/top/img-s3.ilcdn.fi/00b817aa3c5d3aaaa17c0a4eb3cde9439af0e2a4f255d1e3045ba2aa39289279.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"><h2><a href="https://www.iltalehti.fi/ulkomaat/a/6621ce6b-f1aa-4ce5-9613-c815cf49e0f2?utm_source=rss" target="_blank" rel="noopener">Nasa: Kuuhun matkustaminen edellyttää jatkossa armeijan suojelua</a></h2><p class="teksti tiiv">Yhdysvaltain avaruusvirasto Nasan johtaja Jared Isaacman varoittaa avaruuskilpailun kiihtymisestä. Nasan mukaan astronauttien matkustaminen Kuuhun vaatii armeijan avaruusvoimien suojelua.</p><p class="teksti selko" hidden>Nasan mukaan avaruudessa ei ole enää rauhallista. Astronautit tarvitsevat armeijan apua Kuuhun mennessä.</p><p class="tausta"><b>Miksi tämä on uutinen?</b> Yhdysvallat, Kiina ja Venäjä kilpailevat avaruusteknologiasta ja Kuun resursseista. <span class="ai">(tekoälyn taustatieto)</span></p></div></div><div class="linkit"><a href="https://www.iltalehti.fi/ulkomaat/a/6621ce6b-f1aa-4ce5-9613-c815cf49e0f2?utm_source=rss" target="_blank" rel="noopener">Iltalehti ↗</a></div><div class=aiemmin><span>Aiemmin aiheesta</span><ul><li><time>pe 25.12.</time><a href="https://www.iltalehti.fi/ulkomaat/a/6621ce6b-f1aa-4ce5-9613-c815cf49e0f2?utm_source=rss" target="_blank" rel="noopener">Nasan johtaja varoittaa Kuuhun matkustamisen turvallisuudesta avaruuskilpailun kiihtyessä</a></li></ul></div></div></article><article class="" data-l="Talous" data-i="9" data-m="Iltalehti" data-k="https://www.iltalehti.fi/talous/a/47887e18-b5f6-4257-be8b-4a1efceeee25?utm_source=rss"><div class="sisus"><div class="meta"><span class="luokka">Talous</span><span class="aika" data-t="2026-12-25T19:27:54+02:00">eilen klo 19.27</span></div><div class="ylaosa"><div><img class="peukku" src="https://img.ilcdn.fi/T-OsbUtRjxp426-llWAG9bl0vrc=/165x0:2835x2002/1024x640/top/img-s3.ilcdn.fi/f453a01456e1f90715ff15280b04777112ccb33c5b1579b504e3195fb8d1fd1b.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"><h2><a href="https://www.iltalehti.fi/talous/a/47887e18-b5f6-4257-be8b-4a1efceeee25?utm_source=rss" target="_blank" rel="noopener">Käteinen loppui kymmenistä automaateista Suomessa joulun alla</a></h2><p class="teksti tiiv">Raha loppui muutamista kymmenistä käteisautomaateista Suomessa keskiviikkoaamuna. Käteisen nostomäärät olivat kuluneena jouluna suurempia kuin viime vuonna vastaavaan aikaan.</p><p class="teksti selko" hidden>Käteinen raha loppui monista automaateista ennen joulua. Ihmiset nostivat rahaa enemmän kuin viime vuonna.</p><p class="tausta"><b>Miksi tämä on uutinen?</b> Juhlapyhien edellä käteisen tarve kasvaa kaupankäynnissä ja lahjoissa. <span class="ai">(tekoälyn taustatieto)</span></p></div></div><div class="linkit"><a href="https://www.iltalehti.fi/talous/a/47887e18-b5f6-4257-be8b-4a1efceeee25?utm_source=rss" target="_blank" rel="noopener">Iltalehti ↗</a></div><div class=aiemmin><span>Aiemmin aiheesta</span><ul><li><time>pe 25.12.</time><a href="https://www.iltalehti.fi/talous/a/47887e18-b5f6-4257-be8b-4a1efceeee25?utm_source=rss" target="_blank" rel="noopener">Käteistä on nostettu joulun alla ennätyksellisesti ja automaatteja on tyhjentynyt</a></li></ul></div></div></article><article class="" data-l="Talous" data-i="10" data-m="Kauppalehti" data-k="https://www.kauppalehti.fi/uutiset/a/bc6055c0-d557-4c12-a1f3-f17ad069f3d4?utm_source=rss"><div class="sisus"><div class="meta"><span class="luokka">Talous</span><span class="aika" data-t="2026-12-25T15:50:00+02:00">eilen klo 15.50</span></div><div class="ylaosa"><div><h2><a href="https://www.kauppalehti.fi/uutiset/a/bc6055c0-d557-4c12-a1f3-f17ad069f3d4?utm_source=rss" target="_blank" rel="noopener">Suomalaiset puolustusyhtiöt kasvoivat voimakkaasti</a></h2><p class="teksti tiiv">Suomen puolustusteollisuus elää vahvaa kasvua, ja joidenkin yhtiöiden liikevaihto on kasvanut jopa 500 prosenttia. Alan kasvu jatkuu edelleen vahvana geopolitiikan muuttuessa.</p><p class="teksti selko" hidden>Suomalaiset puolustusalan yritykset tekevät hyvää tulosta. Niiden myynti on kasvanut paljon.</p><p class="tausta"><b>Miksi tämä on uutinen?</b> Ukrainan sota ja Euroopan maanosan turvallisuustilanne ovat nostaneet puolustusmateriaalien kysyntää. <span class="ai">(tekoälyn taustatieto)</span></p></div></div><div class="linkit"><a href="https://www.kauppalehti.fi/uutiset/a/bc6055c0-d557-4c12-a1f3-f17ad069f3d4?utm_source=rss" target="_blank" rel="noopener">Kauppalehti ↗</a></div></div></article><article class="" data-l="Talous" data-i="11" data-m="Turun Sanomat" data-k="https://www.ts.fi/a/7173116"><div class="sisus"><div class="meta"><span class="luokka">Talous</span><span class="aika" data-t="2026-12-25T06:00:00+02:00">eilen klo 06.00</span></div><div class="ylaosa"><div><img class="peukku" src="https://www.ts.fi/static/content/pic_5_7173116_13092207_1200.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"><h2><a href="https://www.ts.fi/a/7173116" target="_blank" rel="noopener">Asuntojen alennusmyynnit jatkuvat – Turussa hintojen lasku suurinta</a></h2><p class="teksti tiiv">Asuntojen alennusmyynnit jatkuvat Suomen suurissa kaupungeissa. Suurista kaupungeista asuntojen hintojen lasku on ollut jyrkintä Turussa.</p><p class="teksti selko" hidden>Asuntojen hinnat laskevat Suomessa. Turussa hinnat ovat laskeneet kaikista eniten.</p><p class="tausta"><b>Miksi tämä on uutinen?</b> Korkotaso ja taloustilanne vaikuttavat suoraan asuntomarkkinoiden kehitykseen. <span class="ai">(tekoälyn taustatieto)</span></p></div></div><div class="linkit"><a href="https://www.ts.fi/a/7173116" target="_blank" rel="noopener">Turun Sanomat ↗</a></div></div></article><article class="" data-l="Talous" data-i="12" data-m="Helsingin Sanomat" data-k="https://www.hs.fi/kirjeenvaihtajat/art-2000012482447.html"><div class="sisus"><div class="meta"><span class="luokka">Talous</span><span class="aika" data-t="2026-12-26T02:00:00+02:00">klo 02.00</span></div><div class="ylaosa"><div><img class="peukku" src="https://images.sanoma-sndp.fi/cfaf838a8ccc7665fd7a7471beabb537/normal/1440.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"><h2><a href="https://www.hs.fi/kirjeenvaihtajat/art-2000012482447.html" target="_blank" rel="noopener">Vaateteollisuuden ylijäämä pyörittää miljardibisnestä Kiinassa</a></h2><p class="teksti tiiv">Globaali vaateteollisuus valmistaa jatkuvasti liikaa vaatteita. Kiinan Kantonissa ylijäämävaatteiden ympärillä pyörii laaja kauppa, josta tavaraa päätyy myös kehittyviin maihin.</p><p class="teksti selko" hidden>Maailmassa tehdään liikaa vaatteita. Kiinassa ylimääräisiä vaatteita myydään eteenpäin isoissa määrissä.</p><p class="tausta"><b>Miksi tämä on uutinen?</b> Pikamuoti ja tekstiilijäte aiheuttavat merkittäviä globaaleja ympäristöhaasteita. <span class="ai">(tekoälyn taustatieto)</span></p></div></div><div class="linkit"><a href="https://www.hs.fi/kirjeenvaihtajat/art-2000012482447.html" target="_blank" rel="noopener">Helsingin Sanomat ↗</a></div></div></article><article class="" data-l="Ulkomaat" data-i="13" data-m="Helsingin Sanomat" data-k="https://www.hs.fi/maailma/art-2000012480769.html"><div class="sisus"><div class="meta"><span class="luokka">Ulkomaat</span><span class="aika" data-t="2026-12-25T21:00:00+02:00">eilen klo 21.00</span></div><div class="ylaosa"><div><img class="peukku" src="https://images.sanoma-sndp.fi/f474235fc0bfe8833a2249e8d51f8b9e/normal/1440.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"><h2><a href="https://www.hs.fi/maailma/art-2000012480769.html" target="_blank" rel="noopener">Georgia purkaa vanhoja maamerkkejä Trump-tornin tieltä</a></h2><p class="teksti tiiv">Georgian hallinto purkaa vanhan vallan maamerkkejä. Tilalle on suunnitteilla Trump-torni samaan aikaan, kun maassa käydään oikeutta oppositiopuolueiden toiminnan kieltämiseksi.</p><p class="teksti selko" hidden>Georgian valtiossa puretaan vanhoja rakennuksia. Tilalle rakennetaan uusi Trump-torni.</p><p class="tausta"><b>Miksi tämä on uutinen?</b> Georgian sisäpoliittinen tilanne on jännittynyt opposition ja hallinnon välillä. <span class="ai">(tekoälyn taustatieto)</span></p></div></div><div class="linkit"><a href="https://www.hs.fi/maailma/art-2000012480769.html" target="_blank" rel="noopener">Helsingin Sanomat ↗</a></div></div></article><article class="" data-l="Tiede ja teknologia" data-i="14" data-m="Iltalehti" data-k="https://www.iltalehti.fi/saauutiset/a/3f6072a1-63df-42ae-bcfe-199f2a1724e0?utm_source=rss"><div class="sisus"><div class="meta"><span class="luokka">Tiede ja teknologia</span><span class="aika" data-t="2026-12-25T20:30:18+02:00">eilen klo 20.30</span></div><div class="ylaosa"><div><img class="peukku" src="https://img.ilcdn.fi/nRuF77yEFPHH2WTOODmA2gC67NI=/1024x640/top/img-s3.ilcdn.fi/6ee4c9dac4cd383240a9b4d6cb18c426954bf9b6efd72c5c17f3ca4bf0b83407.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"><h2><a href="https://www.iltalehti.fi/saauutiset/a/3f6072a1-63df-42ae-bcfe-199f2a1724e0?utm_source=rss" target="_blank" rel="noopener">Poikkeuksellisen voimakas El Niño -ilmiö saavuttaa huippunsa tammikuussa</a></h2><p class="teksti tiiv">Maailman ilmatieteen järjestö WMO arvioi voimakkaan El Niño -säätilailmiön saavuttavan huippunsa tammikuussa. Ilmiön vaikutukset globaaliin säähän jatkuvat pitkälle ensi vuoteen.</p><p class="teksti selko" hidden>El Niño -sääilmiö on tammikuussa vahvimmillaan. Sen vaikutukset näkyvät säässä pitkään.</p><p class="tausta"><b>Miksi tämä on uutinen?</b> El Niño muuttaa maapallon merivirtoja ja ilmastoa aiheuttaen sään ääri-ilmiöitä eri puolilla maailmaa. <span class="ai">(tekoälyn taustatieto)</span></p></div></div><div class="vs">🎣 <b>Iltalehti:</b> <span class="alkup">”Karmea arvio ensi vuodesta”</span></div><div class="linkit"><a href="https://www.iltalehti.fi/saauutiset/a/3f6072a1-63df-42ae-bcfe-199f2a1724e0?utm_source=rss" target="_blank" rel="noopener">Iltalehti ↗</a></div><div class=aiemmin><span>Aiemmin aiheesta</span><ul><li><time>pe 25.12.</time><a href="https://www.iltalehti.fi/saauutiset/a/3f6072a1-63df-42ae-bcfe-199f2a1724e0?utm_source=rss" target="_blank" rel="noopener">Maailman ilmatieteen järjestö varoittaa voimakkaan El Niño -ilmiön huipusta</a></li></ul></div></div></article><article class="" data-l="Talous" data-i="15" data-m="Iltalehti|Ilta-Sanomat" data-k="https://www.iltalehti.fi/kotimaa/a/53f2d1e8-9e1c-4b73-9ca1-b76f3daa5e43?utm_source=rss https://www.is.fi/kotimaa/art-2000012502952.html"><div class="sisus"><div class="meta"><span class="luokka">Talous</span><span class="aika" data-t="2026-12-25T22:55:34+02:00">eilen klo 22.55</span><span>2 mediaa</span></div><div class="ylaosa"><div><img class="peukku" src="https://img.ilcdn.fi/Ql15ZruQMZlJD4H3ieFakeMxAj8=/1024x640/top/img-s3.ilcdn.fi/228cd2b08b12c87441768923f3f1c41dc6f573069d618562c7f5d40e50092b3d.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"><h2><a href="https://www.is.fi/kotimaa/art-2000012502952.html" target="_blank" rel="noopener">Eurojackpotissa ei löytynyt täysosumaa – potti nousee 79 miljoonaan euroon</a></h2><p class="teksti tiiv">Eurojackpotin joulupäivän arvonnassa ei löytynyt 68 miljoonan euron täysosumia. Ensi tiistain voittopotti kohoaa noin 79 miljoonaan euroon.</p><p class="teksti selko" hidden>Lotossa ei löytynyt jouluna yhtään täysosumaa. Ensi viikolla potti on 79 miljoonaa euroa.</p></div></div><div class="vs">🎣 <b>Iltalehti:</b> <span class="alkup">”Eurojack­potissa jaossa 68 000 000 euroa – Näin kävi”</span></div><div class="linkit"><a href="https://www.iltalehti.fi/kotimaa/a/53f2d1e8-9e1c-4b73-9ca1-b76f3daa5e43?utm_source=rss" target="_blank" rel="noopener">Iltalehti ↗</a><a href="https://www.is.fi/kotimaa/art-2000012502952.html" target="_blank" rel="noopener">Ilta-Sanomat ↗</a></div><div class=aiemmin><span>Aiemmin aiheesta</span><ul><li><time>pe 25.12.</time><a href="https://www.is.fi/kotimaa/art-2000012502952.html" target="_blank" rel="noopener">Eurojackpotin joulupäivän arvonnassa ei löytynyt täysosumia – potissa kohta 79 miljoonaa</a></li><li><time>la 12.12.</time><a href="https://www.mtvuutiset.fi/artikkeli/lotossa-kaikkien-aikojen-ennatyspotti-taysosuma/9434512" target="_blank" rel="noopener">Loton historian suurin 16,2 miljoonan euron potti voitettiin Kuhmossa</a></li><li><time>to 24.12.</time><a href="https://www.hs.fi/maailma/art-2000012502018.html" target="_blank" rel="noopener">Espanjan joululoton yli 800 miljoonan euron päävoitto osui yhteen pikkukaupunkiin</a></li></ul></div></div></article><article class="" data-l="Urheilu" data-i="16" data-m="Helsingin Sanomat|Aamulehti" data-k="https://www.hs.fi/urheilu/art-2000012494546.html https://www.aamulehti.fi/urheilu/art-2000012502344.html"><div class="sisus"><div class="meta"><span class="luokka">Urheilu</span><span class="aika" data-t="2026-12-26T02:00:00+02:00">klo 02.00</span><span>2 mediaa</span></div><div class="ylaosa"><div><img class="peukku" src="https://images.sanoma-sndp.fi/10df105cedff52e6840e4d0c19ac70ac/normal/1440.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"><h2><a href="https://www.hs.fi/urheilu/art-2000012494546.html" target="_blank" rel="noopener">SM-liigaan on nousemassa kovan luokan nuoria NHL-lupauksia</a></h2><p class="teksti tiiv">SM-liigaan on tulossa nousevia nuoria jääkiekkolupauksia, joilla on vahvat mahdollisuudet etenemiseen Pohjois-Amerikan NHL-liigaan.</p><p class="teksti selko" hidden>Suomen jääkiekkosarjaan tulee uusia nuoria ja taitavia pelaajia.</p></div></div><div class="vs">🎣 <b>Helsingin Sanomat:</b> <span class="alkup">”Top-10 | Tässä on SM-liigan kovimmat NHL-lupaukset”</span></div><div class="linkit"><a href="https://www.hs.fi/urheilu/art-2000012494546.html" target="_blank" rel="noopener">Helsingin Sanomat ↗</a><a href="https://www.aamulehti.fi/urheilu/art-2000012502344.html" target="_blank" rel="noopener">Aamulehti ↗</a></div></div></article><article class="" data-l="Kulttuuri" data-i="17" data-m="Yle" data-k="https://yle.fi/a/74-20263619?origin=rss"><div class="sisus"><div class="meta"><span class="luokka">Kulttuuri</span><span class="aika" data-t="2026-12-25T22:09:50+02:00">eilen klo 22.09</span></div><div class="ylaosa"><div><h2><a href="https://yle.fi/a/74-20263619?origin=rss" target="_blank" rel="noopener">Kinnulassa vaalitaan erikoista naamioituneiden retupukkien perinnettä</a></h2><p class="teksti tiiv">Kinnulassa järjestetään joulupäivän iltana perinteinen tapahtuma, jossa naamioituneet henkilöt eli retupukit kiertävät naapureissa ja talonväki yrittää tunnistaa heidät.</p><p class="teksti selko" hidden>Kinnulassa on vanha jouluperinne. Ihmiset pukeutuvat naamioihin ja käyvät kylässä naapureissa.</p></div></div><div class="vs">🎣 <b>Yle:</b> <span class="alkup">”Kinnulassa kiertävät tänään tunnistamattomat retupukit – onko tämä Suomen erikoisin jouluperinne?”</span></div><div class="linkit"><a href="https://yle.fi/a/74-20263619?origin=rss" target="_blank" rel="noopener">Yle ↗</a></div><div class=aiemmin><span>Aiemmin aiheesta</span><ul><li><time>pe 25.12.</time><a href="https://yle.fi/a/74-20263619?origin=rss" target="_blank" rel="noopener">Kinnulassa vietetään perinteistä retupukkien kiertelyperinnettä joulupäivänä</a></li></ul></div></div></article><article class="" data-l="Ulkomaat" data-i="18" data-m="Iltalehti" data-k="https://www.iltalehti.fi/ulkomaat/a/176a59b2-cf43-4e61-a848-3cc7a50bfe7b?utm_source=rss"><div class="sisus"><div class="meta"><span class="luokka">Ulkomaat</span><span class="aika" data-t="2026-12-25T21:52:43+02:00">eilen klo 21.52</span></div><div class="ylaosa"><div><img class="peukku" src="https://img.ilcdn.fi/uYFVWq25qCIWkqKZrxBht-gDCpk=/1024x640/top/img-s3.ilcdn.fi/74d22ded3654682c995ca0229a3e35640f7e6a7b67bb0d2a07457a95b8908e57.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"><h2><a href="https://www.iltalehti.fi/ulkomaat/a/176a59b2-cf43-4e61-a848-3cc7a50bfe7b?utm_source=rss" target="_blank" rel="noopener">Liettuan armeija etsi liian hyvin piiloutuneita tiedustelusotilaita</a></h2><p class="teksti tiiv">Liettuan armeijan tiedusteluryhmän viisi sotilasta piiloutui harjoituksessa niin tehokkaasti, ettei heitä löydetty edes helikoptereilla ja lämpökameroilla loppukokeen aikana.</p><p class="teksti selko" hidden>Liettuan armeijan sotilaat piiloutuivat harjoituksessa. Heitä oli vaikea löytää edes kopterilla.</p></div></div><div class="linkit"><a href="https://www.iltalehti.fi/ulkomaat/a/176a59b2-cf43-4e61-a848-3cc7a50bfe7b?utm_source=rss" target="_blank" rel="noopener">Iltalehti ↗</a></div></div></article><article class="" data-l="Urheilu" data-i="19" data-m="Aamulehti" data-k="https://www.aamulehti.fi/urheilullista/art-2000012480851.html"><div class="sisus"><div class="meta"><span class="luokka">Urheilu</span><span class="aika" data-t="2026-12-25T20:50:00+02:00">eilen klo 20.50</span></div><div class="ylaosa"><div><img class="peukku" src="https://images.sanoma-sndp.fi/c8834c9f21b8a8264eb157c07022423b/normal/1440.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"><h2><a href="https://www.aamulehti.fi/urheilullista/art-2000012480851.html" target="_blank" rel="noopener">Tampereen taistelijoille menestystä lukkopainin SM-mitalikamppailuissa</a></h2><p class="teksti tiiv">Tampereelta kotoisin olevat lukkopainijat voittivat mitsaleja lukkopainin SM-kilpailuissa.</p><p class="teksti selko" hidden>Tamperelaiset urheilijat voittivat mitaleja lukkopainin SM-kisoissa.</p></div></div><div class="linkit"><a href="https://www.aamulehti.fi/urheilullista/art-2000012480851.html" target="_blank" rel="noopener">Aamulehti ↗</a></div></div></article><article class="" data-l="Kotimaa" data-i="20" data-m="Aamulehti" data-k="https://www.aamulehti.fi/urheilu/art-2000012502130.html"><div class="sisus"><div class="meta"><span class="luokka">Kotimaa</span><span class="aika" data-t="2026-12-25T19:00:00+02:00">eilen klo 19.00</span></div><div class="ylaosa"><div><img class="peukku" src="https://images.sanoma-sndp.fi/c593d7dc5d7ec5b6cdd9edcf71b33949/normal/1440.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"><h2><a href="https://www.aamulehti.fi/urheilu/art-2000012502130.html" target="_blank" rel="noopener">AC Oulun pääomistaja Tomi Kaismo vei henkilökohtaisesti apua Ukrainaan</a></h2><p class="teksti tiiv">Jalkapalloseura AC Oulun pääomistaja Tomi Kaismo on tehnyt jo kymmenen avustusmatkaa Ukrainaan viedäkseen tarvikkeita suoraan tarvitseville.</p><p class="teksti selko" hidden>Jalkapallopomo Tomi Kaismo on matkustanut Ukrainaan 10 kertaa auttamaan sodan uhreja.</p></div></div><div class="linkit"><a href="https://www.aamulehti.fi/urheilu/art-2000012502130.html" target="_blank" rel="noopener">Aamulehti ↗</a></div></div></article><article class="" data-l="Viihde" data-i="21" data-m="Iltalehti" data-k="https://www.iltalehti.fi/ulkomaat/a/4a3e18d2-fdc6-4438-8f83-97b9c1c7ac21?utm_source=rss"><div class="sisus"><div class="meta"><span class="luokka">Viihde</span><span class="aika" data-t="2026-12-25T20:06:06+02:00">eilen klo 20.06</span></div><div class="ylaosa"><div><img class="peukku" src="https://img.ilcdn.fi/6rcBE37P_NYrjND_P5LX8XfEF9E=/1024x640/top/img-s3.ilcdn.fi/e11744fcac7d81c3db782c5092f6ff704965d89894f95fdf2ff8556db7ea8798.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"><h2><a href="https://www.iltalehti.fi/ulkomaat/a/4a3e18d2-fdc6-4438-8f83-97b9c1c7ac21?utm_source=rss" target="_blank" rel="noopener">Suomalainen naislentäjä Pirre Leese kertoo työstään Dubaissa</a></h2><p class="teksti tiiv">Dubaissa asuva ja työskentelevä suomalainen lentäjä Pirre Leese kertoo arjestaan ja kokemuksistaan naislentäjänä Arabiemiraateissa.</p><p class="teksti selko" hidden>Suomalainen nainen Pirre toimii lentäjänä Dubaissa ja kertoo työstään ulkomailla.</p></div></div><div class="vs">🎣 <b>Iltalehti:</b> <span class="alkup">”Lentokentän väki hieraisee silmiään, kun suomalainen Pirre kävelee töihin”</span></div><div class="linkit"><a href="https://www.iltalehti.fi/ulkomaat/a/4a3e18d2-fdc6-4438-8f83-97b9c1c7ac21?utm_source=rss" target="_blank" rel="noopener">Iltalehti ↗</a></div></div></article><article class="" data-l="Kulttuuri" data-i="22" data-m="Helsingin Sanomat" data-k="https://www.hs.fi/popkulttuuri/art-2000012460471.html"><div class="sisus"><div class="meta"><span class="luokka">Kulttuuri</span><span class="aika" data-t="2026-12-26T02:00:00+02:00">klo 02.00</span></div><div class="ylaosa"><div><img class="peukku" src="https://images.sanoma-sndp.fi/4ede3617fba3cfa3a63215c2df438501/normal/1440.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"><h2><a href="https://www.hs.fi/popkulttuuri/art-2000012460471.html" target="_blank" rel="noopener">Elokuvaohjaaja Lauri Nurkse suhtautuu nauraen huonoihin arvosteluihin</a></h2><p class="teksti tiiv">Suomen tehokkaimpiin kuuluva elokuvaohjaaja Lauri Nurkse ei ota itseensä, vaikka hänen elokuvansa ovat saaneet kriitikoilta toisinaan huonoja arvioita.</p><p class="teksti selko" hidden>Elokuvaohjaaja Lauri Nurkse kertoo, että hän ei murehdi elokuvien huonoja tähtiä arvosteluissa.</p></div></div><div class="linkit"><a href="https://www.hs.fi/popkulttuuri/art-2000012460471.html" target="_blank" rel="noopener">Helsingin Sanomat ↗</a></div></div></article><article class="" data-l="Muut" data-i="23" data-m="Iltalehti" data-k="https://www.iltalehti.fi/kotimaa/a/219993a4-d512-4bf4-abdb-dcd6ed96c210?utm_source=rss"><div class="sisus"><div class="meta"><span class="luokka">Muut</span><span class="aika" data-t="2026-12-25T21:03:43+02:00">eilen klo 21.03</span></div><div class="ylaosa"><div><img class="peukku" src="https://img.ilcdn.fi/oYQDyX7EH5iTIfYLVFrvMZaQUr4=/1024x640/top/img-s3.ilcdn.fi/103797f7272717d02d63f8032c850c2b7144d0cb64dfa99cfc57de0bac0e1ece.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"><h2><a href="https://www.iltalehti.fi/kotimaa/a/219993a4-d512-4bf4-abdb-dcd6ed96c210?utm_source=rss" target="_blank" rel="noopener">Mies sai sakot heiteltyään karkkeja työntekijöitä kohti ravintolassa Kuopiossa</a></h2><p class="teksti tiiv">Ravintolassa iltaa viettänyt mies päätyi heittelemään karkkeja järjestysmiehiä ja ravintolan henkilökuntaa kohti Kuopiossa, mikä johti poliisiasian käsittelyyn.</p><p class="teksti selko" hidden>Mies heitti karkkeja työntekijöiden päälle kuopiolaisessa ravintolassa ja joutui maksuhommiin.</p></div></div><div class="linkit"><a href="https://www.iltalehti.fi/kotimaa/a/219993a4-d512-4bf4-abdb-dcd6ed96c210?utm_source=rss" target="_blank" rel="noopener">Iltalehti ↗</a></div><div class=aiemmin><span>Aiemmin aiheesta</span><ul><li><time>pe 25.12.</time><a href="https://www.iltalehti.fi/kotimaa/a/219993a4-d512-4bf4-abdb-dcd6ed96c210?utm_source=rss" target="_blank" rel="noopener">Kuopiolaismiehelle sakkoja karkkien heittelystä ravintolan henkilökuntaa kohti</a></li></ul></div></div></article></div>
+<details class="laatikko muut" id="muut"><summary>📰 Muut otsikot (<span id="muut-n">49</span>)</summary><p class="selite">Uutiset, joita ei tiivistetty. Median omat otsikot, uusin ensin.</p><ul><li data-m="Kaleva"><time>02.21</time><div><a href="https://news.google.com/rss/articles/CBMiqgFBVV95cUxOQzg1bU9zNTJ5YkJkbWY3aEYwc3NKYnZsWWM0ZE1Ic0daMXZ0WEVBMnRBdkFPbV9qbUhORkU3T25UTGtuN2pPZC05eG5zYl9LQTIyeExKVnk4UVY0bnRkdjJrN0VEOHpGdTZnU1hhdlVIV0ZIbnMwUUdmekYtaVFOLVJTcTc5bnQ3YVlNNXJfWTdNcEdUbVNjUmQxZTRCQWpOZVJaWWwzTTl2dw?oc=5" target="_blank" rel="noopener">Tapaninhiihdot</a><small>Kaleva</small></div></li><li data-m="Helsingin Sanomat"><time>02.00</time><div><a href="https://www.hs.fi/visio/art-2000012469372.html" target="_blank" rel="noopener">Arvonimet | Tasa-arvoistuneessa Suomessa ei haluta luopua neuvoksista</a><small>Helsingin Sanomat</small></div></li><li data-m="Helsingin Sanomat"><time>02.00</time><div><a href="https://www.hs.fi/mielipide/art-2000012433827.html" target="_blank" rel="noopener">Maahanmuutto | Miksi ulkomaalaistaustaiselta odotetaan muita enemmän kiitollisuutta?</a><small>Helsingin Sanomat · 🎣 klikkiotsikko</small></div></li><li data-m="Helsingin Sanomat"><time>02.00</time><div><a href="https://www.hs.fi/kuuntele/art-2000012408469.html" target="_blank" rel="noopener">Katso tai kuuntele | Miksi jotkut eivät usko, että sinulla on Tourette?</a><small>Helsingin Sanomat · 🎣 klikkiotsikko</small></div></li><li data-m="Kaleva"><time>00.01</time><div><a href="https://news.google.com/rss/articles/CBMiYkFVX3lxTE14R0JIOHhaU2Izems4dHUwTG82Rm9xaEIyODFJVXJKTFV3ZE05TUJDLUw1N1Q3TEFqY0pFZWJDTUlRMms4ZElGNDVUN0RvVFdlYnpOSWJqYUxfZkIxR056cXlB?oc=5" target="_blank" rel="noopener">Fingerpori 26.12.2026</a><small>Kaleva</small></div></li><li data-m="Ilta-Sanomat"><time>23.24</time><div><a href="https://www.is.fi/maastohiihto/art-2000012502983.html" target="_blank" rel="noopener">Suomen urheilun todelinen superpari vauhdikkaissa joulupuuhissa – ”Varo!”</a><small>Ilta-Sanomat · 🎣 klikkiotsikko</small></div></li><li data-m="Kaleva"><time>23.21</time><div><a href="https://news.google.com/rss/articles/CBMiqgFBVV95cUxPd3NqdkRKbHUxSWhtTnJBR2ctZF9iZHhtY0s0b3BWREJBVVIxbFh1eGhDVF9YdTA3VXJWc0lja3c5ajg1U2N4MmtuWW5GZmhsX3NMdVcxTEhoTzQ0QnNiZmE1SjVKRF83QURkUjFsandqdTBlRG9uMVlCWDd6VG1RZFpFYmxORGJTY2tJaUhJUEhkNEtVemNsNzhHZ0w0RmgwU3lya1RNWUJBQQ?oc=5" target="_blank" rel="noopener">Tapaninpäivän tapahtuma</a><small>Kaleva</small></div></li><li data-m="Turun Sanomat"><time>23.13</time><div><a href="https://www.ts.fi/a/7174451" target="_blank" rel="noopener">Venäläiskoneen epäillään loukanneen Suomen ilmatilaa Porvoon edustalla</a><small>Turun Sanomat</small></div></li><li data-m="Iltalehti"><time>22.56</time><div><a href="https://www.iltalehti.fi/kotimaa/a/06f3523e-e18a-4947-abcd-7f2b87885c25?utm_source=rss" target="_blank" rel="noopener">Katkaise peliriippuvuus</a><small>Iltalehti</small></div></li><li data-m="Ilta-Sanomat"><time>22.56</time><div><a href="https://www.is.fi/ulkomaat/art-2000012502577.html" target="_blank" rel="noopener">Rutte: Nato seisoo Suomen rinnalla – johtajilta eri puolelta maailmaa tiukka viesti Venäjälle</a><small>Ilta-Sanomat</small></div></li><li data-m="Ilta-Sanomat"><time>22.15</time><div><a href="https://www.is.fi/tv-ja-elokuvat/art-2000012495813.html" target="_blank" rel="noopener">Koomikko pienennytti rintansa – valkoinen t-paita konkretisoi muutoksen</a><small>Ilta-Sanomat</small></div></li><li data-m="Ilta-Sanomat"><time>22.02</time><div><a href="https://www.is.fi/maastohiihto/art-2000012502931.html" target="_blank" rel="noopener">Remi Lindholm ja Karla Könönen: Ihana jouluyllätys herkisti – ”Eeeei!”</a><small>Ilta-Sanomat · 🎣 klikkiotsikko</small></div></li><li data-m="Maaseudun Tulevaisuus"><time>22.00</time><div><a href="https://www.maaseuduntulevaisuus.fi/tv-radio/723d79b1-e0a7-4df3-b78d-554ac64947aa" target="_blank" rel="noopener">Tapaninpäivänä esitetään Elämäni biisin erikoisjakso</a><small>Maaseudun Tulevaisuus</small></div></li><li data-m="Ilta-Sanomat"><time>21.51</time><div><a href="https://www.is.fi/kotimaa/art-2000012502858.html" target="_blank" rel="noopener">Minea joutui painajaismaiselle Onnibus-matkalle Savosta Helsinkiin – ”Halusin äkkiä pois”</a><small>Ilta-Sanomat · 🎣 klikkiotsikko</small></div></li><li data-m="Ilta-Sanomat"><time>21.30</time><div><a href="https://www.is.fi/viihde/art-2000012502524.html" target="_blank" rel="noopener">Cameron Diaz katsoi lastensa kanssa klassikko­elokuvaa ja järkyttyi – ”Me emme katso tuota”</a><small>Ilta-Sanomat · 🎣 klikkiotsikko</small></div></li><li data-m="Aamulehti"><time>21.25</time><div><a href="https://www.aamulehti.fi/pirkanmaa/art-2000012494359.html" target="_blank" rel="noopener">Takana on todennäköisesti vuorokauden hiljaisin liikennepäivä – Aamulehti seuraa joulun­viettoa Pirkanmaalla</a><small>Aamulehti</small></div></li><li data-m="Helsingin Sanomat"><time>21.00</time><div><a href="https://www.hs.fi/elama/art-2000012393892.html" target="_blank" rel="noopener">Seksi | Seksin tuttu kaava voi turruttaa aistit, ja seksuaali­terapeutin harjoitus herättää ne uudelleen</a><small>Helsingin Sanomat</small></div></li><li data-m="Helsingin Sanomat"><time>21.00</time><div><a href="https://www.hs.fi/kulttuuri/art-2000012225872.html" target="_blank" rel="noopener">Parasta juuri nyt | James Turrellin värikylpyä varten piti herätä 04.45, mutta se oli sen arvoista</a><small>Helsingin Sanomat</small></div></li><li data-m="Helsingin Sanomat"><time>20.28</time><div><a href="https://www.hs.fi/suomi/art-2000012502325.html" target="_blank" rel="noopener">Linnut ja laulut | Jouluaamun varpunen ei halunnut siemeniä</a><small>Helsingin Sanomat</small></div></li><li data-m="Helsingin Sanomat"><time>20.18</time><div><a href="https://www.hs.fi/urheilu/art-2000012502899.html" target="_blank" rel="noopener">Kuolleet | Kanadalaistoimittajan kirjoitus Antti Niemestä suututtaa somessa</a><small>Helsingin Sanomat</small></div></li><li data-m="Aamulehti"><time>20.17</time><div><a href="https://www.aamulehti.fi/televisio/art-2000012463103.html" target="_blank" rel="noopener">Nämä sarjat kannattaa katsoa – poimi vinkit suoratoisto­palvelujen tarjonnasta talteen</a><small>Aamulehti</small></div></li><li data-m="Kaleva"><time>20.00</time><div><a href="https://news.google.com/rss/articles/CBMiiAFBVV95cUxOYmVxTTM2S2VhTlVYcGcwWEV4YVJxem8ydDJzUjF6Nzk4djBoNk9SdnVNRFF2SjZtQ0FyX0pENEQ4eDd4aWxnOFRvXzUydlU0YXFyMU94WDQ4OF9TVk1BWFItWkwwNUpybkpZTG9LM3NHOTZnRnpvWk9rb3ZMYkxRWUp4R3NZUGNk?oc=5" target="_blank" rel="noopener">Lumelle on suomen kielessä noin sata sanaa – tietokirja paljastaa salaisen maailman hangen alla</a><small>Kaleva</small></div></li><li data-m="Maaseudun Tulevaisuus"><time>20.00</time><div><a href="https://www.maaseuduntulevaisuus.fi/hevoset/4eb60739-157d-41f2-be23-fdb4ee688e89" target="_blank" rel="noopener">Vermon Vihjekirissä haetaan isoa kalaa</a><small>Maaseudun Tulevaisuus · 🎣 klikkiotsikko</small></div></li><li data-m="Aamulehti"><time>19.42</time><div><a href="https://www.aamulehti.fi/ihmiset/art-2000012478854.html" target="_blank" rel="noopener">Mitä kuuluu nyt? | Tampereella uhkasi häätö, mutta uusi kotikaupunki on ottanut lämpimästi vastaan</a><small>Aamulehti · 🎣 klikkiotsikko</small></div></li><li data-m="Aamulehti"><time>19.41</time><div><a href="https://www.aamulehti.fi/pelit/art-2000012393635.html" target="_blank" rel="noopener">Lomalla, eikä mitään tekemistä? Kokosimme jättimäisen paketin Pirkanmaalta</a><small>Aamulehti · 🎣 klikkiotsikko</small></div></li><li data-m="Yle"><time>19.38</time><div><a href="https://yle.fi/a/74-20261784?origin=rss" target="_blank" rel="noopener">”Olin vessassa” – Arttu Wiskarin selitys kadonneesta gaalavoittajasta muistetaan vuosienkin jälkeen</a><small>Yle · 🎣 klikkiotsikko</small></div></li><li data-m="Aamulehti"><time>19.00</time><div><a href="https://www.aamulehti.fi/lukijalta/art-2000012499862.html" target="_blank" rel="noopener">Lukijan mielipide | Tampereen pitää kieltää sähköpotkulaudat ennen kevättä</a><small>Aamulehti</small></div></li><li data-m="Kaleva"><time>18.45</time><div><a href="https://news.google.com/rss/articles/CBMiiAFBVV95cUxQT2UwZmI2LUxkTHJEbHRKUlVmQTdIMjB5cHRmR1pzd0lQXzE1NGpJZTZPZU5PUUN4dzZwb2x1UXhqclQxWnNkblNpWVdCSG9yc1JvTU1OXzFjUGQ2TTkxZGkxdmt0NS0yS0QyTHIyQ3owb2pKaXpDUXFaRVF1bkZCXzB1eF9EQnR1?oc=5" target="_blank" rel="noopener">Poliisi kaipaa havaintoja Oulun keskustasta kadonneesta miehestä</a><small>Kaleva</small></div></li><li data-m="Yle"><time>18.30</time><div><a href="https://yle.fi/a/74-20264018?origin=rss" target="_blank" rel="noopener">Talvimyrsky jatkuu edelleen Yhdysvalloissa</a><small>Yle</small></div></li><li data-m="Aamulehti"><time>18.11</time><div><a href="https://www.aamulehti.fi/pirkanmaa/art-2000012502358.html" target="_blank" rel="noopener">Sastamalan uimahallin altaiden alta paljastuu näky, jota harva uimari pääsee todistamaan</a><small>Aamulehti · 🎣 klikkiotsikko</small></div></li><li data-m="Yle"><time>18.01</time><div><a href="https://yle.fi/a/74-20264015?origin=rss" target="_blank" rel="noopener">Vaara ohi Keski-Suomessa ja Pohjois-Pohjanmaalla</a><small>Yle</small></div></li><li data-m="Aamulehti"><time>18.00</time><div><a href="https://www.aamulehti.fi/ristikko/art-2000012500605.html" target="_blank" rel="noopener">Mikä rikkoo idyllin? Ratkaise perjantain digiristikko</a><small>Aamulehti · 🎣 klikkiotsikko</small></div></li><li data-m="Turun Sanomat"><time>18.00</time><div><a href="https://www.ts.fi/a/7173353" target="_blank" rel="noopener">Työntekijöitä kohti syljetään ja heitetään kolikoilla Salossa</a><small>Turun Sanomat</small></div></li><li data-m="Turun Sanomat"><time>18.00</time><div><a href="https://www.ts.fi/a/7172362" target="_blank" rel="noopener">Tuomas Koivisto myi menestyvän yrityksensä – nyt hän vetää tilitoimistoa, jossa tehdään 80-prosenttista työaikaa</a><small>Turun Sanomat</small></div></li><li data-m="Kaleva"><time>18.00</time><div><a href="https://news.google.com/rss/articles/CBMihwFBVV95cUxPYUpleF83Yl9CeDJMYlpVNTZMN3R6LThHVzhCYk93T2RlLTE4bG9raGczanZYVHBqUURDLUU1dHo2RE5nLWlEV013OU5KOWhUNEplS09yTTJyNDU5ZjlWeXlUQ09OcFd5ODVYazM3X1NLN1VvNlROcmRmNkVPU3FndTg5cXBWZWc?oc=5" target="_blank" rel="noopener">Oulun yliopisto tutkii, miten kuurot fanit kokevat metallimusiikin – Tuloksista voi hyötyä koko yleisö</a><small>Kaleva</small></div></li><li data-m="Maaseudun Tulevaisuus"><time>17.11</time><div><a href="https://www.maaseuduntulevaisuus.fi/uutiset/7a86a3a8-e9c8-4cec-b512-ec154076630d" target="_blank" rel="noopener">Jopa faksi käytössä: näin Rajavartiolaitos pitää yhteyttä Venäjään</a><small>Maaseudun Tulevaisuus</small></div></li><li data-m="Kaleva"><time>17.00</time><div><a href="https://news.google.com/rss/articles/CBMiiAFBVV95cUxPbV9PYWszUjY2SDB3S3NTbmd0ZGFYcmF2cDZlMHFMQkRaNndqOE1ualZWVDdoVEJ3Q2FiZGQxWVF6bC1VdzJEWUthVGFJODJ2TVZVdm5ESjRpSC0tMS1PYkk5N1VXZmdBUnBzQWlLYTl0WkNqWFAyN0hQanhwSlhPRUE5TmpOQWU5?oc=5" target="_blank" rel="noopener">Kolumni | Miljardi ei tietenkään tiedä Oulun ilmakitarakisoista, mutta moni kuitenkin</a><small>Kaleva</small></div></li><li data-m="Maaseudun Tulevaisuus"><time>16.00</time><div><a href="https://www.maaseuduntulevaisuus.fi/koti/4773e09f-7460-44e9-be62-9626477c3cf0" target="_blank" rel="noopener">Annetaanko vettä shotti- vai viinilasillinen? Katso täsmäohjeet joulukukkien hoitoon</a><small>Maaseudun Tulevaisuus · 🎣 klikkiotsikko</small></div></li><li data-m="MTV Uutiset"><time>14.55</time><div><a href="https://www.mtvuutiset.fi/artikkeli/tyhjia-kaupunkeja-ja-kuun-valaisemia-oita-nain-taianomaiselta-lukijoiden-joulu-on-nayttanyt/9439454" target="_blank" rel="noopener">Tyhjiä kaupunkeja ja Kuun valaisemia öitä – näin taianomaiselta lukijoiden joulu on näyttänyt!</a><small>MTV Uutiset · 🎣 klikkiotsikko</small></div></li><li data-m="Kauppalehti"><time>14.00</time><div><a href="https://www.kauppalehti.fi/uutiset/a/ea5d95f7-075a-41fc-a4d9-8a4d31ade624?utm_source=rss" target="_blank" rel="noopener">Kolme kovaa osinko-osaketta ensi vuodelle</a><small>Kauppalehti · 🎣 klikkiotsikko</small></div></li><li data-m="Maaseudun Tulevaisuus"><time>14.00</time><div><a href="https://www.maaseuduntulevaisuus.fi/metsa/16fe5d79-e36f-457a-a6a3-2f4fbde8ee0d" target="_blank" rel="noopener">Tiedätkö, milloin suurpedosta pitää soittaa hätäkeskukseen?</a><small>Maaseudun Tulevaisuus · 🎣 klikkiotsikko</small></div></li><li data-m="Kauppalehti"><time>13.00</time><div><a href="https://www.kauppalehti.fi/uutiset/a/9d574596-f241-4707-9da3-aee1d6124381?utm_source=rss" target="_blank" rel="noopener">It-alan kovien osaajien vinkkaajille maksetaan tuhansia euroja – ”Sellaiset ihmiset eivät koskaan hae itse töitä”</a><small>Kauppalehti</small></div></li><li data-m="Kauppalehti"><time>12.30</time><div><a href="https://www.kauppalehti.fi/uutiset/a/229aee54-274f-459e-a12a-295b376c6e48?utm_source=rss" target="_blank" rel="noopener">Miljonääri Seppo Pennanen ei maksanut 672 000 euron tuotoista senttiäkään veroa – Hän paljastaa lailliset keinot, joita voi hyödyntää helposti</a><small>Kauppalehti</small></div></li><li data-m="Turun Sanomat"><time>12.01</time><div><a href="https://www.ts.fi/a/7174245" target="_blank" rel="noopener">Poliisin joulu: Yksi auto suistui mereen, toinen törmäsi jalankulkijaan</a><small>Turun Sanomat</small></div></li><li data-m="Kauppalehti"><time>12.00</time><div><a href="https://www.kauppalehti.fi/uutiset/a/73beeba4-8589-42ce-8577-606b9c867116?utm_source=rss" target="_blank" rel="noopener">Laskelma paljastaa: Näin kerrytät 200 000 euron potin ennen eläkeikää – Yksi sijoituskohde ylitse muiden</a><small>Kauppalehti · 🎣 klikkiotsikko</small></div></li><li data-m="Maaseudun Tulevaisuus"><time>08.00</time><div><a href="https://www.maaseuduntulevaisuus.fi/uutiset/c00e72b4-573c-49c3-aaa6-436adf9e9fc2" target="_blank" rel="noopener">Tiedätkö mihin roskiin lahjapaperit laitetaan? Sesonkijätteet voivat tuottaa haastetta kovallekin kierrättäjälle</a><small>Maaseudun Tulevaisuus · 🎣 klikkiotsikko</small></div></li><li data-m="Turun Sanomat"><time>06.10</time><div><a href="https://www.ts.fi/a/7173283" target="_blank" rel="noopener">Elina Pylkkänen: Yksikin suuri suunnitelma riittäisi, jos se olisi kaikki politiikkalohkot kattava</a><small>Turun Sanomat</small></div></li><li data-m="Turun Sanomat"><time>06.00</time><div><a href="https://www.ts.fi/a/7173302" target="_blank" rel="noopener">Salolaismotellin uusi omistaja pani kaikki rahansa peliin muuttaakseen entisen bordellin lomakyläksi</a><small>Turun Sanomat</small></div></li><li data-m="Turun Sanomat"><time>06.00</time><div><a href="https://www.ts.fi/a/7172750" target="_blank" rel="noopener">Miikka Tarpeenniemi: Vatikaanin jouluseimi sai osakseen jumalanpilkkasyytöksiä</a><small>Turun Sanomat</small></div></li></ul></details>
+
+<p class="tyhja">Ei näytettäviä juttuja. Kaikki on luettu! 🎉</p>
+<footer>Lähteet: Kaleva, Helsingin Sanomat, Yle, Iltalehti, Ilta-Sanomat, Maaseudun Tulevaisuus, Kauppalehti, Turun Sanomat, Aamulehti, MTV Uutiset, Ylen alueuutiset · Tiivistelmät: Google Gemini ·
+Sää: Open-Meteo, Ilmatieteen laitos, NOAA, RainViewer · Sähkö: porssisahko.net · Liikenne: Fintraffic</footer>
+</main><script>
+const ls={get(k){try{return localStorage.getItem(k)}catch(e){return null}},
+set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+const jget=(k,d)=>{try{return JSON.parse(ls.get(k))??d}catch(e){return d}};
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const avaimet=a=>a.dataset.k.split(' ');
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const pvm=d=>{const [y,m,p]=d.split('-');return `${+p}.${+m}.`};
+const data=id=>{const e=document.getElementById(id);return e?JSON.parse(e.textContent):null};
+
+// --- Asetukset (tallentuvat vain tähän selaimeen) ---
+const AS={teema:ls.get('uk_teema')||'auto',zoom:+(ls.get('uk_zoom')||1),
+aiheet:jget('uk_aiheet',{}),pois:new Set(jget('uk_mediat_pois',[])),selko:ls.get('uk_selko')==='1'};
+function sovellaSelko(){$$('.selko').forEach(x=>{x.hidden=!AS.selko;const t=x.previousElementSibling;
+if(t&&t.classList.contains('tiiv'))t.hidden=AS.selko})}
+sovellaSelko();
+
+// --- Suodatus: luokka, piilotetut aiheet ja mediat, luetut, haku ---
+let luokka='Kaikki',piilota=jget('uk_piilota',false),haku='';
+const luetut=new Set(jget('uk_luetut',[]));
+function jarjesta(){const ank=$('#kortit');if(!ank)return;const k=$$('#kortit article');
+const v=x=>AS.aiheet[x.dataset.l]==='fav'?0:1;k.sort((a,b)=>v(a)-v(b)||(+a.dataset.i)-(+b.dataset.i));
+k.forEach(x=>ank.appendChild(x))}
+function paivita(){let n=0;const q=haku.toLowerCase();
+$$('article').forEach(a=>{const m=a.dataset.m.split('|');
+const nak=(luokka==='Kaikki'||a.dataset.l===luokka)&&AS.aiheet[a.dataset.l]!=='pois'
+&&m.some(x=>!AS.pois.has(x))&&!(piilota&&a.classList.contains('luettu'))
+&&(!q||a.textContent.toLowerCase().includes(q));
+a.style.display=nak?'':'none';if(nak)n++});
+let mn=0;$$('#muut li').forEach(l=>{const nak=!AS.pois.has(l.dataset.m)&&(!q||l.textContent.toLowerCase().includes(q));
+l.style.display=nak?'':'none';if(nak)mn++});
+const mu=$('#muut');if(mu){$('#muut-n').textContent=mn;mu.hidden=!mn;if(q&&mn){if(!mu.open){mu.open=true;mu.dataset.haku='1'}}
+else if(mu.dataset.haku){mu.open=false;delete mu.dataset.haku}}
+const t=$('.tyhja');if(t)t.style.display=n||(q&&mn)?'none':'block';
+const p=$('.piilota');if(p)p.classList.toggle('on',piilota);
+$$('.suodattimet button[data-l]').forEach(b=>b.hidden=AS.aiheet[b.dataset.l]==='pois')}
+$$('.suodattimet button[data-l]').forEach(b=>b.onclick=()=>{luokka=b.dataset.l;
+$$('.suodattimet button[data-l]').forEach(x=>x.classList.toggle('on',x===b));paivita()});
+const pb=$('.piilota');if(pb)pb.onclick=()=>{piilota=!piilota;ls.set('uk_piilota',JSON.stringify(piilota));paivita();
+if(piilota)pb.parentNode.scrollTo({left:0,behavior:'smooth'})};
+
+// --- Luetut: linkin avaaminen tai pyyhkäisy merkitsee jutun luetuksi ---
+function merkitse(a,luettu){avaimet(a).forEach(k=>luettu?luetut.add(k):luetut.delete(k));
+ls.set('uk_luetut',JSON.stringify([...luetut].slice(-1500)));a.classList.toggle('luettu',luettu)}
+$$('article').forEach(a=>{if(avaimet(a).some(k=>luetut.has(k)))a.classList.add('luettu');
+a.querySelectorAll('a').forEach(l=>l.addEventListener('click',()=>{merkitse(a,true);setTimeout(paivita,400)}));
+let x0=null,y0=0,dx=0,vaaka=false;
+a.addEventListener('touchstart',e=>{const t=e.touches[0];x0=t.clientX;y0=t.clientY;dx=0;vaaka=false;
+a.style.transition='none'},{passive:true});
+a.addEventListener('touchmove',e=>{if(x0===null)return;const t=e.touches[0];dx=t.clientX-x0;
+if(!vaaka&&Math.abs(dx)>12&&Math.abs(dx)>Math.abs(t.clientY-y0)*1.5)vaaka=true;
+if(vaaka)a.style.transform=`translateX(${dx}px)`},{passive:true});
+a.addEventListener('touchend',()=>{a.style.transition='transform .2s';
+if(vaaka&&Math.abs(dx)>90){merkitse(a,!a.classList.contains('luettu'));
+a.style.transform=`translateX(${dx>0?110:-110}%)`;
+setTimeout(()=>{a.style.transition='none';a.style.transform='';paivita()},220)}
+else a.style.transform='';x0=null});});
+
+// --- Uusi-merkinnät: juttu on uusi, jos siinä on linkki, jota et ole ennen nähnyt ---
+(()=>{const raw=ls.get('uk_nahdyt');const nahdyt=new Set(raw?JSON.parse(raw):[]);const kaikki=[];let uusia=0;
+$$('article').forEach(a=>{const k=avaimet(a);kaikki.push(...k);
+if(raw&&k.some(x=>!nahdyt.has(x))){uusia++;a.querySelector('.meta').insertAdjacentHTML('afterbegin',
+'<span class="tag uusi">Uusi</span>')}});
+if(uusia)$('.paiva').insertAdjacentText('beforeend',` · ${uusia} uutta`);
+const tallenna=()=>ls.set('uk_nahdyt',JSON.stringify([...new Set([...nahdyt,...kaikki])].slice(-1500)));
+addEventListener('pagehide',tallenna);
+document.addEventListener('visibilitychange',()=>{if(document.hidden)tallenna()});})();
+jarjesta();paivita();
+
+// --- Asetuspaneeli ---
+(()=>{const el=$('#asetukset'),D=data('asetus-data');if(!el||!D)return;const root=document.documentElement;
+function sovella(){if(AS.teema==='auto')delete root.dataset.theme;else root.dataset.theme=AS.teema;
+root.style.setProperty('--z',AS.zoom)}
+function piirra(){el.querySelectorAll('[data-selko]').forEach(b=>b.classList.toggle('on',(b.dataset.selko==='1')===AS.selko));
+el.querySelectorAll('[data-teema]').forEach(b=>b.classList.toggle('on',b.dataset.teema===AS.teema));
+$('#as-koko').textContent=Math.round(AS.zoom*100)+' %';
+$('#as-aiheet').innerHTML=D.luokat.map(l=>{const t=AS.aiheet[l]||'';
+return `<button class="chip ${t}" data-a="${esc(l)}">${t==='fav'?'⭐ ':t==='pois'?'🚫 ':''}${esc(l)}</button>`}).join('');
+$('#as-mediat').innerHTML=D.mediat.map(m=>{const pois=AS.pois.has(m);
+return `<button class="chip ${pois?'pois':'on'}" data-m="${esc(m)}">${pois?'🚫 ':'✓ '}${esc(m)}</button>`}).join('');
+el.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{const l=b.dataset.a,t=AS.aiheet[l]||'';
+const s={'':'fav',fav:'pois',pois:''}[t];if(s)AS.aiheet[l]=s;else delete AS.aiheet[l];
+ls.set('uk_aiheet',JSON.stringify(AS.aiheet));jarjesta();paivita();piirra()});
+el.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{const m=b.dataset.m;
+AS.pois.has(m)?AS.pois.delete(m):AS.pois.add(m);ls.set('uk_mediat_pois',JSON.stringify([...AS.pois]));paivita();piirra()})}
+el.querySelectorAll('[data-selko]').forEach(b=>b.onclick=()=>{AS.selko=b.dataset.selko==='1';
+ls.set('uk_selko',AS.selko?'1':'0');sovellaSelko();piirra()});
+el.querySelectorAll('[data-teema]').forEach(b=>b.onclick=()=>{AS.teema=b.dataset.teema;ls.set('uk_teema',AS.teema);sovella();piirra()});
+$('#as-pienempi').onclick=()=>{AS.zoom=Math.max(.8,+(AS.zoom-.1).toFixed(1));ls.set('uk_zoom',AS.zoom);sovella();piirra()};
+$('#as-isompi').onclick=()=>{AS.zoom=Math.min(1.6,+(AS.zoom+.1).toFixed(1));ls.set('uk_zoom',AS.zoom);sovella();piirra()};
+const avaa=$('#avaa-asetukset');if(avaa)avaa.onclick=()=>{el.hidden=!el.hidden;if(!el.hidden)el.scrollIntoView({behavior:'smooth',block:'start'})};
+$('#sulje-asetukset').onclick=()=>{el.hidden=true};
+sovella();piirra()})();
+
+// --- Haku: tämän päivän jutut ja arkisto ---
+(()=>{const i=$('#haku'),out=$('#hakutulokset');if(!i)return;let D=null,ajastin;
+const sivulla=new Set($$('article a,#muut a').map(a=>a.getAttribute('href')));
+i.addEventListener('input',()=>{clearTimeout(ajastin);ajastin=setTimeout(async()=>{haku=i.value.trim();paivita();
+const q=haku.toLowerCase();if(q.length<3){out.hidden=true;return}
+if(!D){try{D=await(await fetch(i.dataset.src)).json()}catch(e){D=[]}}
+const os=D.filter(r=>!sivulla.has(r.l)&&(r.o+' '+r.t).toLowerCase().includes(q)).slice(0,15);
+out.hidden=false;out.innerHTML=`<h3>Arkistosta (${os.length})</h3>`+(os.length?'<ul>'+os.map(r=>
+`<li><time>${pvm(r.p)}</time><a href="${esc(r.l)}" target="_blank" rel="noopener">${esc(r.o)}</a></li>`).join('')+'</ul>'
+:'<p class="selite">Ei osumia arkistossa.</p>')},250)})})();
+
+// --- Kuuntele: koko kooste tai viisi tärkeintä ---
+(()=>{const bs=[$('#kuuntele'),$('#top5')].filter(Boolean);if(!bs.length)return;
+if(!('speechSynthesis' in window)){bs.forEach(b=>b.remove());return}
+const s=speechSynthesis;const lepo=new Map(bs.map(b=>[b,b.textContent]));
+const nollaa=()=>bs.forEach(b=>{b.textContent=lepo.get(b)});
+const nakyvat=()=>$$('article').filter(a=>a.style.display!=='none');
+const naky=sel=>[...document.querySelectorAll(sel)].filter(x=>!x.hidden).map(x=>x.textContent).join(' ');
+const teksti=a=>a.querySelector('h2').textContent+'. '+[...a.querySelectorAll('p.teksti')].filter(x=>!x.hidden).map(x=>x.textContent).join(' ');
+bs.forEach(b=>b.onclick=()=>{if(s.speaking||s.pending){s.cancel();nollaa();return}
+const osat=b.id==='top5'?['Päivän viisi tärkeintä uutista.',...nakyvat().slice(0,5).map(teksti)]
+:[naky('.katsaus>span'),...nakyvat().map(teksti)];
+const v=s.getVoices().find(v=>(v.lang||'').toLowerCase().startsWith('fi'));
+osat.forEach((t,i)=>{const u=new SpeechSynthesisUtterance(t);u.lang='fi-FI';if(v)u.voice=v;
+if(i===osat.length-1)u.onend=nollaa;s.speak(u)});b.textContent='⏹ Lopeta'});
+s.getVoices();})();
+
+// --- Asenna sovellukseksi ---
+(()=>{let ev=null;const b=$('#asenna');if(!b)return;
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();ev=e;b.hidden=false});
+b.onclick=async()=>{if(!ev)return;ev.prompt();await ev.userChoice;ev=null;b.hidden=true};
+if('serviceWorker' in navigator&&document.body.dataset.sw)navigator.serviceWorker.register(document.body.dataset.sw).catch(()=>{});})();
+
+// --- Pörssisähkö ---
+(()=>{const el=$('#sahko'),D=data('sahko-data');if(!el||!D)return;
+const f=new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Helsinki',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',hour12:false});
+const osa=Object.fromEntries(f.formatToParts(new Date()).map(p=>[p.type,p.value]));
+const tanaan=`${osa.year}-${osa.month}-${osa.day}`,tunti=+osa.hour%24;
+const huom=new Date(Date.parse(tanaan+'T12:00:00Z')+864e5).toISOString().slice(0,10);
+const pv=[[tanaan,'Tänään'],[huom,'Huomenna']].filter(([d])=>D[d]);
+if(!pv.length){el.remove();const b=$('#nayta-sahko');if(b)b.remove();return}
+const fmt=x=>x.toFixed(1).replace('.',',');
+let valittu=pv[0][0];
+function piirra(){const h=D[valittu];const ok=h.map((p,i)=>[p,i]).filter(([p])=>p!==null);
+const max=Math.max(1,...ok.map(([p])=>p));const ka=ok.reduce((s,[p])=>s+p,0)/ok.length;
+const min=ok.reduce((a,b)=>b[0]<a[0]?b:a),mx=ok.reduce((a,b)=>b[0]>a[0]?b:a);
+const onTanaan=valittu===tanaan&&h[tunti]!==null;
+const nappi=pv.length>1?pv.map(([d,n])=>`<button class="nappi pieni ${d===valittu?'on':''}" data-d="${d}">${n}</button>`).join(' '):'';
+el.innerHTML=`<h3><span>⚡ Pörssisähkö</span><span>${nappi}</span></h3>
+${onTanaan?`<div class="sahko-nyt">${fmt(h[tunti])} <small>c/kWh nyt</small></div>`:`<div class="sahko-nyt">${fmt(ka)} <small>c/kWh keskihinta</small></div>`}
+<div class="kaavio">${h.map((p,i)=>p===null?'<i style="height:0"></i>':
+`<i class="${p<5?'':p<15?'k':'x'} ${onTanaan&&i===tunti?'nyt':''}" style="height:${Math.max(2,Math.max(0,p)/max*100)}%" title="klo ${i}: ${fmt(p)} c"></i>`).join('')}</div>
+<div class="akseli"><span>0</span><span>6</span><span>12</span><span>18</span><span>23</span></div>
+<div class="sahko-tiedot">Halvin klo ${min[1]} (${fmt(min[0])} c) · Kallein klo ${mx[1]} (${fmt(mx[0])} c) · Keskihinta ${fmt(ka)} c</div>
+<p class="selite">Tuntikeskiarvot, c/kWh sis. alv. Huomisen hinnat julkaistaan yleensä iltapäivällä.</p>`;
+el.querySelectorAll('button[data-d]').forEach(b=>b.onclick=()=>{valittu=b.dataset.d;piirra()})}
+piirra()})();
+
+// --- Lähiuutiset ja liikennetiedotteet ---
+(()=>{const el=$('#paik'),D=data('paik-data')||{},L=data('liikenne-data')||[];if(!el)return;
+const alueet=Object.keys(D).sort((a,b)=>a.localeCompare(b,'fi'));let alue=ls.get('uk_alue');
+const VARTALO={'Uusimaa':'Uudenmaa','Lappi':'Lapin','Satakunta':'Satakunn','Varsinais-Suomi':'Varsinais-Suom','Keski-Suomi':'Keski-Suom'};
+const km=(a,b,c,d)=>{const r=Math.PI/180,x=Math.sin((c-a)*r/2)**2+Math.cos(a*r)*Math.cos(c*r)*Math.sin((d-b)*r/2)**2;return 12742*Math.asin(Math.sqrt(x))};
+const klo=a=>a?new Date(a).toLocaleTimeString('fi-FI',{hour:'2-digit',minute:'2-digit',timeZone:'Europe/Helsinki'}):'';
+function lahella(x){const v=alue&&(VARTALO[alue]||alue);
+if(v&&x.al.some(n=>n.startsWith(alue)||n.startsWith(v)))return true;
+const p=jget('uk_paikka',null);return !!(p&&x.p&&km(p.lat,p.lon,x.p[1],x.p[0])<50)}
+function piirra(){const opt=alueet.map(a=>`<option ${a===alue?'selected':''}>${esc(a)}</option>`).join('');
+const lista=alue&&D[alue]?'<ul>'+D[alue].map(u=>`<li><time>${klo(u.a)}</time><a href="${esc(u.l)}" target="_blank" rel="noopener">${esc(u.o)}</a></li>`).join('')+'</ul>'
+:'<p class="selite">Valitse maakunta, niin näet Ylen alueuutiset ja alueen liikennetiedotteet. Valinta tallentuu vain tähän selaimeen.</p>';
+const lt=L.filter(lahella).slice(0,8);
+const liik=(alue||jget('uk_paikka',null))?`<h4>🚧 Liikennetiedotteet</h4>`+(lt.length?'<ul class="liikenne">'+lt.map(x=>
+`<li><b>${esc(x.o)}</b>${x.t?`<br><span>${esc(x.t)}</span>`:''}</li>`).join('')+'</ul>'
+:'<p class="selite">Ei voimassa olevia liikennetiedotteita alueella.</p>')+'<p class="selite">Lähde: Fintraffic / Digitraffic</p>':'';
+el.innerHTML=`<h3><span>📍 Lähiuutiset</span><select><option value="">Valitse maakunta</option>${opt}</select></h3>${lista}${liik}`;
+el.querySelector('select').onchange=e=>{alue=e.target.value;ls.set('uk_alue',alue);piirra()}}
+piirra()})();
+
+// --- Sää (Open-Meteo, Ilmatieteen laitos, NOAA, RainViewer). Asetukset ja paikat tallentuvat vain tähän selaimeen. ---
+const WMO={0:['☀️','Selkeää'],1:['🌤️','Enimmäkseen selkeää'],2:['⛅','Puolipilvistä'],
+3:['☁️','Pilvistä'],45:['🌫️','Sumua'],48:['🌫️','Huurresumua'],51:['🌦️','Heikkoa tihkua'],
+53:['🌦️','Tihkusadetta'],55:['🌧️','Voimakasta tihkua'],56:['🌧️','Jäätävää tihkua'],
+57:['🌧️','Jäätävää tihkua'],61:['🌦️','Heikkoa sadetta'],63:['🌧️','Sadetta'],
+65:['🌧️','Voimakasta sadetta'],66:['🌧️','Jäätävää sadetta'],67:['🌧️','Jäätävää sadetta'],
+71:['🌨️','Heikkoa lumisadetta'],73:['🌨️','Lumisadetta'],75:['❄️','Runsasta lumisadetta'],
+77:['🌨️','Lumijyväsiä'],80:['🌦️','Sadekuuroja'],81:['🌧️','Sadekuuroja'],
+82:['⛈️','Rankkoja kuuroja'],85:['🌨️','Lumikuuroja'],86:['❄️','Runsaita lumikuuroja'],
+95:['⛈️','Ukkosta'],96:['⛈️','Ukkosta ja raetta'],99:['⛈️','Ukkosta ja raetta']};
+const YO={0:'🌙',1:'🌙',2:'☁️'};
+const ikoni=(k,paiva=1)=>(!paiva&&YO[k])||(WMO[k]||['🌡️'])[0];
+const PV=['su','ma','ti','ke','to','pe','la'];
+const SAA_OSIOT=[['nyt','Nyt'],['varoitukset','Säävaroitukset'],['sade','Sade seuraavat 2 h'],
+['liukkaus','Liukkausarvio'],['tunnit','Tuntiennuste 48 h'],['kayra','Lämpötilakäyrä'],
+['paivat','Päiväennuste 16 pv'],['aurinko','Aurinko ja valo'],['talvi','Lumi'],['ilma','Ilmanlaatu'],
+['siitepoly','Siitepöly'],['revontulet','Revontulet'],['tutka','Sadetutka']];
+const VAR=data('varoitukset-data')||[],KP=data('kp-data')||[];
+const saa=$('#saa');
+let SA=Object.assign({tuuli:'ms',piilo:[]},jget('uk_saa_as',{}));
+const tallSA=()=>ls.set('uk_saa_as',JSON.stringify(SA));
+function paikat(){let l=jget('uk_paikat',null);if(!l){const p=jget('uk_paikka',null);l=p?[p]:[];ls.set('uk_paikat',JSON.stringify(l))}return l}
+const r0=x=>Math.round(x),r1=x=>(Math.round(x*10)/10).toString().replace('.',',');
+const tuuli=v=>SA.tuuli==='kmh'?`${r0(v*3.6)} km/h`:`${r0(v)} m/s`;
+const ILM=['P','KO','I','KA','E','LO','L','LU'];
+const ilmansuunta=d=>ILM[Math.round(((d%360)+360)%360/45)%8];
+const nuoli=d=>`<span class="nuoli" style="transform:rotate(${d}deg)" title="${ilmansuunta(d)}">↓</span>`;
+const klo=s=>s.slice(11,16).replace(':','.');
+const pvNimi=s=>{const d=new Date(s.slice(0,10)+'T12:00:00Z');return `${PV[d.getUTCDay()]} ${d.getUTCDate()}.${d.getUTCMonth()+1}.`};
+const kesto=sek=>{const m=Math.round(sek/60);return `${Math.floor(m/60)} h ${m%60} min`};
+
+// Varoitukset: piste monikulmion sisällä
+function sisalla(lat,lon,p){let s=false;for(let i=0,j=p.length-1;i<p.length;j=i++){const[yi,xi]=p[i],[yj,xj]=p[j];
+if(((yi>lat)!==(yj>lat))&&(lon<(xj-xi)*(lat-yi)/(yj-yi)+xi))s=!s}return s}
+function varoituksetPaikalle(p){if(!p)return[];const n=(p.nimi||'').toLowerCase();
+return VAR.filter(v=>v.al.some(a=>a.n.toLowerCase()===n||(a.p.length>2&&sisalla(p.lat,p.lon,a.p))))}
+const VARIT={yellow:'#f2c200',orange:'#f07c00',red:'#d62828'};
+function merkitseVaroitukset(){const b=$('#nayta-saa');if(!b)return;const n=varoituksetPaikalle(jget('uk_paikka',null)).length;
+b.querySelector('.merkki')?.remove();if(n)b.insertAdjacentHTML('beforeend',` <span class="merkki">⚠️${n}</span>`)}
+merkitseVaroitukset();
+
+// Paikan lisäys
+function lomake(virhe){if(!saa)return;const l=paikat();
+saa.innerHTML=`<h3><span>🌤 Sää</span>${l.length?'<button class="linkkinappi" id="peru">Peruuta</button>':''}</h3>
+<form class="saa-lomake"><input name="p" placeholder="Paikkakunta, esim. Lakiala" autocomplete="off">
+<button class="nappi">Lisää</button><button type="button" class="nappi" id="gps">📍 Sijainti</button></form>
+${virhe?`<p class="selite">${virhe}</p>`:''}`;
+const pe=saa.querySelector('#peru');if(pe)pe.onclick=()=>naytaSaa(jget('uk_paikka',null)||l[0]);
+saa.querySelector('form').onsubmit=async ev=>{ev.preventDefault();const n=ev.target.p.value.trim();if(!n)return;
+try{const r=await(await fetch('https://geocoding-api.open-meteo.com/v1/search?count=1&language=fi&name='+encodeURIComponent(n))).json();
+if(!r.results||!r.results.length)return lomake('Paikkakuntaa ei löytynyt.');
+const x=r.results[0];tallennaPaikka({lat:x.latitude,lon:x.longitude,nimi:x.name})}catch(e){lomake('Haku epäonnistui.')}};
+saa.querySelector('#gps').onclick=()=>{if(!navigator.geolocation)return lomake('Sijainti ei ole käytettävissä.');
+navigator.geolocation.getCurrentPosition(p=>tallennaPaikka({lat:p.coords.latitude,lon:p.coords.longitude,nimi:'Oma sijainti'}),
+()=>lomake('Sijaintia ei saatu. Kirjoita paikkakunta.'))};}
+function tallennaPaikka(p){const l=paikat().filter(x=>x.nimi!==p.nimi);l.push(p);ls.set('uk_paikat',JSON.stringify(l.slice(-6)));
+valitse(p)}
+function valitse(p){ls.set('uk_paikka',JSON.stringify(p));merkitseVaroitukset();naytaSaa(p)}
+
+// Liukkausarvio tunneittain
+function liukkaus(h,i0){let paras=null;const tulos=[];
+for(let i=i0;i<Math.min(i0+24,h.time.length);i++){const t=h.temperature_2m[i],sade=h.rain[i]||0,lumi=h.snowfall[i]||0,k=h.weather_code[i];
+let taso=0,syy='';
+if([56,57,66,67].includes(k)){taso=3;syy='jäätävää sadetta'}
+else if(sade>0.05&&t<=1&&t>=-4){taso=3;syy='vesisade jäätyy maahan'}
+else{let markaa=false;for(let j=Math.max(0,i-6);j<i;j++)if((h.rain[j]||0)>0.05&&h.temperature_2m[j]>0.5)markaa=true;
+if(markaa&&t<0){taso=2;syy='märät pinnat jäätyvät'}
+else if(lumi>0&&t>-1&&t<1.5){taso=2;syy='sohjoa ja märkää lunta'}
+else if(t>-1&&t<1&&h.relative_humidity_2m[i]>92){taso=1;syy='lämpötila nollan tuntumassa, kosteaa'}}
+if(taso)tulos.push({t:h.time[i],taso,syy})}
+return tulos}
+
+// Revontulet
+function revontulet(p,h,i0){const vaadittu=Math.max(0.5,Math.min(9,1+(69-p.lat)*0.39));const nyt=Date.now();
+const jaksot=KP.filter(r=>Date.parse(r.t)+3*36e5>nyt).slice(0,16).map(r=>{const alku=Date.parse(r.t);
+const loc=new Date(alku).toLocaleString('sv-SE',{timeZone:'Europe/Helsinki'}).replace(' ','T').slice(0,13);
+const idx=h.time.findIndex(x=>x.slice(0,13)===loc);const pimea=idx>=0?h.is_day[idx]===0:true;const pilvi=idx>=0?h.cloud_cover[idx]:null;
+const ero=r.kp-vaadittu;let arvio=ero>=1?'hyvä':ero>=0?'mahdollinen':ero>=-1?'pieni':'epätodennäköinen';
+return{alku,loc,kp:r.kp,pimea,pilvi,arvio,taso:ero>=1?3:ero>=0?2:ero>=-1?1:0}});
+return{vaadittu,jaksot}}
+
+// Sadetutka (Leaflet + RainViewer), ladataan vain kun osio näkyy
+let tutkaKartta=null,tutkaAjastin=null;
+function lataaLeaflet(){if(window.L)return Promise.resolve();return new Promise((ok,ei)=>{
+const c=document.createElement('link');c.rel='stylesheet';c.href='https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css';document.head.appendChild(c);
+const s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js';s.onload=ok;s.onerror=ei;document.head.appendChild(s)})}
+async function tutka(p){const el=$('#tutka');if(!el)return;clearInterval(tutkaAjastin);
+try{await lataaLeaflet();const d=await(await fetch('https://api.rainviewer.com/public/weather-maps.json')).json();
+const kehykset=(d.radar&&d.radar.past||[]).concat(d.radar&&d.radar.nowcast||[]);if(!kehykset.length)throw 0;
+if(tutkaKartta){tutkaKartta.remove();tutkaKartta=null}
+const m=L.map(el,{zoomControl:true,attributionControl:true}).setView([p.lat,p.lon],7);tutkaKartta=m;
+L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:12,attribution:'© OpenStreetMap'}).addTo(m);
+L.circleMarker([p.lat,p.lon],{radius:5,color:'#0b6e4f',fillOpacity:1}).addTo(m);
+const kerrokset=kehykset.map(k=>L.tileLayer(`${d.host}${k.path}/256/{z}/{x}/{y}/2/1_1.png`,{opacity:0,maxNativeZoom:7,maxZoom:12,
+attribution:'<a href="https://www.rainviewer.com/" target="_blank" rel="noopener">RainViewer</a>'}).addTo(m));
+let i=kehykset.length-1;const aika=$('#tutka-aika'),liuku=$('#tutka-liuku'),toista=$('#tutka-toista');
+liuku.max=kehykset.length-1;
+const nayta=n=>{kerrokset.forEach((k,j)=>k.setOpacity(j===n?.7:0));i=n;liuku.value=n;
+const t=new Date(kehykset[n].time*1000);aika.textContent=t.toLocaleTimeString('fi-FI',{hour:'2-digit',minute:'2-digit',timeZone:'Europe/Helsinki'})+(kehykset[n].time*1000>Date.now()?' (ennuste)':'')};
+nayta(i);liuku.oninput=()=>{clearInterval(tutkaAjastin);toista.textContent='▶';nayta(+liuku.value)};
+toista.onclick=()=>{if(toista.textContent==='⏸'){clearInterval(tutkaAjastin);toista.textContent='▶';return}
+toista.textContent='⏸';tutkaAjastin=setInterval(()=>nayta((i+1)%kehykset.length),600)};
+setTimeout(()=>m.invalidateSize(),100)}catch(e){el.innerHTML='<p class="selite">Sadetutkaa ei saatu ladattua.</p>'}}
+
+// SVG-käyrä: tuntilämpötila ja sade
+function kayra(h,i0){const n=Math.min(48,h.time.length-i0);if(n<2)return'';const W=640,H=200,ala=28,yla=24;
+const T=h.temperature_2m.slice(i0,i0+n),S=h.precipitation.slice(i0,i0+n);
+const mn=Math.floor(Math.min(...T))-1,mx=Math.ceil(Math.max(...T))+1,smx=Math.max(2,...S);
+const x=i=>i*(W/(n-1)),y=t=>yla+(H-ala-yla)*(1-(t-mn)/(mx-mn));
+const viiva=T.map((t,i)=>`${i?'L':'M'}${x(i).toFixed(1)},${y(t).toFixed(1)}`).join('');
+const palkit=S.map((s,i)=>s>0?`<rect x="${(x(i)-4).toFixed(1)}" y="${(H-ala-(s/smx)*(H-ala-yla)*.6).toFixed(1)}" width="8" height="${((s/smx)*(H-ala-yla)*.6).toFixed(1)}" class="k-sade"/>`:'').join('');
+const nolla=mn<0&&mx>0?`<line x1="0" x2="${W}" y1="${y(0)}" y2="${y(0)}" class="k-nolla"/>`:'';
+const tekstit=T.map((t,i)=>i%6===0?`<text x="${x(i)}" y="${H-6}" class="k-akseli">${klo(h.time[i0+i])}</text><text x="${x(i)}" y="${y(t)-6}" class="k-arvo">${r0(t)}°</text>`:'').join('');
+const kesk=T.map((t,i)=>h.time[i0+i].slice(11,13)==='00'&&i?`<line x1="${x(i)}" x2="${x(i)}" y1="${yla}" y2="${H-ala}" class="k-yo"/>`:'').join('');
+return `<svg viewBox="-12 0 ${W+24} ${H}" class="kayra" role="img" aria-label="Lämpötila ja sade 48 tuntia">${kesk}${nolla}${palkit}<path d="${viiva}" class="k-viiva"/>${tekstit}</svg>
+<p class="selite">Viiva: lämpötila · palkit: sade (mm/h, suurin ${r1(smx)} mm) · pystyviiva: keskiyö</p>`}
+
+const AQI=[[20,'Hyvä','#2f9e6b'],[40,'Tyydyttävä','#8bbf3f'],[60,'Kohtalainen','#e0bd4a'],[80,'Huono','#f07c00'],[100,'Erittäin huono','#d62828'],[1e9,'Äärimmäisen huono','#7a1f5c']];
+const SIITE=[['alder_pollen','Leppä',10,100],['birch_pollen','Koivu',10,100],['grass_pollen','Heinä',10,30],['mugwort_pollen','Pujo',10,30],['ragweed_pollen','Tuoksukki',5,20]];
+const taso=(v,a,b)=>v==null?'–':v<1?'ei':v<a?'vähäinen':v<b?'kohtalainen':'runsas';
+
+async function naytaSaa(p){if(!saa)return;if(!p){lomake();return}
+saa.innerHTML='<h3>🌤 Sää</h3><p class="selite">Haetaan…</p>';
+const u=`https://api.open-meteo.com/v1/forecast?latitude=${p.lat}&longitude=${p.lon}&timezone=auto&wind_speed_unit=ms&past_days=1&forecast_days=16`+
+'&current=temperature_2m,apparent_temperature,relative_humidity_2m,dew_point_2m,pressure_msl,cloud_cover,precipitation,weather_code,wind_speed_10m,wind_direction_10m,wind_gusts_10m,is_day'+
+'&minutely_15=precipitation&forecast_minutely_15=12'+
+'&hourly=temperature_2m,apparent_temperature,relative_humidity_2m,precipitation_probability,precipitation,rain,snowfall,snow_depth,weather_code,cloud_cover,visibility,wind_speed_10m,wind_direction_10m,wind_gusts_10m,uv_index,is_day'+
+'&daily=weather_code,temperature_2m_max,temperature_2m_min,apparent_temperature_min,sunrise,sunset,daylight_duration,sunshine_duration,uv_index_max,precipitation_sum,snowfall_sum,precipitation_probability_max,wind_speed_10m_max,wind_gusts_10m_max,wind_direction_10m_dominant';
+const ua=`https://air-quality-api.open-meteo.com/v1/air-quality?latitude=${p.lat}&longitude=${p.lon}&timezone=auto&forecast_days=4`+
+'&current=european_aqi,pm2_5,pm10,ozone,nitrogen_dioxide,'+SIITE.map(s=>s[0]).join(',')+'&hourly='+SIITE.map(s=>s[0]).join(',');
+let d,aq=null;
+try{const [r1_,r2_]=await Promise.allSettled([fetch(u).then(r=>{if(!r.ok)throw r.status;return r.json()}),fetch(ua).then(r=>r.ok?r.json():null)]);
+if(r1_.status!=='fulfilled')throw r1_.reason;d=r1_.value;aq=r2_.status==='fulfilled'?r2_.value:null}
+catch(e){saa.innerHTML=`<h3>🌤 Sää</h3><p class="selite">Säätä ei saatu haettua${e===429?' (palvelu ruuhkautunut, yritä hetken päästä)':''}.</p><button class="nappi pieni" id="uudelleen">Yritä uudelleen</button>`;
+saa.querySelector('#uudelleen').onclick=()=>naytaSaa(p);return}
+const c=d.current,h=d.hourly,D=d.daily,nytT=c.time.slice(0,13);
+let i0=h.time.findIndex(t=>t.slice(0,13)>=nytT);if(i0<0)i0=0;
+const t0=D.time.findIndex(t=>t===c.time.slice(0,10));const td=t0<0?0:t0;
+const osat={};const nakyy=k=>!SA.piilo.includes(k);
+// Nyt
+{const [,tx]=WMO[c.weather_code]||['',''];const nak=h.visibility[i0];
+osat.nyt=`<div class="saa-nyt"><span class="saa-ikoni">${ikoni(c.weather_code,c.is_day)}</span><div><div class="saa-lampo">${r1(c.temperature_2m)}°</div>
+<div class="saa-teksti">${tx} · tuntuu ${r0(c.apparent_temperature)}°</div></div></div>
+<div class="arvot"><div><span>Tuuli</span><b>${nuoli(c.wind_direction_10m)} ${tuuli(c.wind_speed_10m)}</b><small>puuskat ${tuuli(c.wind_gusts_10m)} · ${ilmansuunta(c.wind_direction_10m)}</small></div>
+<div><span>Kosteus</span><b>${r0(c.relative_humidity_2m)} %</b><small>kastepiste ${r0(c.dew_point_2m)}°</small></div>
+<div><span>Ilmanpaine</span><b>${r0(c.pressure_msl)} hPa</b><small>merenpinnan tasolla</small></div>
+<div><span>Pilvisyys</span><b>${r0(c.cloud_cover)} %</b><small>${nak!=null?'näkyvyys '+(nak>=10000?'yli 10 km':r1(nak/1000)+' km'):''}</small></div>
+<div><span>Sade nyt</span><b>${r1(c.precipitation)} mm</b><small>${h.precipitation_probability[i0]!=null?'todennäk. '+h.precipitation_probability[i0]+' %':''}</small></div>
+<div><span>Tänään</span><b>${r0(D.temperature_2m_min[td])}…${r0(D.temperature_2m_max[td])}°</b><small>sade ${r1(D.precipitation_sum[td])} mm</small></div></div>`}
+// Varoitukset
+{const v=varoituksetPaikalle(p);const fmt=s=>{const t=new Date(s);return t.toLocaleString('fi-FI',{weekday:'short',hour:'2-digit',minute:'2-digit',timeZone:'Europe/Helsinki'})};
+osat.varoitukset=v.length?v.map(x=>`<div class="varoitus" style="--vari:${VARIT[x.c]||'#999'}"><b>${esc(x.o)}</b><span>${esc(x.t)}</span>
+${x.v?`<small>${esc(x.v)}</small>`:''}<small>${x.a?fmt(x.a):''} – ${x.e?fmt(x.e):''}</small></div>`).join('')
+:'<p class="ok">✓ Ei voimassa olevia varoituksia tällä paikalla.</p>';
+osat.varoitukset+=`<p class="selite">Lähde: <a href="https://www.ilmatieteenlaitos.fi/varoitukset" target="_blank" rel="noopener">Ilmatieteen laitos</a> · Koko maassa ${VAR.length} varoitusta.</p>`}
+// Sade 2 h
+{const m=d.minutely_15;if(m&&m.time){let j0=m.time.findIndex(t=>t>=c.time.slice(0,16));if(j0<0)j0=0;
+const S=m.precipitation.slice(j0,j0+8),T=m.time.slice(j0,j0+8);const sataa=S[0]>0.02;let teksti;
+const muutos=S.findIndex(s=>(s>0.02)!==sataa);
+if(S.every(s=>s<=0.02))teksti='Ei sadetta seuraavan kahden tunnin aikana.';
+else if(sataa)teksti=muutos>0?`Sade lakkaa noin klo ${klo(T[muutos])}.`:'Sade jatkuu ainakin kaksi tuntia.';
+else teksti=`Sade alkaa noin klo ${klo(T[muutos])}.`;
+const smx=Math.max(.5,...S);
+osat.sade=`<p class="iso-teksti">${teksti}</p><div class="minuutit">${S.map((s,i)=>`<div><i style="height:${Math.max(2,s/smx*100)}%"></i><small>${klo(T[i])}</small></div>`).join('')}</div>
+<p class="selite">Sade millimetreinä vartin jaksoissa. Suomessa arvio perustuu tuntiennusteeseen, joten aika on likimääräinen.</p>`}}
+// Liukkaus
+{const l=liukkaus(h,i0);if(!l.length)osat.liukkaus='<p class="ok">✓ Ei erityistä liukkausriskiä seuraavan vuorokauden aikana.</p>';
+else{const mx=Math.max(...l.map(x=>x.taso));const nimi=['','pieni','kohtalainen','suuri'][mx];const ek=l.find(x=>x.taso===mx);
+const syyt=[...new Set(l.filter(x=>x.taso===mx).map(x=>x.syy))].join(', ');
+osat.liukkaus=`<div class="varoitus" style="--vari:${['','#f2c200','#f07c00','#d62828'][mx]}"><b>Liukkausriski ${nimi} noin klo ${klo(ek.t)} alkaen</b><span>Syy: ${syyt}.</span>
+<small>Riskitunteja seuraavan vuorokauden aikana ${l.length}.</small></div>`}
+osat.liukkaus+='<p class="selite">Oma arvio sääennusteesta, ei virallinen varoitus. Tarkista viralliset varoitukset yltä.</p>'}
+// Tunnit
+osat.tunnit=`<div class="tunnit">${h.time.slice(i0,i0+48).map((t,k)=>{const i=i0+k;const keski=t.slice(11,13)==='00';
+return `<div class="${keski?'uusi-pv':''}"><small>${keski?pvNimi(t):klo(t)}</small><span class="ti">${ikoni(h.weather_code[i],h.is_day[i])}</span><b>${r0(h.temperature_2m[i])}°</b>
+<small class="sade-pros">${h.precipitation_probability[i]??0} %</small><small>${h.precipitation[i]?r1(h.precipitation[i])+' mm':'&nbsp;'}</small>
+<small>${nuoli(h.wind_direction_10m[i])} ${SA.tuuli==='kmh'?r0(h.wind_speed_10m[i]*3.6):r0(h.wind_speed_10m[i])}</small></div>`}).join('')}</div>
+<p class="selite">Lämpötila · sateen todennäköisyys · sademäärä · tuuli (${SA.tuuli==='kmh'?'km/h':'m/s'}). Vieritä sivulle.</p>`;
+// Käyrä
+osat.kayra=kayra(h,i0);
+// Päivät
+{const N=D.time.length;const mn=Math.min(...D.temperature_2m_min.slice(td)),mx=Math.max(...D.temperature_2m_max.slice(td));const lev=Math.max(1,mx-mn);
+osat.paivat=`<div class="paivat">${D.time.slice(td).map((t,k)=>{const i=td+k;const a=(D.temperature_2m_min[i]-mn)/lev*100,b=(D.temperature_2m_max[i]-mn)/lev*100;
+return `<div class="pv-rivi"><span class="pv">${k===0?'Tänään':pvNimi(t)}</span><span class="ti">${ikoni(D.weather_code[i])}</span>
+<span class="min">${r0(D.temperature_2m_min[i])}°</span><span class="vali"><i style="left:${a}%;width:${Math.max(3,b-a)}%"></i></span><span class="max">${r0(D.temperature_2m_max[i])}°</span>
+<span class="pv-sade">${D.precipitation_sum[i]>=0.1?r1(D.precipitation_sum[i])+' mm':''}${D.precipitation_probability_max[i]!=null?` <small>${D.precipitation_probability_max[i]} %</small>`:''}</span>
+<span class="pv-tuuli">${nuoli(D.wind_direction_10m_dominant[i])} ${SA.tuuli==='kmh'?r0(D.wind_speed_10m_max[i]*3.6):r0(D.wind_speed_10m_max[i])}<small>/${SA.tuuli==='kmh'?r0(D.wind_gusts_10m_max[i]*3.6):r0(D.wind_gusts_10m_max[i])}</small></span></div>`}).join('')}</div>
+<p class="selite">Alin ja ylin lämpötila · sademäärä ja suurin todennäköisyys · tuuli/puuskat (${SA.tuuli==='kmh'?'km/h':'m/s'}). Kaukaiset päivät ovat suuntaa antavia.</p>`}
+// Aurinko
+{const nousu=D.sunrise[td],lasku=D.sunset[td],pit=D.daylight_duration[td],eilen=td>0?D.daylight_duration[td-1]:null,huom=D.daylight_duration[td+1];
+const muut=eilen!=null?Math.round((pit-eilen)/60):null;let teksti;
+if(pit<60)teksti='Aurinko ei nouse tänään (kaamos).';else if(pit>86000)teksti='Aurinko ei laske tänään (yötön yö).';
+else teksti=`Aurinko nousee klo ${klo(nousu)} ja laskee klo ${klo(lasku)}.`;
+osat.aurinko=`<p class="iso-teksti">${teksti}</p><div class="arvot"><div><span>Päivän pituus</span><b>${kesto(pit)}</b>
+<small>${muut==null?'':muut===0?'sama kuin eilen':(muut>0?'+':'−')+Math.abs(muut)+' min eilisestä'}</small></div>
+<div><span>Huomenna</span><b>${huom!=null?kesto(huom):'–'}</b><small>${huom!=null?klo(D.sunrise[td+1])+'–'+klo(D.sunset[td+1]):''}</small></div>
+<div><span>Auringonpaistetta</span><b>${kesto(D.sunshine_duration[td]||0)}</b><small>ennuste tänään</small></div>
+<div><span>UV-indeksi</span><b>${D.uv_index_max[td]!=null?r1(D.uv_index_max[td]):'–'}</b><small>${D.uv_index_max[td]>=3?'suojaudu keskipäivällä':'ei suojaustarvetta'}</small></div></div>`}
+// Lumi
+{const lumi=h.snow_depth[i0];const sum3=D.snowfall_sum.slice(td,td+3).reduce((s,x)=>s+(x||0),0);
+const paivat=D.time.slice(td,td+7).map((t,k)=>{const v=D.snowfall_sum[td+k]||0;return v>=0.1?`<span class="chip">${k===0?'tänään':pvNimi(t)} ${r1(v)} cm</span>`:''}).join('');
+osat.talvi=`<div class="arvot"><div><span>Lumensyvyys</span><b>${lumi!=null?r0(lumi*100)+' cm':'–'}</b><small>mallin arvio</small></div>
+<div><span>Lunta tulossa</span><b>${r1(sum3)} cm</b><small>kolmen päivän aikana</small></div>
+<div><span>Kylmin tuntuma</span><b>${r0(Math.min(...D.apparent_temperature_min.slice(td,td+3)))}°</b><small>tuntuu kuin, 3 pv</small></div></div>
+${paivat?`<div class="chipit" style="margin-top:10px">${paivat}</div>`:'<p class="selite">Ei lumisadetta tiedossa viikon aikana.</p>'}`}
+// Ilmanlaatu ja siitepöly
+if(aq&&aq.current){const a=aq.current;const ind=a.european_aqi;const lk=AQI.find(x=>ind<x[0])||AQI[AQI.length-1];
+osat.ilma=`<div class="saa-nyt"><span class="aqi" style="background:${lk[2]}">${ind!=null?r0(ind):'–'}</span><div><b>${lk[1]}</b><div class="saa-teksti">Eurooppalainen ilmanlaatuindeksi</div></div></div>
+<div class="arvot"><div><span>Pienhiukkaset PM2.5</span><b>${r1(a.pm2_5)} µg/m³</b></div><div><span>Hengitettävät PM10</span><b>${r1(a.pm10)} µg/m³</b></div>
+<div><span>Otsoni</span><b>${r0(a.ozone)} µg/m³</b></div><div><span>Typpidioksidi</span><b>${r1(a.nitrogen_dioxide)} µg/m³</b></div></div>
+<p class="selite">Lähde: Open-Meteo / CAMS-malliennuste, ei mittausasemien tieto.</p>`;
+const ah=aq.hourly||{};const rivit=SIITE.filter(([k])=>a[k]!=null||(ah[k]||[]).some(v=>v!=null)).map(([k,n,x,y])=>{const mxv=Math.max(0,...(ah[k]||[]).filter(v=>v!=null));
+return `<span>${n}</span><b>${taso(a[k],x,y)}</b><small>nyt ${a[k]!=null?r0(a[k]):'–'} · 4 pv enint. ${r0(mxv)} hiukkasta/m³ (${taso(mxv,x,y)})</small>`});
+osat.siitepoly=SIITE.some(([k])=>(a[k]||0)>=1||(ah[k]||[]).some(v=>v>=1))?`<div class="siite">${rivit.join('')}</div><p class="selite">CAMS-malliennuste. Siitepölykausi on Suomessa yleensä maalis–syyskuussa.</p>`
+:'<p class="ok">Ei siitepölyä ennusteessa (kausi ei ole käynnissä).</p>'}
+else{osat.ilma='<p class="selite">Ilmanlaatutietoja ei saatu.</p>';osat.siitepoly='<p class="selite">Siitepölytietoja ei saatu.</p>'}
+// Revontulet
+{const rv=revontulet(p,h,i0);const yot=rv.jaksot.filter(j=>j.pimea);
+if(!KP.length)osat.revontulet='<p class="selite">Kp-ennustetta ei saatu.</p>';
+else{const pis=j=>j.taso-(j.pilvi>70?1.5:0)+j.kp/100;const paras=yot.reduce((a,b)=>!a||pis(b)>pis(a)?b:a,null);
+const milloin=j=>new Date(j.alku).toLocaleString('fi-FI',{weekday:'long',hour:'2-digit',minute:'2-digit',timeZone:'Europe/Helsinki'});
+const pilviT=j=>j.pilvi==null?'':j.pilvi>70?`, mutta taivas on todennäköisesti pilvessä (${j.pilvi} %)`:`, pilvisyys ${j.pilvi} %`;
+const otsikko=!paras?'Ei pimeitä tunteja ennustejaksolla.':paras.taso===3?`Hyvät mahdollisuudet revontulille ${milloin(paras)} alkaen${pilviT(paras)}.`
+:paras.taso===2?`Revontulet mahdollisia ${milloin(paras)} alkaen${pilviT(paras)}.`
+:paras.taso===1?`Pieni mahdollisuus revontulille ${milloin(paras)} alkaen${pilviT(paras)}.`:'Revontulet ovat epätodennäköisiä lähiöinä tällä leveysasteella.';
+osat.revontulet=`<p class="iso-teksti">${otsikko}</p>
+<div class="kp">${rv.jaksot.map(j=>`<div class="${j.pimea?'':'paiva'}" title="Kp ${j.kp}"><i style="height:${Math.min(100,j.kp/9*100)}%;background:${['#9a9aa1','#e0bd4a','#4cc39a','#2f9e6b'][j.taso]}"></i>
+<small>${new Date(j.alku).toLocaleTimeString('fi-FI',{hour:'2-digit',timeZone:'Europe/Helsinki'})}</small><small>${r1(j.kp)}</small></div>`).join('')}</div>
+<p class="selite">Kp-indeksi kolmen tunnin jaksoissa (vaaleat = valoisaa). Tällä leveysasteella (${r1(p.lat)}°) revontulet näkyvät yleensä, kun Kp on vähintään noin ${r1(rv.vaadittu)}. Lähde: NOAA SWPC.</p>`}}
+// Tutka
+osat.tutka=`<div id="tutka" class="tutka"></div><div class="tutka-ohj"><button class="nappi pieni" id="tutka-toista">▶</button>
+<input type="range" id="tutka-liuku" min="0" max="0" value="0"><span id="tutka-aika"></span></div>
+<p class="selite">Kahden viimeisen tunnin tutkakuvat. Lähde: RainViewer.</p>`;
+// Kokoaminen
+const l=paikat();const valittu=p.nimi;
+const tabs=l.map((x,k)=>`<button class="chip ${x.nimi===valittu?'on':''}" data-pk="${k}">${esc(x.nimi)}${varoituksetPaikalle(x).length?' ⚠️':''}</button>`).join('');
+saa.innerHTML=`<h3><span>🌤 Sää</span><span class="seg"><button class="linkkinappi" id="saa-as">⚙️ Muokkaa</button></span></h3>
+<div class="chipit paikat">${tabs}<button class="chip" id="lisaa-paikka">＋ Lisää paikka</button></div>
+<div class="saa-as" id="saa-as-paneeli" hidden><h4>Näytettävät osiot</h4><div class="chipit">${SAA_OSIOT.map(([k,n])=>`<button class="chip ${nakyy(k)?'on':'pois'}" data-os="${k}">${nakyy(k)?'✓ ':''}${n}</button>`).join('')}</div>
+<div class="as-rivi" style="margin-top:12px"><span>Tuulen yksikkö</span><span class="seg"><button class="nappi pieni ${SA.tuuli==='ms'?'on':''}" data-tu="ms">m/s</button><button class="nappi pieni ${SA.tuuli==='kmh'?'on':''}" data-tu="kmh">km/h</button></span></div>
+<h4>Paikat</h4><div class="chipit">${l.map((x,k)=>`<button class="chip" data-poista="${k}">✕ ${esc(x.nimi)}</button>`).join('')}</div>
+<p class="selite">Napauta paikkaa poistaaksesi sen. Paikat ja asetukset tallentuvat vain tähän selaimeen.</p></div>
+${SAA_OSIOT.filter(([k])=>nakyy(k)&&osat[k]).map(([k,n])=>`<section class="saa-osio" data-o="${k}"><h4>${n}</h4>${osat[k]}</section>`).join('')}
+<p class="selite">Sää: Open-Meteo · Päivitetty ${new Date().toLocaleTimeString('fi-FI',{hour:'2-digit',minute:'2-digit'})} · <button class="linkkinappi" id="saa-paivita">Päivitä</button></p>`;
+saa.querySelectorAll('[data-pk]').forEach(b=>b.onclick=()=>valitse(l[+b.dataset.pk]));
+saa.querySelector('#lisaa-paikka').onclick=()=>lomake();
+saa.querySelector('#saa-paivita').onclick=()=>naytaSaa(p);
+const pan=saa.querySelector('#saa-as-paneeli');saa.querySelector('#saa-as').onclick=()=>{pan.hidden=!pan.hidden};
+saa.querySelectorAll('[data-os]').forEach(b=>b.onclick=()=>{const k=b.dataset.os;SA.piilo=SA.piilo.includes(k)?SA.piilo.filter(x=>x!==k):[...SA.piilo,k];tallSA();naytaSaa(p).then(()=>{const q=$('#saa-as-paneeli');if(q)q.hidden=false})});
+saa.querySelectorAll('[data-tu]').forEach(b=>b.onclick=()=>{SA.tuuli=b.dataset.tu;tallSA();naytaSaa(p).then(()=>{const q=$('#saa-as-paneeli');if(q)q.hidden=false})});
+saa.querySelectorAll('[data-poista]').forEach(b=>b.onclick=()=>{const uusi=l.filter((_,k)=>k!==+b.dataset.poista);ls.set('uk_paikat',JSON.stringify(uusi));
+if(!uusi.length){ls.set('uk_paikka','null');merkitseVaroitukset();lomake();return}
+if(!uusi.some(x=>x.nimi===valittu))valitse(uusi[0]);else naytaSaa(p).then(()=>{const q=$('#saa-as-paneeli');if(q)q.hidden=false})});
+if(nakyy('tutka'))tutka(p);
+const tt=saa.querySelector('.tunnit');if(tt)tt.scrollLeft=0}
+
+// --- Sää- ja sähkönapit: laatikot aukeavat napista, auki-tila muistetaan ---
+(()=>{let saaHaettu=false;
+function avaa(id,nappi,auki){const el=$('#'+id),b=$('#'+nappi);if(!el||!b)return;
+el.hidden=!auki;b.classList.toggle('on',auki);ls.set('uk_auki_'+id,auki?'1':'0');
+if(auki&&id==='saa'&&!saaHaettu){saaHaettu=true;const p=jget('uk_paikka',null);p?naytaSaa(p):lomake()}}
+[['saa','nayta-saa'],['sahko','nayta-sahko'],['mittari','nayta-mittari'],['paik','nayta-paik'],['tapahtuu','nayta-tapahtuu'],['tarinat','nayta-tarinat'],['tila','nayta-tila']].forEach(([id,n])=>{const b=$('#'+n),el=$('#'+id);if(!b||!el)return;
+b.onclick=()=>{avaa(id,n,el.hidden);
+if(!el.hidden&&el.getBoundingClientRect().top>innerHeight*.6)el.scrollIntoView({behavior:'smooth',block:'start'})};
+if(ls.get('uk_auki_'+id)==='1')avaa(id,n,true)});
+const tv=$('#nayta-tiivis');if(tv){const aseta=p=>{document.body.classList.toggle('tiivis',p);tv.classList.toggle('on',p);
+ls.set('uk_tiivis',p?'1':'0');if(!p)$$('article.auki').forEach(a=>a.classList.remove('auki'))};
+tv.onclick=()=>aseta(!document.body.classList.contains('tiivis'));if(ls.get('uk_tiivis')==='1')aseta(true);
+document.addEventListener('click',e=>{if(!document.body.classList.contains('tiivis'))return;const a=e.target.closest('article');
+if(!a||e.target.closest('a,button,summary'))return;a.classList.toggle('auki')})}
+const pv=$('#paivita');if(pv)pv.onclick=()=>{pv.textContent='⏳';location.reload()};
+const ln=$('#lataa-uusi');if(ln)ln.onclick=()=>location.reload();
+(()=>{const oma=document.body.dataset.kooste;if(!oma)return;let viimeksi=Date.now();
+async function tarkista(){if(document.hidden)return;viimeksi=Date.now();
+try{const v=await(await fetch('versio.json?v='+viimeksi,{cache:'no-store'})).json();
+if(v.kooste&&Date.parse(v.kooste)>Date.parse(oma)){const u=$('#uusi-kooste');if(u)u.hidden=false}}catch(e){}}
+tarkista();setInterval(tarkista,5*60*1000);document.addEventListener('visibilitychange',()=>{if(!document.hidden&&Date.now()-viimeksi>60*1000)tarkista()})})();
+const tb=$('#nayta-taustat');if(tb){const aseta=p=>{document.body.classList.toggle('taustat',p);tb.classList.toggle('on',p);
+ls.set('uk_taustat',p?'1':'0')};tb.onclick=()=>aseta(!document.body.classList.contains('taustat'));
+if(ls.get('uk_taustat')==='1')aseta(true)}})();
+
+// --- Yläosa: haku, lyhennetty katsaus, koosteen ikä ja "eilen"-merkinnät ---
+(()=>{const h=$('#haku'),b=$('#avaa-haku');if(h&&b)b.onclick=()=>{h.hidden=!h.hidden;b.classList.toggle('on',!h.hidden);
+if(!h.hidden)h.focus();else if(h.value){h.value='';h.dispatchEvent(new Event('input'))}};
+const k=$('.katsaus'),ks=k&&[...k.children].find(x=>!x.hidden);
+if(ks&&ks.scrollHeight<=ks.clientHeight+2)k.classList.remove('lyhyt');
+if(ks&&k.classList.contains('lyhyt')){k.insertAdjacentHTML('beforeend','<button class="linkkinappi" id="koko-katsaus">Näytä koko katsaus</button>');
+$('#koko-katsaus').onclick=()=>{const l=k.classList.toggle('lyhyt');$('#koko-katsaus').textContent=l?'Näytä koko katsaus':'Näytä vähemmän'}}
+const pv=d=>d.toLocaleDateString('sv-SE',{timeZone:'Europe/Helsinki'}),kl=d=>d.toLocaleTimeString('fi-FI',{hour:'2-digit',minute:'2-digit',timeZone:'Europe/Helsinki'});
+function ika(){const nyt=new Date(),eilen=pv(new Date(nyt-864e5));
+$$('.aika').forEach(x=>{const d=new Date(x.dataset.t);x.textContent=(pv(d)===pv(nyt)?'':pv(d)===eilen?'eilen ':d.getDate()+'.'+(d.getMonth()+1)+'. ')+'klo '+kl(d)});
+const el=$('#ika'),t=document.body.dataset.kooste;if(!el||!t)return;const m=Math.max(0,Math.round((nyt-new Date(t))/6e4));
+el.textContent='Päivitetty '+(m<2?'juuri nyt':m<60?m+' min sitten':m<1440?Math.floor(m/60)+' h sitten':Math.floor(m/1440)+' pv sitten')}
+ika();setInterval(ika,6e4)})();
+
+// --- Työkalurivi: kiinnitetyt napit näkyvät, muut ⋯ Lisää -valikossa ---
+(()=>{const rivi=$('.tyokalut'),pan=$('#lisaa-paneeli'),lisaa=$('#lisaa-napit');if(!rivi||!pan||!lisaa)return;
+const OLETUS=['paivita','avaa-haku','nayta-tiivis','nayta-saa','nayta-mittari'];
+const napit=[...rivi.children].filter(b=>b.id&&b.id!=='lisaa-napit');
+if(!ls.get('uk_napit_haku')){const k=jget('uk_napit',null);if(k&&!k.includes('avaa-haku'))ls.set('uk_napit',JSON.stringify([...k,'avaa-haku']));ls.set('uk_napit_haku','1')}
+const nimi=b=>b.dataset.nimi||b.textContent.replace(/\s+/g,' ').trim();
+function jarjesta(){const kiinni=jget('uk_napit',OLETUS);
+napit.forEach(b=>{if(kiinni.includes(b.id))rivi.insertBefore(b,lisaa);else pan.appendChild(b)});
+// kiinnitetyt asetettuun järjestykseen
+kiinni.forEach(id=>{const b=document.getElementById(id);if(b&&b.parentNode===rivi)rivi.insertBefore(b,lisaa)});
+lisaa.hidden=![...pan.children].some(b=>!b.hidden);rivi.classList.add('jarjestetty');merkki()}
+function merkki(){lisaa.classList.toggle('aktiivinen',[...pan.children].some(b=>b.classList.contains('on')))}
+lisaa.onclick=()=>{pan.hidden=!pan.hidden;lisaa.classList.toggle('on',!pan.hidden)};
+pan.addEventListener('click',e=>{const b=e.target.closest('button,a');if(!b)return;
+setTimeout(()=>{merkki();if(b.id!=='avaa-asetukset'){pan.hidden=true;lisaa.classList.remove('on')}},0)});
+new MutationObserver(merkki).observe(pan,{subtree:true,attributes:true,attributeFilter:['class']});
+const as=$('#as-napit');
+function piirraAs(){if(!as)return;const kiinni=jget('uk_napit',OLETUS);
+as.innerHTML=napit.filter(b=>b.id!=='asenna').map(b=>`<button class="chip ${kiinni.includes(b.id)?'on':''}" data-nappi="${b.id}">${kiinni.includes(b.id)?'📌 ':''}${esc(nimi(b))}</button>`).join('')+
+`<button class="chip" data-nappi-oletus="1">↺ Oletukset</button>`;
+as.querySelectorAll('[data-nappi]').forEach(c=>c.onclick=()=>{let k=jget('uk_napit',OLETUS);const id=c.dataset.nappi;
+k=k.includes(id)?k.filter(x=>x!==id):[...k,id];ls.set('uk_napit',JSON.stringify(k));jarjesta();piirraAs()});
+as.querySelector('[data-nappi-oletus]').onclick=()=>{ls.set('uk_napit',JSON.stringify(OLETUS));jarjesta();piirraAs()}}
+jarjesta();piirraAs()})();
+</script></body></html>
